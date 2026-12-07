@@ -1898,17 +1898,17 @@ html.ap-on .hs-in{padding-left:24px}
 .qs-val h3{margin:4px 0 0;font-family:var(--f-tit);font-size:22px;font-weight:700;color:var(--noche)}
 .qs-val p{margin:0;font-size:16px;line-height:1.5;color:var(--gris2)}
 .qs-future{background:var(--blanco)}
-.qs-road{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;position:relative}
-.qs-road::before{content:"";position:absolute;left:12px;right:12px;top:11px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--mar) 0%,var(--ambar) 100%)}
-.qs-road li{position:relative;padding-top:42px;display:flex;flex-direction:column;gap:4px;font-size:15px;line-height:1.45;color:var(--gris2)}
-.qs-road li::before{content:"";position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--blanco);box-shadow:inset 0 0 0 4px var(--mar)}
-.qs-road strong{font-family:var(--f-tit);font-size:19px;line-height:1.2;color:var(--noche)}
+.qs-road-x{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;position:relative}
+.qs-road-x::before{content:"";position:absolute;left:12px;right:12px;top:11px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--mar) 0%,var(--ambar) 100%)}
+.qs-road-x li{position:relative;padding-top:42px;display:flex;flex-direction:column;gap:4px;font-size:15px;line-height:1.45;color:var(--gris2)}
+.qs-road-x li::before{content:"";position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--blanco);box-shadow:inset 0 0 0 4px var(--mar)}
+.qs-road-x strong{font-family:var(--f-tit);font-size:19px;line-height:1.2;color:var(--noche)}
 .qs-r-d{font-size:13px;font-weight:700;color:var(--mar)}
-.qs-road .qs-r-done::before{background:var(--mar)}
-.qs-road .qs-r-key::before{background:var(--ambar);box-shadow:0 0 0 6px rgba(244,163,0,0.28),inset 0 0 0 4px var(--ambar)}
-.qs-road .qs-r-next::before{box-shadow:inset 0 0 0 4px var(--ambar)}
+.qs-road-x .qs-r-done::before{background:var(--mar)}
+.qs-road-x .qs-r-key::before{background:var(--ambar);box-shadow:0 0 0 6px rgba(244,163,0,0.28),inset 0 0 0 4px var(--ambar)}
+.qs-road-x .qs-r-next::before{box-shadow:inset 0 0 0 4px var(--ambar)}
 @media (max-width: 1000px){.qs-cards,.qs-vgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.qs-intro-g,.qs-band-g,.qs-head2{grid-template-columns:minmax(0,1fr)}}
-@media (max-width: 760px){.qs-road{grid-template-columns:minmax(0,1fr);gap:0}.qs-road::before{left:11px;right:auto;top:12px;bottom:12px;width:4px;height:auto;background:linear-gradient(180deg,var(--mar) 0%,var(--ambar) 100%)}.qs-road li{padding:0 0 24px 46px}.qs-mvc{min-height:0}}
+@media (max-width: 760px){.qs-road-x{grid-template-columns:minmax(0,1fr);gap:0}.qs-road-x::before{left:11px;right:auto;top:12px;bottom:12px;width:4px;height:auto;background:linear-gradient(180deg,var(--mar) 0%,var(--ambar) 100%)}.qs-road-x li{padding:0 0 24px 46px}.qs-mvc{min-height:0}}
 @media (max-width: 560px){.qs-vgrid{grid-template-columns:minmax(0,1fr);gap:12px}.qs-val{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;padding:20px}.qs-val .qs-val-i{grid-row:span 2}.qs-val h3{margin:0}}
 @media (max-width: 520px){.qs-mv{grid-template-columns:minmax(0,1fr)}.qs-cards{gap:12px}.qs-card{border-radius:20px}.qs-card-t{padding:12px 12px 14px}.qs-area{font-size:11px;padding:5px 9px}}
 @media (prefers-reduced-motion: reduce){.qs-card img{transition:none}}
@@ -1918,6 +1918,40 @@ html.ap-on .hs-in{padding-left:24px}
 .qs-card-ini.qs-a2 span{color:var(--noche)}
 .qs-card-ini.qs-a1{background:var(--mar);color:var(--blanco)}.qs-card-ini.qs-a2{background:var(--ambar)}.qs-card-ini.qs-a3{background:var(--noche);color:var(--blanco)}.qs-card-ini.qs-a4{background:var(--mar2);color:var(--blanco)}
 @media (max-width: 520px){.qs-card-ini{height:110px}.qs-card-ini span{font-size:40px}}
+
+/* v31: cada pantalla completa en las páginas de pasoXti */
+.ph-about,.ph-full{height:calc(100svh - var(--band-h, 76px));min-height:460px;max-height:none;padding:0}
+.pg-full{min-height:calc(100svh - var(--band-h, 76px));display:flex;flex-direction:column;justify-content:center;box-sizing:border-box}
+.pg-full > *{width:100%;box-sizing:border-box}
+@media (max-width: 760px){.ph-about,.ph-full{height:calc(100svh - var(--band-h, 131px));min-height:420px;padding:0}}
+
+.pg-full[style] > div,#ods > div,#diario > div{padding-top:clamp(36px,6svh,64px) !important;padding-bottom:clamp(36px,6svh,64px) !important}
+#ods > div{gap:clamp(18px,3svh,32px) !important}
+#ods .px-odsb{padding:10px;gap:10px;border-radius:22px}
+#ods .px-odsimg{width:auto;max-width:100%;height:min(19svh,170px);margin:0 auto;border-radius:12px}
+#ods .px-odsd{padding:24px 28px !important}
+@media (min-width: 901px){
+#diario > div{display:grid !important;grid-template-columns:minmax(0,1fr);gap:28px !important}
+.dia-head{flex-direction:row !important;flex-wrap:wrap;align-items:flex-end;justify-content:space-between}
+.dia-grid{display:grid !important;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px 32px !important;align-items:start}
+.dia-grid .px-entry{gap:14px;padding:14px 0}
+.dia-grid .px-day{width:60px;height:60px;border-radius:18px}
+.dia-grid .px-day span:first-child{font-size:24px !important}
+.dia-grid .px-day span:last-child{font-size:11px !important}
+.dia-grid h4{font-size:18px !important}
+.dia-grid .px-entry p{font-size:15px !important}
+.dia-grid h3{font-size:22px !important}
+.dia-note{grid-column:1 / -1;padding:16px 22px !important;border-radius:20px !important}
+}
+.ng-who{padding:0}
+.ng-demo{padding:0}
+.ng-demo .ng-phone{gap:9px;padding:12px 12px 16px}
+.ng-demo .ng-map{aspect-ratio:520/300}
+.ng-col{padding:0}
+.ng-flyer{width:min(100%,280px)}
+.ap-sec.pg-full{padding:clamp(36px,6svh,64px) 0}
+.ng-who.pg-full,.ng-demo.pg-full,.ng-col.pg-full,.qs-sec.pg-full{padding:clamp(36px,6svh,64px) 0}
+@media (min-width: 901px) and (max-height: 820px){.ng-ph-card2{display:none}.ng-demo .hs-h,.ng-who .hs-h,.ng-col .hs-h,.qs-h{font-size:clamp(30px,3.6vw,48px)}}
 </style>
 </head>
 <body>
@@ -2673,7 +2707,7 @@ html.ap-on .hs-in{padding-left:24px}
 </sc-if>
 
 <sc-if value="{{pgNegocios}}" hint-placeholder-val="{{ false }}">
-<section class="ph ph-photo" aria-labelledby="ng-h">
+<section class="ph ph-photo ph-full" aria-labelledby="ng-h">
 <img class="ph-bg" src="img/recados.jpg" alt="" style="object-position: 50% 62%"><div class="ph-scrim" aria-hidden="true"></div>
 <svg class="ph-curves" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><path class="ph-c2" d="M400 -90 C 600 100, 760 430, 1200 680"/><path class="ph-c1" d="M330 720 C 560 540, 700 170, 1200 -60"/></svg>
 <div class="hs-in ph-in">
@@ -2684,7 +2718,7 @@ html.ap-on .hs-in{padding-left:24px}
 </div>
 </section>
 
-<section class="hs ng-who" aria-labelledby="ng-w-t">
+<section class="pg-full hs ng-who" aria-labelledby="ng-w-t">
 <div class="hs-in">
 <div class="hs-head"><h2 id="ng-w-t" class="hs-h">¿Qué negocio tienes?</h2><p class="hs-p px-serif">Elige el tuyo y mira cómo te verían las familias del barrio.</p></div>
 <div class="ng-types" role="group" aria-label="Tipo de negocio">
@@ -2693,7 +2727,7 @@ html.ap-on .hs-in{padding-left:24px}
 </div>
 </section>
 
-<section class="hs ng-demo" aria-labelledby="ng-d-t">
+<section class="pg-full hs ng-demo" aria-labelledby="ng-d-t">
 <div class="hs-in ng-demo-g">
 <div class="ng-demo-txt">
 <h2 id="ng-d-t" class="hs-h">Un barrio, tus vecinos.</h2>
@@ -2719,7 +2753,7 @@ html.ap-on .hs-in{padding-left:24px}
 </div>
 </section>
 
-<section class="hs ap-sec ap-tint" aria-labelledby="ng-p-t">
+<section class="pg-full hs ap-sec ap-tint" aria-labelledby="ng-p-t">
 <div class="hs-in">
 <div class="hs-head"><h2 id="ng-p-t" class="hs-h">Anuncio por barrio</h2></div>
 <div class="ng-price-g">
@@ -2734,7 +2768,7 @@ html.ap-on .hs-in{padding-left:24px}
 </div>
 </section>
 
-<section class="hs ng-col" aria-labelledby="ng-c-t">
+<section class="pg-full hs ng-col" aria-labelledby="ng-c-t">
 <div class="hs-in ng-col-g">
 <div class="ng-col-txt">
 <h2 id="ng-c-t" class="hs-h">Colabora con nosotras</h2>
@@ -2773,7 +2807,7 @@ html.ap-on .hs-in{padding-left:24px}
 </div>
 </section>
 
-<section class="qs-sec qs-intro" aria-label="Qué es pasoXti">
+<section class="pg-full qs-sec qs-intro" aria-label="Qué es pasoXti">
 <div class="qs-in qs-intro-g">
 <p class="qs-lead">Somos pasoXti, una empresa nacida en Palma. Hemos creado una plataforma que pone en contacto a familias de Mallorca con estudiantes verificados de su zona, para cuidar de sus mascotas y acompañar a sus mayores.</p>
 <div class="qs-mv">
@@ -2783,7 +2817,7 @@ html.ap-on .hs-in{padding-left:24px}
 </div>
 </section>
 
-<section class="qs-sec qs-band">
+<section class="pg-full qs-sec qs-band">
 <img class="qs-band-x" src="img/logo-x.png" alt="" aria-hidden="true">
 <div class="qs-in qs-band-g">
 <h2 class="qs-band-h"><span class="wd" style="--w: 0">Hay</span> <span class="wd" style="--w: 1">familias</span> <span class="wd" style="--w: 2">que</span> <span class="wd" style="--w: 3">no</span> <span class="wd" style="--w: 4">llegan</span> <span class="wd" style="--w: 5">a</span> <span class="wd" style="--w: 6">todo</span> <span class="wd" style="--w: 7">y</span> <span class="wd" style="--w: 8">estudiantes</span> <span class="wd" style="--w: 9">que</span> <span class="wd" style="--w: 10">buscan</span> <span class="wd" style="--w: 11">ingresos</span> <span class="wd" style="--w: 12">que</span> <span class="wd" style="--w: 13">no</span> <span class="wd" style="--w: 14">les</span> <span class="wd" style="--w: 15">quiten</span> <span class="wd" style="--w: 16">las</span> <span class="wd" style="--w: 17">clases.</span> <span class="wd" style="--w: 18">Nosotras</span> <span class="wd" style="--w: 19">los</span> <span class="wd" style="--w: 20">ponemos</span> <span class="wd" style="--w: 21">en</span> <span class="wd" style="--w: 22">contacto.</span></h2>
@@ -2791,7 +2825,7 @@ html.ap-on .hs-in{padding-left:24px}
 </div>
 </section>
 
-<section class="qs-sec qs-team" aria-labelledby="qs-team-t">
+<section class="pg-full qs-sec qs-team" aria-labelledby="qs-team-t">
 <div class="qs-in">
 <div class="qs-head"><h2 id="qs-team-t" class="qs-h"><span class="wd" style="--w: 0">Cuatro</span> <span class="wd" style="--w: 1">socias,</span> <span class="wd" style="--w: 2">una</span> <span class="wd" style="--w: 3">isla</span></h2><p class="px-serif">Cada una lleva un área de la empresa; las decisiones importantes las tomamos juntas.</p></div>
 <ul class="qs-cards">
@@ -2803,7 +2837,7 @@ html.ap-on .hs-in{padding-left:24px}
 </div>
 </section>
 
-<section class="qs-sec qs-values" aria-labelledby="qs-val-t">
+<section class="pg-full qs-sec qs-values" aria-labelledby="qs-val-t">
 <div class="qs-in">
 <div class="qs-head"><h2 id="qs-val-t" class="qs-h"><span class="wd" style="--w: 0">Lo</span> <span class="wd" style="--w: 1">que</span> <span class="wd" style="--w: 2">nos</span> <span class="wd" style="--w: 3">mueve</span></h2></div>
 <ul class="qs-vgrid">
@@ -2815,18 +2849,6 @@ html.ap-on .hs-in{padding-left:24px}
 </div>
 </section>
 
-<section class="qs-sec qs-future" aria-labelledby="qs-fut-t">
-<div class="qs-in">
-<div class="qs-head qs-head2"><h2 id="qs-fut-t" class="qs-h"><span class="wd" style="--w: 0">Hacia</span> <span class="wd" style="--w: 1">dónde</span> <span class="wd" style="--w: 2">vamos</span></h2><p class="px-serif">Empezamos en Mallorca porque es donde vivimos y conocemos. Queremos comprobar que el modelo funciona antes de crecer, y llevarlo a otras zonas solo si los resultados lo justifican.</p></div>
-<ol class="qs-road">
-<li class="qs-r-done"><span class="qs-r-d">Septiembre de 2026</span><strong>Nace el proyecto</strong><span>En el módulo de Simulación Empresarial.</span></li>
-<li class="qs-r-key"><span class="qs-r-d">1 de octubre de 2027</span><strong>Salimos en Mallorca</strong><span>Web y app el mismo día.</span></li>
-<li class=""><span class="qs-r-d">30 de noviembre de 2027</span><strong>100 estudiantes fundadores</strong><span>Nuestro primer hito.</span></li>
-<li class=""><span class="qs-r-d">Octubre de 2028</span><strong>Revisamos el precio de los anuncios</strong><span>Según los usuarios activos de cada barrio.</span></li>
-<li class="qs-r-next"><span class="qs-r-d">Después</span><strong>Otras zonas</strong><span>Solo si los resultados lo justifican.</span></li>
-</ol>
-</div>
-</section>
 </sc-if>
 
 <sc-if value="{{pgOds}}" hint-placeholder-val="{{ false }}">
@@ -2841,7 +2863,7 @@ html.ap-on .hs-in{padding-left:24px}
 </div>
 </section>
 
-<section id="ods" style="background: #EEF5FB">
+<section id="ods" class="pg-full" style="background: #EEF5FB">
 <div style="max-width: 1200px; margin: 0 auto; padding: 112px 24px; display: flex; flex-direction: column; gap: 44px">
 <div style="display: flex; flex-wrap: wrap; gap: 20px 64px; align-items: flex-end; justify-content: space-between">
 <div style="display: flex; flex-direction: column; gap: 22px">
@@ -2869,7 +2891,7 @@ html.ap-on .hs-in{padding-left:24px}
 </section>
 
 
-<section style="background: #16313A; color: #FFFFFF">
+<section class="pg-full" style="background: #16313A; color: #FFFFFF">
 <div style="max-width: 1200px; margin: 0 auto; padding: 104px 24px; display: flex; flex-wrap: wrap; gap: 48px 64px; align-items: flex-start">
 <div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
 <h2 style="font-family: 'Nunito Sans', system-ui, sans-serif; margin: 0; font-size: clamp(34px, 4.4vw, 60px); line-height: 1.02; letter-spacing: -0.03em; font-weight: 700; color: #FFFFFF"><span class="wd" style="--w: 0">Tres</span> <span class="wd" style="--w: 1">pilares</span></h2>
@@ -2896,9 +2918,9 @@ html.ap-on .hs-in{padding-left:24px}
 </div>
 </section>
 
-<section id="diario" style="background: #FFFFFF">
+<section id="diario" class="pg-full" style="background: #FFFFFF">
 <div style="max-width: 1200px; margin: 0 auto; padding: 112px 24px; display: flex; flex-wrap: wrap; gap: 48px 64px; align-items: flex-start">
-<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<div class="dia-head" style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
 <h2 style="font-family: 'Nunito Sans', system-ui, sans-serif; margin: 0; font-size: clamp(38px, 5.4vw, 76px); line-height: 0.98; letter-spacing: -0.03em; font-weight: 700"><span class="wd" style="--w: 0">Diario</span> <span class="wd" style="--w: 1">del</span> <span class="wd" style="--w: 2">proyecto</span></h2>
 <p class="px-serif" style="margin: 0; font-size: 19px; line-height: 1.6; color: #2C454E; max-width: 420px">Así estamos construyendo pasoXti, viernes a viernes, en el módulo de Simulación Empresarial.</p>
 <div role="group" aria-label="Filtrar por mes" style="display: flex; flex-wrap: wrap; gap: 8px">
@@ -2907,7 +2929,7 @@ html.ap-on .hs-in{padding-left:24px}
 </sc-for>
 </div>
 </div>
-<div style="flex: 1.6 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 36px">
+<div class="dia-grid" style="flex: 1.6 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 36px">
 <sc-for list="{{diary}}" as="g" hint-placeholder-count="2">
 <div style="display: flex; flex-direction: column">
 <h3 style="font-family: 'Nunito Sans', system-ui, sans-serif; margin: 0 0 6px; font-size: 26px; font-weight: 700; letter-spacing: -0.02em">{{g.month}} de 2026</h3>
@@ -2923,7 +2945,7 @@ html.ap-on .hs-in{padding-left:24px}
 </sc-for>
 </div>
 </sc-for>
-<div style="background: #EEF5FB; border-radius: 32px; padding: 26px 28px">
+<div class="dia-note" style="background: #EEF5FB; border-radius: 32px; padding: 26px 28px">
 <p style="margin: 0; font-size: 17px; line-height: 1.55; color: #2C454E"><strong style="font-weight: 600; color: #16313A">De diciembre a marzo:</strong> iremos añadiendo aquí cada sesión hasta el final del curso.</p>
 </div>
 </div>
