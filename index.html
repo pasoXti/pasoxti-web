@@ -1419,6 +1419,41 @@ html.ap-on .hs-in{padding-left:24px}
 .ap-sub.ap-off{opacity:1;transform:none;pointer-events:auto}
 .ap-sensec .ap-sen{background:var(--blanco)}
 </style>
+
+<style>
+/* v22: qué puedes hacer, dinámico */
+.el-g{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,0.7fr);gap:18px;align-items:stretch}
+.el-yes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.el-t{position:relative;margin:0;border-radius:24px;overflow:hidden;height:clamp(150px,24svh,215px);background:var(--noche);box-shadow:0 18px 34px -24px rgba(22,49,58,0.7)}
+.el-t img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 700ms var(--ease-out)}
+.el-t figcaption{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:44px 16px 14px;background:linear-gradient(transparent,rgba(22,49,58,0.9));color:var(--blanco);font-family:'Nunito Sans',system-ui,sans-serif;font-weight:700;font-size:clamp(17px,1.5vw,21px);line-height:1.15;transition:transform 400ms var(--ease-out)}
+.el-ok{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ambar);position:relative}
+.el-ok::after{content:"";position:absolute;left:9px;top:5px;width:6px;height:11px;border-right:2.5px solid var(--noche);border-bottom:2.5px solid var(--noche);transform:rotate(45deg)}
+@media (hover: hover) and (pointer: fine){.el-t:hover img{transform:scale(1.07)}.el-t:hover figcaption{transform:translateY(-4px)}}
+.el-no{background:var(--noche);color:var(--blanco);border-radius:24px;padding:22px 20px;display:flex;flex-direction:column;gap:12px}
+.el-no h3{font-size:22px;color:var(--blanco)}
+.el-no .nh-list{display:flex;flex-direction:column;gap:8px;margin:0}
+.el-no .nh-item{background:rgba(255,255,255,0.08);color:var(--blanco);font-size:15px;padding:10px 12px 10px 10px}
+.el-no .nh-ico{background:var(--blanco)}
+.el-ka .el-t,.el-ka .nh-item{animation:el-a 620ms var(--ease-out) backwards}
+.el-kb .el-t,.el-kb .nh-item{animation:el-b 620ms var(--ease-out) backwards}
+.el-yes .el-t:nth-child(2){animation-delay:70ms}.el-yes .el-t:nth-child(3){animation-delay:140ms}.el-yes .el-t:nth-child(4){animation-delay:210ms}
+.el-no .nh-item:nth-child(1){animation-delay:180ms}.el-no .nh-item:nth-child(2){animation-delay:230ms}.el-no .nh-item:nth-child(3){animation-delay:280ms}.el-no .nh-item:nth-child(4){animation-delay:330ms}.el-no .nh-item:nth-child(5){animation-delay:380ms}.el-no .nh-item:nth-child(6){animation-delay:430ms}
+@keyframes el-a{from{opacity:0;transform:translateY(18px) scale(0.97)}}
+@keyframes el-b{from{opacity:0;transform:translateY(18px) scale(0.97)}}
+@media (max-width: 900px){.el-g{grid-template-columns:minmax(0,1fr)}}
+@media (max-width: 760px){.el-t{height:140px}.el-t figcaption{font-size:15px;padding:36px 12px 10px}.el-ok{width:22px;height:22px}.el-ok::after{left:7px;top:4px;width:5px;height:10px}}
+@media (prefers-reduced-motion: reduce){.el-ka .el-t,.el-kb .el-t,.el-ka .nh-item,.el-kb .nh-item{animation:none}.el-t img,.el-t figcaption{transition:none}}
+.el-yes{grid-template-rows:1fr 1fr}
+.el-t{height:auto;min-height:150px}
+.el-no{padding:18px 18px;gap:10px}
+.el-no h3{font-size:20px}
+.el-no .nh-list{gap:6px}
+.el-no .nh-item{padding:7px 10px 7px 8px;font-size:14.5px}
+.el-sec .hs-in{gap:clamp(16px,3svh,28px)}
+@media (max-width: 760px){.el-yes{grid-template-rows:none}.el-t{height:140px;min-height:0}.el-sec .hs-toggle{display:flex;width:100%;box-sizing:border-box}.el-sec .hs-toggle .px-tab{flex:1;font-size:14px;padding:10px 8px;white-space:nowrap}}
+.el-t img{position:absolute;inset:0}
+</style>
 </head>
 <body>
 <template id="dc-template">
@@ -1895,14 +1930,12 @@ html.ap-on .hs-in{padding-left:24px}
 </div>
 </section>
 
-<section id="est-lim" class="hs ap-sec ap-tint" aria-labelledby="est-lim-t">
+<section id="est-lim" class="hs ap-sec ap-tint el-sec" aria-labelledby="est-lim-t">
 <div class="hs-in">
-<div class="hs-head"><h2 id="est-lim-t" class="hs-h"><span class="wd" style="--w: 0">Qué</span> <span class="wd" style="--w: 1">puedes</span> <span class="wd" style="--w: 2">hacer</span> <span class="wd" style="--w: 3">y</span> <span class="wd" style="--w: 4">qué</span> <span class="wd" style="--w: 5">no</span></h2><p class="hs-p px-serif">Prestas la ayuda como acompañante, no como profesional sanitario ni como cuidador especializado.</p></div>
-<div class="ap-two">
-<div class="ap-panel ap-white"><h3>Con mascotas</h3><ul class="ap-checks"><li>Paseos</li><li>Comida, agua y cambio de arena</li><li>Visitas a casa y compañía</li><li>Cuidado durante viajes y jornadas largas</li></ul><ul class="ap-nos ap-nos1"><li>Medicación, curas o tratamientos veterinarios</li><li>Animales agresivos, heridos o muy enfermos</li><li>Peluquería profesional</li><li>Alojar al animal en tu casa</li></ul></div>
-<div class="ap-panel ap-white"><h3>Con personas mayores</h3><ul class="ap-checks"><li>Compañía en casa, paseos y salidas</li><li>Compras y recados, también en la farmacia</li><li>Acompañar a citas y gestiones</li><li>Ayuda básica con el móvil</li></ul><ul class="ap-nos ap-nos1"><li>Medicación o curas</li><li>Higiene personal y movilizaciones</li><li>Personas en situación de dependencia</li><li>Gestionar su dinero o sus cuentas</li></ul></div>
-</div>
-<p class="ap-note">Tampoco se atiende a menores en ninguna de las dos líneas.</p>
+<div class="hs-head hs-head-row"><h2 id="est-lim-t" class="hs-h"><span class="wd" style="--w: 0">Qué</span> <span class="wd" style="--w: 1">puedes</span> <span class="wd" style="--w: 2">hacer</span> <span class="wd" style="--w: 3">y</span> <span class="wd" style="--w: 4">qué</span> <span class="wd" style="--w: 5">no</span></h2><div class="hs-toggle" role="group" aria-label="Ver tareas"><button type="button" class="px-tab" aria-pressed="{{elMas}}" onClick="{{setElMas}}">Con mascotas</button><button type="button" class="px-tab" aria-pressed="{{elMay}}" onClick="{{setElMay}}">Con personas mayores</button></div></div>
+<sc-if value="{{elMas}}" hint-placeholder-val="{{ true }}"><div class="el-g {{elCls}}"><div class="el-yes"><figure class="el-t"><img src="img/paseo-lluvia.jpg" alt="Paseo de un perro por una calle mojada." loading="lazy" decoding="async"><figcaption><span class="el-ok" aria-hidden="true"></span>Paseos</figcaption></figure><figure class="el-t"><img src="img/comida.jpg" alt="Un cuenco de comida para un gato." loading="lazy" decoding="async"><figcaption><span class="el-ok" aria-hidden="true"></span>Comida, agua y arena</figcaption></figure><figure class="el-t"><img src="img/juego.jpg" alt="Un gato juega con una cinta." loading="lazy" decoding="async"><figcaption><span class="el-ok" aria-hidden="true"></span>Compañía y juego</figcaption></figure><figure class="el-t"><img src="img/ausencias.jpg" alt="Un gato recibe a quien abre la puerta." loading="lazy" decoding="async"><figcaption><span class="el-ok" aria-hidden="true"></span>Viajes y jornadas largas</figcaption></figure></div><div class="el-no"><h3>Esto no</h3><ul class="nh-list"><li class="nh-item"><span class="nh-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 3l5 5M18.5 5.5l-2.5 2.5M15 6l3 3-8 8-3-3zM7 14l-4 4M10 11l2 2"/><path class="nh-no" d="M3 21L21 3"/></svg></span><span>Diagnósticos y tratamientos veterinarios</span></li><li class="nh-item"><span class="nh-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="8.5" width="17" height="7" rx="3.5" transform="rotate(-35 12 12)"/><path d="M9.6 8.6l4.8 6.8"/><path class="nh-no" d="M3 21L21 3"/></svg></span><span>Medicación y curas</span></li><li class="nh-item"><span class="nh-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6.5" cy="9.5" r="1.6"/><circle cx="9.8" cy="6.4" r="1.6"/><circle cx="14" cy="6.4" r="1.6"/><circle cx="17.3" cy="9.5" r="1.6"/><path d="M8.3 16c0-2.3 1.6-4.2 3.6-4.2s3.6 1.9 3.6 4.2c0 1.4-1 2.4-2.3 2.4-.6 0-.9-.3-1.3-.3s-.7.3-1.3.3c-1.3 0-2.3-1-2.3-2.4z"/><path class="nh-no" d="M3 21L21 3"/></svg></span><span>Animales heridos o muy enfermos</span></li><li class="nh-item"><span class="nh-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="7" r="2.5"/><circle cx="6" cy="17" r="2.5"/><path d="M8.2 8.3L20 18M8.2 15.7L20 6"/><path class="nh-no" d="M3 21L21 3"/></svg></span><span>Peluquería o higiene animal profesional</span></li><li class="nh-item"><span class="nh-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.8l8.6 15.2H3.4z"/><path d="M12 10v4.2M12 16.8v.2"/><path class="nh-no" d="M3 21L21 3"/></svg></span><span>Animales agresivos</span></li><li class="nh-item"><span class="nh-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 11L12 4l8.5 7v9h-17z"/><circle cx="10" cy="13.5" r="1"/><circle cx="14" cy="13.5" r="1"/><path d="M10.2 17.2c.6-1 3-1 3.6 0"/><path class="nh-no" d="M3 21L21 3"/></svg></span><span>Alojar al animal en casa del estudiante</span></li></ul></div></div></sc-if>
+<sc-if value="{{elMay}}" hint-placeholder-val="{{ false }}"><div class="el-g {{elCls}}"><div class="el-yes"><figure class="el-t"><img src="img/compania.jpg" alt="Café y conversación en casa." loading="lazy" decoding="async"><figcaption><span class="el-ok" aria-hidden="true"></span>Compañía en casa</figcaption></figure><figure class="el-t"><img src="img/salidas.jpg" alt="Esperando el autobús juntos." loading="lazy" decoding="async"><figcaption><span class="el-ok" aria-hidden="true"></span>Paseos y salidas</figcaption></figure><figure class="el-t"><img src="img/recados.jpg" alt="La compra con el carro por el barrio." loading="lazy" decoding="async"><figcaption><span class="el-ok" aria-hidden="true"></span>Compras y recados</figcaption></figure><figure class="el-t"><img src="img/citas.jpg" alt="Acompañando en una sala de espera." loading="lazy" decoding="async"><figcaption><span class="el-ok" aria-hidden="true"></span>Citas y gestiones</figcaption></figure></div><div class="el-no"><h3>Esto no</h3><ul class="nh-list"><li class="nh-item"><span class="nh-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="8.5" width="17" height="7" rx="3.5" transform="rotate(-35 12 12)"/><path d="M9.6 8.6l4.8 6.8"/><path class="nh-no" d="M3 21L21 3"/></svg></span><span>Medicación y curas</span></li><li class="nh-item"><span class="nh-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 12h17v2.5a4.5 4.5 0 0 1-4.5 4.5H8a4.5 4.5 0 0 1-4.5-4.5z"/><path d="M6.5 12V6.5a2 2 0 0 1 3.6-1.2"/><path d="M7 19l-1 2M17 19l1 2"/><path class="nh-no" d="M3 21L21 3"/></svg></span><span>Higiene personal: bañar, duchar o vestir</span></li><li class="nh-item"><span class="nh-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10" cy="4.8" r="1.8"/><path d="M10 8v6h5.5l2.2 5"/><path d="M10 11h5"/><path d="M8 11.8a5.2 5.2 0 1 0 6.6 6.4"/><path class="nh-no" d="M3 21L21 3"/></svg></span><span>Levantar o movilizar a la persona</span></li><li class="nh-item"><span class="nh-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6v13M3 15h18v4M21 15v-2.5A2.5 2.5 0 0 0 18.5 10H11v5"/><circle cx="7" cy="11.5" r="1.8"/><path class="nh-no" d="M3 21L21 3"/></svg></span><span>Personas en situación de dependencia</span></li><li class="nh-item"><span class="nh-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5v5a4 4 0 0 0 8 0v-5"/><path d="M10 12.5v2a5 5 0 0 0 10 0v-1.5"/><circle cx="20" cy="11" r="1.8"/><path class="nh-no" d="M3 21L21 3"/></svg></span><span>Enfermería o fisioterapia</span></li><li class="nh-item"><span class="nh-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17 6.8A6.5 6.5 0 1 0 17 17.2"/><path d="M5 10.3h8.5M5 13.7h8.5"/><path class="nh-no" d="M3 21L21 3"/></svg></span><span>Gestionar su dinero o sus cuentas</span></li></ul></div></div></sc-if>
+<p class="ap-note">Ayudas como acompañante, no como profesional sanitario ni cuidador. <sc-if value="{{elMay}}" hint-placeholder-val="{{ false }}">También: recados en la farmacia y ayuda básica con el móvil. </sc-if>Nunca se atiende a menores.</p>
 </div>
 </section>
 
@@ -3355,6 +3388,7 @@ const howEstL = [
 const apRed = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 const goTo = (name, extra, anchor) => () => { this.setState(Object.assign({ page: name, menu: null, empresaOpen: false, scT: Date.now(), apSec: null, hwA: 1, hwB: 1, hwAM: false, hwBM: false }, extra || {})); try { if (anchor) { window.scrollTo(0, 0); setTimeout(() => { const el = document.getElementById(anchor); if (el) el.scrollIntoView({ behavior: 'auto', block: 'start' }); }, 60); } else { window.scrollTo(0, 0); } } catch (e) {} };
 const mayR = s.mayFor || 'fam';
+const elR = s.elT || 'mas';
 const cfMasD = [
 { t: 'Paseos', desc: 'Sale aunque tú llegues tarde, siguiendo tus indicaciones.', line: 'Su paseo de cada día, aunque tú llegues tarde.', img: 'img/paseo-lluvia.jpg', alt: 'Una persona pasea a un perro por una calle mojada de Palma.' },
 { t: 'Visitas a casa', desc: 'Comida y agua, recipientes limpios y la arena cambiada.', line: 'Comida, agua y mimos mientras estás fuera.', img: 'img/comida.jpg', alt: 'Una persona deja un cuenco de comida a un gato.' },
@@ -3583,6 +3617,8 @@ goScMas: goTo('mascotas', { scCat: 'mas', scI: 0, scPrevI: -1 }), goScMay: goTo(
 cfAItems: cfA.items, cfACur: cfA.cur, cfAK: cfA.k, cfANext: cfA.next, cfAPrev: cfA.prev, cfAOver: cfA.over, cfAOut: cfA.out, cfAPick: cfA.pick, cfASel: cfA.sel, cfAGo: cfA.go,
 cfBItems: cfB.items, cfBCur: cfB.cur, cfBK: cfB.k, cfBNext: cfB.next, cfBPrev: cfB.prev, cfBOver: cfB.over, cfBOut: cfB.out, cfBPick: cfB.sel ? cfB.pick : cfB.pick, cfBSel: cfB.sel, cfBGo: cfB.go,
 apOff: s.apOff ? 'ap-off' : '',
+elMas: elR === 'mas', elMay: elR === 'may', elCls: (s.elN || 0) % 2 ? 'el-kb' : 'el-ka',
+setElMas: () => { if (elR !== 'mas') this.setState({ elT: 'mas', elN: (s.elN || 0) + 1 }); }, setElMay: () => { if (elR !== 'may') this.setState({ elT: 'may', elN: (s.elN || 0) + 1 }); },
 ...hwV,
 apA: apA,
 goMascotas: goTo('mascotas', { scCat: 'mas', scI: 0, scPrevI: -1 }), goMayores: goTo('mayores', { scCat: 'may', scI: 0, scPrevI: -1, mayFor: 'fam' }),
