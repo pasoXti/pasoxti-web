@@ -1507,7 +1507,7 @@ html.ap-on .hs-in{padding-left:24px}
 .ph-scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(22,49,58,0.9) 0%,rgba(22,49,58,0.66) 40%,rgba(22,49,58,0.12) 100%)}
 .ph-navy .ph-scrim{background:radial-gradient(120% 90% at 85% 50%,rgba(21,101,168,0.45),rgba(22,49,58,0) 60%)}
 .ph-curves{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.ph-curves path{fill:none;stroke-width:26;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;animation:ph-draw 1700ms cubic-bezier(0.65,0,0.35,1) 250ms forwards}
+.ph-curves path{fill:none;stroke-width:26;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:6000;stroke-dashoffset:6000;animation:ph-draw 2600ms cubic-bezier(0.33,1,0.68,1) 250ms forwards}
 .ph-c1{stroke:var(--ambar)}
 .ph-c2{stroke:var(--mar-l);animation-delay:0ms !important}
 @keyframes ph-draw{to{stroke-dashoffset:0}}
@@ -1859,15 +1859,65 @@ html.ap-on .hs-in{padding-left:24px}
 .qs-val-i{width:52px;height:52px;border-radius:16px;background-size:28px}
 .qs-av{flex:none;width:52px;height:52px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;letter-spacing:0}
 .qs-a1{background:var(--mar);color:var(--blanco)}.qs-a2{background:var(--ambar);color:var(--noche)}.qs-a3{background:var(--noche);color:var(--blanco)}.qs-a4{background:var(--mar2);color:var(--blanco)}
-.qs-road{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:0;position:relative}
-.qs-road::before{content:"";position:absolute;left:15px;top:10px;bottom:10px;width:4px;border-radius:4px;background:linear-gradient(180deg,var(--mar) 0%,var(--ambar) 100%)}
-.qs-road li{position:relative;padding:0 0 22px 52px;display:flex;flex-direction:column;gap:2px;font-size:16px;line-height:1.45;color:var(--gris2)}
-.qs-road li::before{content:"";position:absolute;left:5px;top:3px;width:24px;height:24px;border-radius:50%;background:var(--blanco);box-shadow:inset 0 0 0 4px var(--mar)}
-.qs-road strong{font-family:var(--f-tit);font-size:20px;color:var(--noche)}
+
+
+/* v28: quiénes somos con proporciones y fotos de las socias */
+.qs-sec{padding:clamp(64px,8vw,104px) 0}
+.qs-in{max-width:1200px;margin:0 auto;padding:0 24px}
+.qs-h{font-family:var(--f-tit);font-weight:700;margin:0;font-size:clamp(34px,4.2vw,56px);line-height:1.02;letter-spacing:-0.03em;color:var(--noche)}
+.qs-head{display:flex;flex-direction:column;gap:14px;max-width:720px;margin-bottom:clamp(28px,4vw,44px)}
+.qs-head p{margin:0;font-size:19px;line-height:1.55;color:var(--gris2)}
+.qs-head2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px 56px;max-width:none;align-items:end}
+.qs-intro{background:var(--blanco)}
+.qs-intro-g{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px 64px;align-items:center}
+.qs-lead{margin:0;font-family:var(--f-tit);font-weight:600;font-size:clamp(22px,2.3vw,30px);line-height:1.35;letter-spacing:-0.015em;color:var(--noche)}
+.qs-mv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.qs-mvc{border-radius:28px;padding:26px;display:flex;flex-direction:column;gap:10px;min-height:220px;position:relative;overflow:hidden}
+.qs-mvc h2{margin:0;font-family:var(--f-tit);font-size:24px;font-weight:700}
+.qs-mvc p{margin:0;font-size:17px;line-height:1.5}
+.qs-mv1{background:var(--mar);color:var(--blanco)}
+.qs-mv2{background:var(--ambar);color:var(--noche)}
+.qs-band{background:var(--noche);color:var(--blanco);position:relative;overflow:hidden}
+.qs-band-x{position:absolute;right:-60px;top:50%;width:360px;height:auto;transform:translateY(-50%);opacity:0.14;pointer-events:none}
+.qs-band-g{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px 64px;align-items:end;position:relative}
+.qs-band-h{margin:0;font-family:var(--f-tit);font-weight:700;font-size:clamp(28px,3.3vw,46px);line-height:1.12;letter-spacing:-0.025em;color:var(--blanco)}
+.qs-band p{margin:0;font-size:18px;line-height:1.6;color:#D7E2E8}
+.qs-team{background:linear-gradient(180deg,var(--hielo) 0%,var(--blanco) 100%)}
+.qs-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.qs-card{position:relative;border-radius:28px;overflow:hidden;box-shadow:0 30px 50px -34px rgba(22,49,58,0.75);background:var(--blanco);display:flex;flex-direction:column}
+.qs-card-ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--noche)}
+.qs-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 500ms var(--ease-out)}
+.qs-card::after{content:none}
+.qs-card-t{padding:16px 18px 20px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;flex:1}
+.qs-card-t strong{font-family:var(--f-tit);font-weight:700;font-size:clamp(19px,1.8vw,24px);line-height:1.15;color:var(--noche);letter-spacing:-0.01em}
+.qs-area{font-size:13px;font-weight:700;line-height:1.3;background:var(--ambar);color:var(--noche);padding:6px 11px;border-radius:12px}
+@media (hover: hover) and (pointer: fine){.qs-card:hover img{transform:scale(1.04)}}
+.qs-values{background:var(--hielo)}
+.qs-vgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.qs-val{background:var(--blanco);border-radius:28px;padding:26px;display:flex;flex-direction:column;gap:10px}
+.qs-val h3{margin:4px 0 0;font-family:var(--f-tit);font-size:22px;font-weight:700;color:var(--noche)}
+.qs-val p{margin:0;font-size:16px;line-height:1.5;color:var(--gris2)}
+.qs-future{background:var(--blanco)}
+.qs-road{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;position:relative}
+.qs-road::before{content:"";position:absolute;left:12px;right:12px;top:11px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--mar) 0%,var(--ambar) 100%)}
+.qs-road li{position:relative;padding-top:42px;display:flex;flex-direction:column;gap:4px;font-size:15px;line-height:1.45;color:var(--gris2)}
+.qs-road li::before{content:"";position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--blanco);box-shadow:inset 0 0 0 4px var(--mar)}
+.qs-road strong{font-family:var(--f-tit);font-size:19px;line-height:1.2;color:var(--noche)}
 .qs-r-d{font-size:13px;font-weight:700;color:var(--mar)}
-.qs-r-done::before{background:var(--mar) !important}
-.qs-r-key::before{background:var(--ambar) !important;box-shadow:0 0 0 5px rgba(244,163,0,0.3),inset 0 0 0 4px var(--ambar) !important}
-.qs-r-next::before{box-shadow:inset 0 0 0 4px var(--ambar) !important}
+.qs-road .qs-r-done::before{background:var(--mar)}
+.qs-road .qs-r-key::before{background:var(--ambar);box-shadow:0 0 0 6px rgba(244,163,0,0.28),inset 0 0 0 4px var(--ambar)}
+.qs-road .qs-r-next::before{box-shadow:inset 0 0 0 4px var(--ambar)}
+@media (max-width: 1000px){.qs-cards,.qs-vgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.qs-intro-g,.qs-band-g,.qs-head2{grid-template-columns:minmax(0,1fr)}}
+@media (max-width: 760px){.qs-road{grid-template-columns:minmax(0,1fr);gap:0}.qs-road::before{left:11px;right:auto;top:12px;bottom:12px;width:4px;height:auto;background:linear-gradient(180deg,var(--mar) 0%,var(--ambar) 100%)}.qs-road li{padding:0 0 24px 46px}.qs-mvc{min-height:0}}
+@media (max-width: 560px){.qs-vgrid{grid-template-columns:minmax(0,1fr);gap:12px}.qs-val{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;padding:20px}.qs-val .qs-val-i{grid-row:span 2}.qs-val h3{margin:0}}
+@media (max-width: 520px){.qs-mv{grid-template-columns:minmax(0,1fr)}.qs-cards{gap:12px}.qs-card{border-radius:20px}.qs-card-t{padding:12px 12px 14px}.qs-area{font-size:11px;padding:5px 9px}}
+@media (prefers-reduced-motion: reduce){.qs-card img{transition:none}}
+.qs-card-ini{aspect-ratio:auto;height:150px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.qs-card-ini::before{content:"";position:absolute;right:-30px;bottom:-40px;width:150px;height:130px;background:url(img/logo-x.png) center/contain no-repeat;opacity:0.18}
+.qs-card-ini span{position:relative;font-family:var(--f-tit);font-weight:700;font-size:54px;letter-spacing:-0.02em}
+.qs-card-ini.qs-a2 span{color:var(--noche)}
+.qs-card-ini.qs-a1{background:var(--mar);color:var(--blanco)}.qs-card-ini.qs-a2{background:var(--ambar)}.qs-card-ini.qs-a3{background:var(--noche);color:var(--blanco)}.qs-card-ini.qs-a4{background:var(--mar2);color:var(--blanco)}
+@media (max-width: 520px){.qs-card-ini{height:110px}.qs-card-ini span{font-size:40px}}
 </style>
 </head>
 <body>
@@ -2375,7 +2425,7 @@ html.ap-on .hs-in{padding-left:24px}
 <sc-if value="{{pgEstudiantes}}" hint-placeholder-val="{{ false }}">
 <section class="ph ph-photo" aria-labelledby="est-h">
 <img class="ph-bg" src="img/hero-estudiantes.jpg" alt="" style="object-position: 60% 50%"><div class="ph-scrim" aria-hidden="true"></div>
-<svg class="ph-curves" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><path class="ph-c2" pathLength="1" d="M430 -60 C 610 110, 760 420, 1080 560"/><path class="ph-c1" pathLength="1" d="M360 680 C 560 540, 700 170, 1080 40"/></svg>
+<svg class="ph-curves" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><path class="ph-c2" d="M400 -90 C 600 100, 760 430, 1200 680"/><path class="ph-c1" d="M330 720 C 560 540, 700 170, 1200 -60"/></svg>
 <div class="hs-in ph-in">
 <span class="ph-kick">Para estudiantes</span>
 <h1 id="est-h" class="ph-h"><span class="ph-l"><span>¿Estudias?</span></span><span class="ph-l"><span>Tu horario manda.</span></span></h1>
@@ -2458,7 +2508,7 @@ html.ap-on .hs-in{padding-left:24px}
 <sc-if value="{{pgMascotas}}" hint-placeholder-val="{{ false }}">
 <section class="ph ph-photo" aria-labelledby="ms-h">
 <img class="ph-bg" src="img/hero-mascotas.jpg" alt="" style="object-position: 60% 50%"><div class="ph-scrim" aria-hidden="true"></div>
-<svg class="ph-curves" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><path class="ph-c2" pathLength="1" d="M430 -60 C 610 110, 760 420, 1080 560"/><path class="ph-c1" pathLength="1" d="M360 680 C 560 540, 700 170, 1080 40"/></svg>
+<svg class="ph-curves" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><path class="ph-c2" d="M400 -90 C 600 100, 760 430, 1200 680"/><path class="ph-c1" d="M330 720 C 560 540, 700 170, 1200 -60"/></svg>
 <div class="hs-in ph-in">
 <span class="ph-kick">Para tu mascota</span>
 <h1 id="ms-h" class="ph-h"><span class="ph-l"><span>Alguien de confianza</span></span><span class="ph-l"><span>para tu mascota.</span></span></h1>
@@ -2537,7 +2587,7 @@ html.ap-on .hs-in{padding-left:24px}
 <sc-if value="{{pgMayores}}" hint-placeholder-val="{{ false }}">
 <section class="ph ph-photo" aria-labelledby="my-h">
 <img class="ph-bg" src="img/hero-mayores.jpg" alt="" style="object-position: 65% 50%"><div class="ph-scrim" aria-hidden="true"></div>
-<svg class="ph-curves" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><path class="ph-c2" pathLength="1" d="M430 -60 C 610 110, 760 420, 1080 560"/><path class="ph-c1" pathLength="1" d="M360 680 C 560 540, 700 170, 1080 40"/></svg>
+<svg class="ph-curves" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><path class="ph-c2" d="M400 -90 C 600 100, 760 430, 1200 680"/><path class="ph-c1" d="M330 720 C 560 540, 700 170, 1200 -60"/></svg>
 <div class="hs-in ph-in">
 <span class="ph-kick">Para personas mayores</span>
 <h1 id="my-h" class="ph-h"><span class="ph-l"><span>Compañía y ayuda</span></span><span class="ph-l"><span>en el día a día.</span></span></h1>
@@ -2625,7 +2675,7 @@ html.ap-on .hs-in{padding-left:24px}
 <sc-if value="{{pgNegocios}}" hint-placeholder-val="{{ false }}">
 <section class="ph ph-photo" aria-labelledby="ng-h">
 <img class="ph-bg" src="img/recados.jpg" alt="" style="object-position: 50% 62%"><div class="ph-scrim" aria-hidden="true"></div>
-<svg class="ph-curves" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><path class="ph-c2" pathLength="1" d="M430 -60 C 610 110, 760 420, 1080 560"/><path class="ph-c1" pathLength="1" d="M360 680 C 560 540, 700 170, 1080 40"/></svg>
+<svg class="ph-curves" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><path class="ph-c2" d="M400 -90 C 600 100, 760 430, 1200 680"/><path class="ph-c1" d="M330 720 C 560 540, 700 170, 1200 -60"/></svg>
 <div class="hs-in ph-in">
 <span class="ph-kick">Para negocios del barrio</span>
 <h1 id="ng-h" class="ph-h"><span class="ph-l"><span>Anúnciate</span></span><span class="ph-l"><span>en tu barrio.</span></span></h1>
@@ -2714,7 +2764,7 @@ html.ap-on .hs-in{padding-left:24px}
 <sc-if value="{{pgNosotras}}" hint-placeholder-val="{{ false }}">
 <section class="ph ph-photo ph-about" aria-labelledby="qs-h">
 <img class="ph-bg" src="img/hero-nosotras.jpg" alt="" style="object-position: 50% 50%"><div class="ph-scrim" aria-hidden="true"></div>
-<svg class="ph-curves" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><path class="ph-c2" pathLength="1" d="M430 -60 C 610 110, 760 420, 1080 560"/><path class="ph-c1" pathLength="1" d="M360 680 C 560 540, 700 170, 1080 40"/></svg>
+<svg class="ph-curves" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><path class="ph-c2" d="M400 -90 C 600 100, 760 430, 1200 680"/><path class="ph-c1" d="M330 720 C 560 540, 700 170, 1200 -60"/></svg>
 <div class="hs-in ph-in">
 <span class="ph-kick">Quiénes somos</span>
 <h1 id="qs-h" class="ph-h"><span class="ph-l"><span>Una idea nacida</span></span><span class="ph-l"><span>en Palma.</span></span></h1>
@@ -2723,84 +2773,58 @@ html.ap-on .hs-in{padding-left:24px}
 </div>
 </section>
 
-<section id="quienes-somos" style="background: #FFFFFF">
-<div style="max-width: 1200px; margin: 0 auto; padding: 112px 24px; display: flex; flex-wrap: wrap; gap: 48px 64px; align-items: flex-start">
-<div style="flex: 1.3 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
-<h2 style="font-family: 'Nunito Sans', system-ui, sans-serif; margin: 0; font-size: clamp(38px, 5.4vw, 76px); line-height: 0.98; letter-spacing: -0.03em; font-weight: 700"><span class="wd" style="--w: 0">Quiénes</span> <span class="wd" style="--w: 1">somos</span></h2>
-<p class="px-serif" style="margin: 0; font-size: 21px; line-height: 1.55; color: #2C454E; max-width: 560px">Somos pasoXti, una empresa nacida en Palma. Hemos creado una plataforma que pone en contacto a familias de Mallorca con estudiantes verificados de su zona, para cuidar de sus mascotas y acompañar a sus mayores.</p>
-</div>
-<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
-<div style="background: #1565A8; color: #FFFFFF; border-radius: 32px; padding: 28px 30px; display: flex; flex-direction: column; gap: 8px">
-<h3 style="font-family: 'Nunito Sans', system-ui, sans-serif; margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; color: #FFFFFF">Misión</h3>
-<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #FFFFFF">Conectar a quien necesita una mano con estudiantes verificados de su barrio, de forma sencilla y segura.</p>
-</div>
-<div style="background: #F4A300; color: #16313A; border-radius: 32px; padding: 28px 30px; display: flex; flex-direction: column; gap: 8px">
-<h3 style="font-family: 'Nunito Sans', system-ui, sans-serif; margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.02em">Visión</h3>
-<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #16313A">Ser la red de ayuda cercana de referencia en Mallorca y crecer paso a paso, solo cuando el modelo funcione.</p>
-</div>
+<section class="qs-sec qs-intro" aria-label="Qué es pasoXti">
+<div class="qs-in qs-intro-g">
+<p class="qs-lead">Somos pasoXti, una empresa nacida en Palma. Hemos creado una plataforma que pone en contacto a familias de Mallorca con estudiantes verificados de su zona, para cuidar de sus mascotas y acompañar a sus mayores.</p>
+<div class="qs-mv">
+<div class="qs-mvc qs-mv1"><h2>Misión</h2><p>Conectar a quien necesita una mano con estudiantes verificados de su barrio, de forma sencilla y segura.</p></div>
+<div class="qs-mvc qs-mv2"><h2>Visión</h2><p>Ser la red de ayuda cercana de referencia en Mallorca y crecer paso a paso, solo cuando el modelo funcione.</p></div>
 </div>
 </div>
 </section>
 
-
-<section style="background: #16313A; color: #FFFFFF">
-<div style="max-width: 1200px; margin: 0 auto; padding: 104px 24px; display: flex; flex-wrap: wrap; gap: 40px 64px; align-items: flex-end">
-<h2 style="font-family: 'Nunito Sans', system-ui, sans-serif; flex: 1.4 1 520px; min-width: 0; margin: 0; font-size: clamp(32px, 4.2vw, 58px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 700; color: #FFFFFF"><span class="wd" style="--w: 0">Hay</span> <span class="wd" style="--w: 1">familias</span> <span class="wd" style="--w: 2">que</span> <span class="wd" style="--w: 3">no</span> <span class="wd" style="--w: 4">llegan</span> <span class="wd" style="--w: 5">a</span> <span class="wd" style="--w: 6">todo</span> <span class="wd" style="--w: 7">y</span> <span class="wd" style="--w: 8">estudiantes</span> <span class="wd" style="--w: 9">que</span> <span class="wd" style="--w: 10">buscan</span> <span class="wd" style="--w: 11">ingresos</span> <span class="wd" style="--w: 12">que</span> <span class="wd" style="--w: 13">no</span> <span class="wd" style="--w: 14">les</span> <span class="wd" style="--w: 15">quiten</span> <span class="wd" style="--w: 16">las</span> <span class="wd" style="--w: 17">clases.</span> <span class="wd" style="--w: 18">Nosotras</span> <span class="wd" style="--w: 19">los</span> <span class="wd" style="--w: 20">ponemos</span> <span class="wd" style="--w: 21">en</span> <span class="wd" style="--w: 22">contacto.</span></h2>
-<p class="px-serif" style="flex: 1 1 300px; min-width: 0; margin: 0; font-size: 18px; line-height: 1.6; color: #D7E2E8">La idea salió de una lluvia de ideas entre seis propuestas. Elegimos la que unía dos necesidades que vemos a diario en Mallorca: mascotas que esperan en casa y personas mayores que pasan muchas horas solas.</p>
+<section class="qs-sec qs-band">
+<img class="qs-band-x" src="img/logo-x.png" alt="" aria-hidden="true">
+<div class="qs-in qs-band-g">
+<h2 class="qs-band-h"><span class="wd" style="--w: 0">Hay</span> <span class="wd" style="--w: 1">familias</span> <span class="wd" style="--w: 2">que</span> <span class="wd" style="--w: 3">no</span> <span class="wd" style="--w: 4">llegan</span> <span class="wd" style="--w: 5">a</span> <span class="wd" style="--w: 6">todo</span> <span class="wd" style="--w: 7">y</span> <span class="wd" style="--w: 8">estudiantes</span> <span class="wd" style="--w: 9">que</span> <span class="wd" style="--w: 10">buscan</span> <span class="wd" style="--w: 11">ingresos</span> <span class="wd" style="--w: 12">que</span> <span class="wd" style="--w: 13">no</span> <span class="wd" style="--w: 14">les</span> <span class="wd" style="--w: 15">quiten</span> <span class="wd" style="--w: 16">las</span> <span class="wd" style="--w: 17">clases.</span> <span class="wd" style="--w: 18">Nosotras</span> <span class="wd" style="--w: 19">los</span> <span class="wd" style="--w: 20">ponemos</span> <span class="wd" style="--w: 21">en</span> <span class="wd" style="--w: 22">contacto.</span></h2>
+<p class="px-serif">La idea salió de una lluvia de ideas entre seis propuestas. Elegimos la que unía dos necesidades que vemos a diario en Mallorca: mascotas que esperan en casa y personas mayores que pasan muchas horas solas.</p>
 </div>
 </section>
 
-
-<section style="background: #EEF5FB">
-<div style="max-width: 1200px; margin: 0 auto; padding: 104px 24px; display: flex; flex-direction: column; gap: 40px">
-<h2 style="font-family: 'Nunito Sans', system-ui, sans-serif; margin: 0; font-size: clamp(34px, 4.4vw, 60px); line-height: 1.02; letter-spacing: -0.03em; font-weight: 700"><span class="wd" style="--w: 0">Lo</span> <span class="wd" style="--w: 1">que</span> <span class="wd" style="--w: 2">nos</span> <span class="wd" style="--w: 3">mueve</span></h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
-<div class="qs-val" style="background: #FFFFFF; border-radius: 32px; padding: 28px; display: flex; flex-direction: column; gap: 10px"><span class="ng-step-i ng-si-ok qs-val-i" aria-hidden="true"></span><h3 style="font-family: 'Nunito Sans', system-ui, sans-serif; margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em">Confianza</h3><p class="px-serif" style="margin: 0; font-size: 17px; line-height: 1.55; color: #2C454E">Verificamos a cada estudiante antes de que pueda ofrecer nada.</p></div>
-<div class="qs-val" style="background: #FFFFFF; border-radius: 32px; padding: 28px; display: flex; flex-direction: column; gap: 10px"><span class="ng-step-i ng-si-cal qs-val-i" aria-hidden="true"></span><h3 style="font-family: 'Nunito Sans', system-ui, sans-serif; margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em">Flexibilidad</h3><p class="px-serif" style="margin: 0; font-size: 17px; line-height: 1.55; color: #2C454E">Cada estudiante elige qué encargos acepta según sus clases.</p></div>
-<div class="qs-val" style="background: #FFFFFF; border-radius: 32px; padding: 28px; display: flex; flex-direction: column; gap: 10px"><span class="ng-step-i ng-si-pin qs-val-i" aria-hidden="true"></span><h3 style="font-family: 'Nunito Sans', system-ui, sans-serif; margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em">Cercanía</h3><p class="px-serif" style="margin: 0; font-size: 17px; line-height: 1.55; color: #2C454E">Ayuda entre vecinos del mismo barrio, de generaciones distintas.</p></div>
-<div class="qs-val" style="background: #FFFFFF; border-radius: 32px; padding: 28px; display: flex; flex-direction: column; gap: 10px"><span class="ng-step-i ng-si-tap qs-val-i" aria-hidden="true"></span><h3 style="font-family: 'Nunito Sans', system-ui, sans-serif; margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em">Sencillez</h3><p class="px-serif" style="margin: 0; font-size: 17px; line-height: 1.55; color: #2C454E">Buscar, hablar y quedar desde la web o el móvil.</p></div>
-</div>
-</div>
-</section>
-
-
-<section style="background: #FFFFFF">
-<div style="max-width: 1200px; margin: 0 auto; padding: 112px 24px; display: flex; flex-wrap: wrap; gap: 64px; align-items: flex-start">
-<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
-<h2 style="font-family: 'Nunito Sans', system-ui, sans-serif; margin: 0; font-size: clamp(34px, 4.4vw, 60px); line-height: 1.02; letter-spacing: -0.03em; font-weight: 700"><span class="wd" style="--w: 0">Cuatro</span> <span class="wd" style="--w: 1">socias,</span> <span class="wd" style="--w: 2">una</span> <span class="wd" style="--w: 3">isla</span></h2>
-<p class="px-serif" style="margin: 0; font-size: 18px; line-height: 1.6; color: #2C454E; max-width: 420px">Cada una lleva un área de la empresa; las decisiones importantes las tomamos juntas.</p>
-</div>
-<ul style="flex: 1.5 1 520px; min-width: 0; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
-<li class="px-row" style="padding: 24px 8px; border-top: 2px solid #16313A; border-radius: 4px; display: flex; flex-direction: column; gap: 6px">
-<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px"><span style="font-family: 'Nunito Sans', system-ui, sans-serif; font-size: clamp(24px, 2.6vw, 34px); font-weight: 700; letter-spacing: -0.02em; display: inline-flex; align-items: center; gap: 16px"><span class="qs-av qs-a1" aria-hidden="true">AM</span>Ana Morales</span><span style="font-size: 17px; font-weight: 600; color: #1565A8">Administración, Finanzas y Operaciones</span></div>
-</li>
-<li class="px-row" style="padding: 24px 8px; border-top: 1px solid #C4D4E0; border-radius: 4px; display: flex; flex-direction: column; gap: 6px">
-<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px"><span style="font-family: 'Nunito Sans', system-ui, sans-serif; font-size: clamp(24px, 2.6vw, 34px); font-weight: 700; letter-spacing: -0.02em; display: inline-flex; align-items: center; gap: 16px"><span class="qs-av qs-a2" aria-hidden="true">JZ</span>Jazmín Zarate</span><span style="font-size: 17px; font-weight: 600; color: #1565A8">Logística</span></div>
-</li>
-<li class="px-row" style="padding: 24px 8px; border-top: 1px solid #C4D4E0; border-radius: 4px; display: flex; flex-direction: column; gap: 6px">
-<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px"><span style="font-family: 'Nunito Sans', system-ui, sans-serif; font-size: clamp(24px, 2.6vw, 34px); font-weight: 700; letter-spacing: -0.02em; display: inline-flex; align-items: center; gap: 16px"><span class="qs-av qs-a3" aria-hidden="true">ED</span>Estefanía Delgado</span><span style="font-size: 17px; font-weight: 600; color: #1565A8">Legal y protección de datos</span></div>
-</li>
-<li class="px-row" style="padding: 24px 8px; border-top: 1px solid #C4D4E0; border-bottom: 1px solid #C4D4E0; border-radius: 4px; display: flex; flex-direction: column; gap: 6px">
-<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px"><span style="font-family: 'Nunito Sans', system-ui, sans-serif; font-size: clamp(24px, 2.6vw, 34px); font-weight: 700; letter-spacing: -0.02em; display: inline-flex; align-items: center; gap: 16px"><span class="qs-av qs-a4" aria-hidden="true">EM</span>Emilia Muluh</span><span style="font-size: 17px; font-weight: 600; color: #1565A8">Recursos Humanos</span></div>
-</li>
+<section class="qs-sec qs-team" aria-labelledby="qs-team-t">
+<div class="qs-in">
+<div class="qs-head"><h2 id="qs-team-t" class="qs-h"><span class="wd" style="--w: 0">Cuatro</span> <span class="wd" style="--w: 1">socias,</span> <span class="wd" style="--w: 2">una</span> <span class="wd" style="--w: 3">isla</span></h2><p class="px-serif">Cada una lleva un área de la empresa; las decisiones importantes las tomamos juntas.</p></div>
+<ul class="qs-cards">
+<li class="qs-card"><span class="qs-card-ph qs-card-ini qs-a1" aria-hidden="true"><span>AM</span></span><span class="qs-card-t"><strong>Ana Morales</strong><span class="qs-area">Administración, Finanzas y Operaciones</span></span></li>
+<li class="qs-card"><span class="qs-card-ph qs-card-ini qs-a2" aria-hidden="true"><span>JZ</span></span><span class="qs-card-t"><strong>Jazmín Zarate</strong><span class="qs-area">Logística</span></span></li>
+<li class="qs-card"><span class="qs-card-ph qs-card-ini qs-a3" aria-hidden="true"><span>ED</span></span><span class="qs-card-t"><strong>Estefanía Delgado</strong><span class="qs-area">Legal y protección de datos</span></span></li>
+<li class="qs-card"><span class="qs-card-ph qs-card-ini qs-a4" aria-hidden="true"><span>EM</span></span><span class="qs-card-t"><strong>Emilia Muluh</strong><span class="qs-area">Recursos Humanos</span></span></li>
 </ul>
 </div>
 </section>
 
+<section class="qs-sec qs-values" aria-labelledby="qs-val-t">
+<div class="qs-in">
+<div class="qs-head"><h2 id="qs-val-t" class="qs-h"><span class="wd" style="--w: 0">Lo</span> <span class="wd" style="--w: 1">que</span> <span class="wd" style="--w: 2">nos</span> <span class="wd" style="--w: 3">mueve</span></h2></div>
+<ul class="qs-vgrid">
+<li class="qs-val"><span class="ng-step-i ng-si-ok qs-val-i" aria-hidden="true"></span><h3>Confianza</h3><p>Verificamos a cada estudiante antes de que pueda ofrecer nada.</p></li>
+<li class="qs-val"><span class="ng-step-i ng-si-cal qs-val-i" aria-hidden="true"></span><h3>Flexibilidad</h3><p>Cada estudiante elige qué encargos acepta según sus clases.</p></li>
+<li class="qs-val"><span class="ng-step-i ng-si-pin qs-val-i" aria-hidden="true"></span><h3>Cercanía</h3><p>Ayuda entre vecinos del mismo barrio, de generaciones distintas.</p></li>
+<li class="qs-val"><span class="ng-step-i ng-si-tap qs-val-i" aria-hidden="true"></span><h3>Sencillez</h3><p>Buscar, hablar y quedar desde la web o el móvil.</p></li>
+</ul>
+</div>
+</section>
 
-<section style="background: #EEF5FB">
-<div style="max-width: 1200px; margin: 0 auto; padding: 104px 24px; display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-start">
-<h2 style="font-family: 'Nunito Sans', system-ui, sans-serif; flex: 1 1 340px; min-width: 0; margin: 0; font-size: clamp(34px, 4.4vw, 60px); line-height: 1.02; letter-spacing: -0.03em; font-weight: 700"><span class="wd" style="--w: 0">Hacia</span> <span class="wd" style="--w: 1">dónde</span> <span class="wd" style="--w: 2">vamos</span></h2>
-<div style="flex: 1.4 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
-<p class="px-serif" style="margin: 0; font-size: 19px; line-height: 1.6; color: #2C454E">Empezamos en Mallorca porque es donde vivimos y conocemos. Queremos comprobar que el modelo funciona antes de crecer, y llevarlo a otras zonas solo si los resultados lo justifican.</p>
+<section class="qs-sec qs-future" aria-labelledby="qs-fut-t">
+<div class="qs-in">
+<div class="qs-head qs-head2"><h2 id="qs-fut-t" class="qs-h"><span class="wd" style="--w: 0">Hacia</span> <span class="wd" style="--w: 1">dónde</span> <span class="wd" style="--w: 2">vamos</span></h2><p class="px-serif">Empezamos en Mallorca porque es donde vivimos y conocemos. Queremos comprobar que el modelo funciona antes de crecer, y llevarlo a otras zonas solo si los resultados lo justifican.</p></div>
 <ol class="qs-road">
-<li class="qs-r-done"><span class="qs-r-d">Septiembre 2026</span><strong>Nace el proyecto</strong><span>En el módulo de Simulación Empresarial.</span></li>
+<li class="qs-r-done"><span class="qs-r-d">Septiembre de 2026</span><strong>Nace el proyecto</strong><span>En el módulo de Simulación Empresarial.</span></li>
 <li class="qs-r-key"><span class="qs-r-d">1 de octubre de 2027</span><strong>Salimos en Mallorca</strong><span>Web y app el mismo día.</span></li>
-<li><span class="qs-r-d">30 de noviembre de 2027</span><strong>Meta: 100 estudiantes fundadores</strong><span>Nuestro primer hito.</span></li>
-<li><span class="qs-r-d">Octubre de 2028</span><strong>Revisamos precios</strong><span>Con los usuarios activos de cada barrio.</span></li>
+<li class=""><span class="qs-r-d">30 de noviembre de 2027</span><strong>100 estudiantes fundadores</strong><span>Nuestro primer hito.</span></li>
+<li class=""><span class="qs-r-d">Octubre de 2028</span><strong>Revisamos el precio de los anuncios</strong><span>Según los usuarios activos de cada barrio.</span></li>
 <li class="qs-r-next"><span class="qs-r-d">Después</span><strong>Otras zonas</strong><span>Solo si los resultados lo justifican.</span></li>
 </ol>
-</div>
 </div>
 </section>
 </sc-if>
@@ -2808,7 +2832,7 @@ html.ap-on .hs-in{padding-left:24px}
 <sc-if value="{{pgOds}}" hint-placeholder-val="{{ false }}">
 <section class="ph ph-navy ph-about" aria-labelledby="ods-h">
 <div class="ph-scrim" aria-hidden="true"></div>
-<svg class="ph-curves" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><path class="ph-c2" pathLength="1" d="M430 -60 C 610 110, 760 420, 1080 560"/><path class="ph-c1" pathLength="1" d="M360 680 C 560 540, 700 170, 1080 40"/></svg>
+<svg class="ph-curves" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><path class="ph-c2" d="M400 -90 C 600 100, 760 430, 1200 680"/><path class="ph-c1" d="M330 720 C 560 540, 700 170, 1200 -60"/></svg>
 <div class="hs-in ph-in">
 <span class="ph-kick">Objetivos de Desarrollo Sostenible</span>
 <h1 id="ods-h" class="ph-h"><span class="ph-l"><span>Más que</span></span><span class="ph-l"><span>un negocio.</span></span></h1>
@@ -2863,7 +2887,7 @@ html.ap-on .hs-in{padding-left:24px}
 <sc-if value="{{pgDiario}}" hint-placeholder-val="{{ false }}">
 <section class="ph ph-navy ph-about" aria-labelledby="dia-h">
 <div class="ph-scrim" aria-hidden="true"></div>
-<svg class="ph-curves" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><path class="ph-c2" pathLength="1" d="M430 -60 C 610 110, 760 420, 1080 560"/><path class="ph-c1" pathLength="1" d="M360 680 C 560 540, 700 170, 1080 40"/></svg>
+<svg class="ph-curves" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><path class="ph-c2" d="M400 -90 C 600 100, 760 430, 1200 680"/><path class="ph-c1" d="M330 720 C 560 540, 700 170, 1200 -60"/></svg>
 <div class="hs-in ph-in">
 <span class="ph-kick">Diario del proyecto</span>
 <h1 id="dia-h" class="ph-h"><span class="ph-l"><span>Así construimos</span></span><span class="ph-l"><span>pasoXti.</span></span></h1>
@@ -2913,7 +2937,7 @@ html.ap-on .hs-in{padding-left:24px}
 <div class="w-auth-side">
 <img class="w-auth-img" src="img/hero-mascotas.jpg" alt="" aria-hidden="true">
 <div class="w-auth-scrim" aria-hidden="true"></div>
-<svg class="ph-curves" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><path class="ph-c2" pathLength="1" d="M430 -60 C 610 110, 760 420, 1080 560"/><path class="ph-c1" pathLength="1" d="M360 680 C 560 540, 700 170, 1080 40"/></svg>
+<svg class="ph-curves" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><path class="ph-c2" d="M400 -90 C 600 100, 760 430, 1200 680"/><path class="ph-c1" d="M330 720 C 560 540, 700 170, 1200 -60"/></svg>
 <img class="w-auth-logo" src="img/logo-neg.png" alt="pasoXti" width="520" height="164">
 <div class="w-auth-txt">
 <h2 class="w-h1">{{wAuthTitle}}</h2>
@@ -3058,7 +3082,7 @@ html.ap-on .hs-in{padding-left:24px}
 <sc-if value="{{wInApp}}" hint-placeholder-val="{{ false }}">
 <section class="w-sec w-appsec">
 <div class="w-in">
-<div class="w-hello"><svg class="ph-curves" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><path class="ph-c2" pathLength="1" d="M430 -60 C 610 110, 760 420, 1080 560"/><path class="ph-c1" pathLength="1" d="M360 680 C 560 540, 700 170, 1080 40"/></svg><div class="w-hello-t"><p>Hola, {{wMeName}}</p><span>A un paso de ti</span></div><img class="w-hello-logo" src="img/logo-neg.png" alt="pasoXti" width="520" height="164"></div>
+<div class="w-hello"><svg class="ph-curves" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><path class="ph-c2" d="M400 -90 C 600 100, 760 430, 1200 680"/><path class="ph-c1" d="M330 720 C 560 540, 700 170, 1200 -60"/></svg><div class="w-hello-t"><p>Hola, {{wMeName}}</p><span>A un paso de ti</span></div><img class="w-hello-logo" src="img/logo-neg.png" alt="pasoXti" width="520" height="164"></div>
 <nav class="w-sub" aria-label="Tu cuenta">
 <div class="w-subtabs">
 <button type="button" class="w-tab" aria-current="{{wTDesc}}" onClick="{{wGoDesc}}"><svg class="w-ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Descubrir</button>
