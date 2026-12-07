@@ -1454,6 +1454,30 @@ html.ap-on .hs-in{padding-left:24px}
 @media (max-width: 760px){.el-yes{grid-template-rows:none}.el-t{height:140px;min-height:0}.el-sec .hs-toggle{display:flex;width:100%;box-sizing:border-box}.el-sec .hs-toggle .px-tab{flex:1;font-size:14px;padding:10px 8px;white-space:nowrap}}
 .el-t img{position:absolute;inset:0}
 </style>
+
+<style>
+/* v23: bloque de la app */
+.app{background:var(--blanco);padding:clamp(56px,9svh,104px) 0;overflow:hidden}
+.app-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.app-c{display:flex;flex-direction:column;gap:22px;align-items:flex-start}
+.app-badges{display:flex;flex-wrap:wrap;gap:12px}
+.app-b{display:inline-flex;align-items:center;gap:12px;background:var(--noche);color:var(--blanco);border-radius:14px;padding:10px 20px 10px 16px;font-weight:600;font-size:19px;line-height:1.1}
+.app-b small{display:block;font-size:12px;font-weight:400;opacity:0.85}
+.app-b svg{width:26px;height:26px;fill:none;stroke:var(--blanco);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.app-v{position:relative;height:clamp(560px,70svh,600px)}
+.app-ph{position:absolute;width:250px;height:510px;box-shadow:0 50px 80px -40px rgba(22,49,58,0.7)}
+.app-ph .px-scr{gap:10px;padding:14px 14px 16px;animation:none}
+.app-ph .px-li{padding:10px 12px;font-size:13px}
+.app-ph .px-fake-btn{margin-top:auto;padding:11px;font-size:13px}
+.app-ph .ap-ph-pills .px-pill{font-size:12px;padding:6px 10px}
+.app-ph-a{left:6%;top:3%;transform:rotate(-18deg);z-index:1}
+.app-ph-b{right:4%;top:6%;z-index:2}
+.app-prof{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:13px;color:var(--gris2)}
+.app-prof strong{font-family:'Nunito Sans',system-ui,sans-serif;font-size:19px;color:var(--noche)}
+.app-av{width:64px;height:64px;font-size:24px;margin-bottom:4px}
+@media (max-width: 900px){.app-g{grid-template-columns:minmax(0,1fr)}.app-v{height:500px;max-width:520px;width:100%;justify-self:center}}
+@media (max-width: 480px){.app-v{height:430px}.app-ph{width:200px;height:410px}.app-ph-a{left:-4%}.app-ph-b{right:-2%}}
+</style>
 </head>
 <body>
 <template id="dc-template">
@@ -1592,6 +1616,34 @@ html.ap-on .hs-in{padding-left:24px}
 </div>
 <p class="tr-cap">Modelo de acreditación</p>
 </div>
+</div>
+</section>
+
+<section class="app" aria-labelledby="app-t">
+<div class="hs-in app-g">
+<div class="app-c">
+<h2 id="app-t" class="hs-h"><span class="wd" style="--w: 0">Toda</span> <span class="wd" style="--w: 1">la</span> <span class="wd" style="--w: 2">ayuda</span> <span class="wd" style="--w: 3">en</span> <span class="wd" style="--w: 4">una</span> <span class="wd" style="--w: 5">sola</span> <span class="wd" style="--w: 6">app.</span></h2>
+<p class="hs-p px-serif">Descarga pasoXti y encuentra estudiantes verificados cerca de casa, cuando lo necesites.</p>
+<div class="app-badges">
+<span class="app-b"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg><span><small>Disponible en</small>App Store</span></span>
+<span class="app-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l14-8.5z"/></svg><span><small>Disponible en</small>Google Play</span></span>
+</div>
+<p class="ap-note">Para iPhone y Android, desde el 1 de octubre de 2027.</p>
+</div>
+<div class="app-v" aria-hidden="true"><div class="px-phone app-ph app-ph-a"><div class="px-screen"><div class="ap-ph-h"><span class="tr-logo">paso<b>X</b>ti</span><span class="ap-ph-m">Maqueta</span></div><div class="px-scr">
+<p class="ap-ph-t">Hola, Ana</p>
+<div class="ap-ph-pills"><span class="px-pill px-pill-on">Paseo</span><span class="px-pill">Visita a casa</span><span class="px-pill">Compañía</span><span class="px-pill">Recados</span></div>
+<div class="px-li ap-row"><span>Cuándo</span><span>Jueves, 17:00</span></div>
+<div class="ap-ph-card"><span class="ap-ph-av">L</span><span><strong>Laura</strong>Estudiante de Turismo</span><span class="px-ok"></span></div>
+<div class="ap-ph-card"><span class="ap-ph-av">M</span><span><strong>Marc</strong>Estudiante de ADE</span><span class="px-ok"></span></div>
+<div class="px-fake-btn">Buscar estudiantes</div>
+</div></div></div><div class="px-phone app-ph app-ph-b"><div class="px-screen"><div class="ap-ph-h"><span class="tr-logo">paso<b>X</b>ti</span><span class="ap-ph-m">Maqueta</span></div><div class="px-scr">
+<div class="app-prof"><span class="ap-ph-av app-av">L</span><strong>Laura</strong><span>Estudiante de Turismo en la UIB</span></div>
+<div class="px-li"><span class="px-ok"></span>Perfil verificado</div>
+<div class="ap-ph-pills"><span class="px-pill">Paseos</span><span class="px-pill">Compañía</span><span class="px-pill">Compras</span></div>
+<div class="px-li ap-row"><span>Zona</span><span>Pere Garau</span></div>
+<div class="px-fake-btn">Escribir a Laura</div>
+</div></div></div></div>
 </div>
 </section>
 
