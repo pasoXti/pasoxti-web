@@ -1711,6 +1711,163 @@ html.ap-on .hs-in{padding-left:24px}
 .w-sec .w-qchip{flex:none}
 }
 @media (max-width: 360px){.w-sec .w-tab{font-size:11px}}
+
+/* v27: portada, negocios y quiénes somos más visuales */
+.hm3{background:linear-gradient(180deg,var(--blanco) 0%,var(--hielo) 100%);padding:clamp(64px,8vw,112px) 0;overflow:clip}
+.hm3-g{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);gap:40px 56px;align-items:center}
+.hm3-txt{display:flex;flex-direction:column;gap:18px;min-width:0}
+.hm3-steps{list-style:none;margin:6px 0 4px;padding:0;display:flex;flex-direction:column;gap:10px}
+.hm3-st{position:relative;display:flex;gap:16px;align-items:flex-start;padding:14px 16px;border-radius:22px;background:var(--blanco);box-shadow:0 14px 30px -24px rgba(22,49,58,0.6);overflow:hidden}
+.hm3-st::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--ambar-t),rgba(253,241,216,0));opacity:0;transition:opacity 300ms ease}
+.hm3-st > span{position:relative}
+.hm3-st > span:last-child{display:flex;flex-direction:column;gap:2px;font-size:16px;line-height:1.45;color:var(--gris2)}
+.hm3-st strong{font-family:var(--f-tit);font-size:20px;color:var(--noche);letter-spacing:-0.01em}
+.hm3-n{flex:none;width:40px;height:40px;border-radius:50%;background:var(--hielo);color:var(--mar);font-family:var(--f-tit);font-weight:700;font-size:18px;display:flex;align-items:center;justify-content:center}
+.hm3-st1::before,.hm3-st1 .hm3-n{animation:hm3-a 12s infinite}
+.hm3-st2::before,.hm3-st2 .hm3-n{animation:hm3-b 12s infinite}
+.hm3-st3::before,.hm3-st3 .hm3-n{animation:hm3-c 12s infinite}
+@keyframes hm3-a{0%,30%{opacity:1}36%,100%{opacity:0.55}}
+@keyframes hm3-b{0%,30%{opacity:0.55}36%,63%{opacity:1}69%,100%{opacity:0.55}}
+@keyframes hm3-c{0%,63%{opacity:0.55}69%,97%{opacity:1}100%{opacity:0.55}}
+.hm3-map{position:relative;aspect-ratio:600/460;border-radius:36px;overflow:hidden;box-shadow:0 40px 80px -46px rgba(22,49,58,0.7);background:#E3EEF8;min-width:0}
+.hm3-svg{position:absolute;inset:0;width:100%;height:100%}
+.hm3-link{stroke-dashoffset:1;animation:hm3-link 12s infinite}
+@keyframes hm3-link{0%,36%{opacity:0;stroke-dashoffset:1}44%{opacity:1}54%,92%{opacity:1;stroke-dashoffset:0}97%,100%{opacity:0;stroke-dashoffset:0}}
+.hm3-you{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:var(--ambar);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 5px var(--blanco),0 14px 26px -12px rgba(22,49,58,0.7);z-index:3}
+.hm3-you svg{width:28px;height:28px;fill:var(--noche)}
+.hm3-ring{position:absolute;left:50%;top:50%;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;border:3px solid rgba(21,101,168,0.45);background:rgba(21,101,168,0.08);animation:hm3-ring 3s ease-out infinite}
+.hm3-ring2{animation-delay:1.5s}
+@keyframes hm3-ring{0%{transform:scale(0.3);opacity:0.9}100%{transform:scale(1);opacity:0}}
+.hm3-pin{position:absolute;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 4px var(--blanco),0 12px 24px -10px rgba(22,49,58,0.7);z-index:2;animation:hm3-pin 12s infinite backwards}
+.hm3-pin img{width:100%;height:100%;object-fit:cover;display:block}
+.hm3-p1{left:32.7%;top:27.8%}.hm3-p2{left:66%;top:34%;animation-delay:.25s}.hm3-p3{left:38%;top:72%;animation-delay:.5s}.hm3-p4{left:15%;top:52%;animation-delay:.75s}
+@keyframes hm3-pin{0%{opacity:0;transform:scale(0.6)}5%,95%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(0.9)}}
+.hm3-p1{animation-name:hm3-pin1}
+@keyframes hm3-pin1{0%{opacity:0;transform:scale(0.6)}5%,33%{opacity:1;transform:scale(1)}40%,95%{opacity:1;transform:scale(1.22)}100%{opacity:0;transform:scale(0.9)}}
+.hm3-chat{position:absolute;left:6%;top:6%;max-width:46%;background:var(--blanco);color:var(--noche);font-size:15px;line-height:1.4;font-weight:600;padding:12px 16px;border-radius:18px 18px 18px 6px;box-shadow:0 16px 30px -18px rgba(22,49,58,0.7);z-index:4;animation:hm3-chat 12s infinite}
+@keyframes hm3-chat{0%,44%{opacity:0;transform:translateY(10px)}50%,63%{opacity:1;transform:none}68%,100%{opacity:0;transform:translateY(-6px)}}
+.hm3-qr{position:absolute;right:4%;bottom:7%;width:min(40%,210px);background:linear-gradient(160deg,var(--mar) 0%,#0F4C80 100%);color:var(--blanco);border-radius:22px;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 26px 50px -24px rgba(22,49,58,0.9);z-index:4;animation:hm3-qr 12s infinite;overflow:hidden}
+@keyframes hm3-qr{0%,66%{opacity:0;transform:translateY(16px) scale(0.96)}72%,95%{opacity:1;transform:none}100%{opacity:0}}
+.hm3-qrlogo{width:84px;height:auto;background:var(--blanco);border-radius:8px;padding:4px 6px}
+.hm3-qrrow{display:flex;align-items:center;gap:10px}
+.hm3-qrph{width:40px;height:40px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--blanco)}
+.hm3-qrrow > span{display:flex;flex-direction:column;font-size:12px;line-height:1.3}
+.hm3-qrrow strong{font-size:16px}
+.hm3-qrcode{display:block;height:74px;border-radius:12px;background:var(--blanco) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 21 21' shape-rendering='crispEdges'%3E%3Cpath fill='%2316313A' d='M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0zM2 2v3h3V2zM16 2v3h3V2zM2 16v3h3v-3zM9 0h2v2H9zM9 3h3v2H9zM8 6h2v3H8zM11 8h3v2h-3zM15 9h2v2h-2zM18 8h3v3h-3zM9 11h2v3H9zM12 12h3v2h-3zM16 13h2v3h-2zM19 15h2v2h-2zM9 15h2v2H9zM12 16h2v5h-2zM15 18h3v3h-3zM9 19h2v2H9zM0 9h3v2H0zM4 8h3v2H4z'/%3E%3C/svg%3E") center/62px no-repeat}
+.hm3-qr .px-scan{top:auto;bottom:22px}
+.hm3-tag{position:absolute;left:14px;bottom:12px;font-size:12px;font-weight:600;color:var(--noche);background:rgba(255,255,255,0.85);padding:4px 10px;border-radius:999px;z-index:5}
+@media (max-width: 900px){.hm3-g{grid-template-columns:minmax(0,1fr)}.hm3-map{order:-1}}
+@media (max-width: 560px){.hm3-pin{width:46px;height:46px;margin:-23px 0 0 -23px}.hm3-ring{width:200px;height:200px;margin:-100px 0 0 -100px}.hm3-chat{font-size:13px;max-width:58%;padding:9px 12px}.hm3-qr{width:52%;padding:10px;gap:6px}.hm3-qrcode{height:52px;background-size:44px}.hm3-qrlogo{width:64px}}
+@media (prefers-reduced-motion: reduce){.hm3-st::before,.hm3-n,.hm3-link,.hm3-ring,.hm3-pin,.hm3-chat,.hm3-qr{animation:none !important}.hm3-link{stroke-dashoffset:0}.hm3-ring{opacity:0.5}.hm3-chat{display:none}}
+/* iconos de negocio */
+.ng-ic{display:inline-block;width:56px;height:56px;border-radius:18px;background:var(--mar) center/30px no-repeat;flex:none}
+.ng-ic-vet{background-color:var(--mar);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cellipse cx='7' cy='8' rx='2' ry='2.6'/%3E%3Cellipse cx='12' cy='5.6' rx='2' ry='2.6'/%3E%3Cellipse cx='17' cy='8' rx='2' ry='2.6'/%3E%3Cpath d='M12 11c-3 0-6 4.4-6 7 0 1.6 1.2 2.5 2.8 2.5 1.3 0 2-.7 3.2-.7s1.9.7 3.2.7c1.6 0 2.8-.9 2.8-2.5 0-2.6-3-7-6-7z'/%3E%3C/svg%3E")}
+.ng-ic-shop{background-color:var(--ambar);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316313A' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M5 8h14l-1.2 12H6.2z'/%3E%3Cpath d='M9 8V6.5a3 3 0 0 1 6 0V8'/%3E%3C/svg%3E")}
+.ng-ic-farm{background-color:var(--noche);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23F4A300'%3E%3Cpath d='M9 3h6v6h6v6h-6v6H9v-6H3V9h6z'/%3E%3C/svg%3E")}
+.hn-ics{display:flex;gap:10px}
+.hs-neg .hs-head{flex:1 1 420px}
+.hs-neg-g{align-items:center}
+/* negocios */
+.ng-who{background:var(--blanco);padding:clamp(56px,7vw,96px) 0 32px}
+.ng-types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ng-type{border:2px solid var(--hielo2);background:var(--blanco);border-radius:28px;padding:24px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-align:left;font:inherit;color:var(--noche);cursor:pointer;transition:transform 160ms var(--ease-out),border-color 160ms ease,box-shadow 200ms ease}
+.ng-type:active{transform:scale(0.98)}
+.ng-type-t{font-family:var(--f-tit);font-weight:700;font-size:22px;letter-spacing:-0.01em}
+.ng-type-d{font-size:16px;line-height:1.45;color:var(--gris2)}
+.ng-type[aria-pressed="true"]{border-color:var(--mar);box-shadow:0 24px 44px -28px rgba(21,101,168,0.8);background:linear-gradient(180deg,#F4F9FD,var(--blanco))}
+.ng-type:focus-visible,.ng-zone:focus-visible{outline:3px solid var(--ambar);outline-offset:3px}
+@media (hover: hover) and (pointer: fine){.ng-type:hover{border-color:var(--mar2)}}
+.ng-demo{background:var(--blanco);padding:24px 0 clamp(56px,7vw,96px)}
+.ng-demo-g{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,0.75fr);gap:32px 56px;align-items:center}
+.ng-demo-txt{display:flex;flex-direction:column;gap:16px;min-width:0}
+.ng-mapc{border-radius:30px;overflow:hidden;box-shadow:0 30px 60px -40px rgba(22,49,58,0.7)}
+.ng-map{position:relative;aspect-ratio:520/320}
+.ng-map svg{position:absolute;inset:0;width:100%;height:100%}
+.ng-zone{position:absolute;transform:translate(-50%,-50%);border:0;background:var(--blanco);color:var(--noche);font:inherit;font-weight:700;font-size:14px;padding:8px 14px 8px 10px;border-radius:999px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;box-shadow:0 10px 20px -12px rgba(22,49,58,0.7);white-space:nowrap;transition:background-color 160ms ease,color 160ms ease,transform 160ms var(--ease-out);min-height:40px}
+.ng-zone:active{transform:translate(-50%,-50%) scale(0.96)}
+.ng-zone-dot{width:12px;height:12px;border-radius:50%;background:var(--mar2);position:relative}
+.ng-zone-on{background:var(--noche);color:var(--blanco)}
+.ng-zone-on .ng-zone-dot{background:var(--ambar)}
+.ng-zone-on .ng-zone-dot::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid var(--ambar);animation:hm3-ring 1.8s ease-out infinite}
+.ng-maptag{position:absolute;right:12px;bottom:10px;font-size:12px;font-weight:600;background:rgba(255,255,255,0.85);padding:4px 10px;border-radius:999px}
+.ng-phone-w{display:flex;flex-direction:column;align-items:center;gap:12px;min-width:0}
+.ng-phone{width:min(100%,300px);background:var(--hielo);border:10px solid var(--noche);border-radius:44px;padding:16px 14px 22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 40px 70px -40px rgba(22,49,58,0.9);transform:rotate(2deg)}
+.ng-ph-top{display:flex;justify-content:space-between;align-items:center}
+.ng-ph-top img{width:86px;height:auto}
+.ng-ph-loc{font-size:12px;font-weight:700;background:var(--blanco);padding:5px 10px;border-radius:999px;color:var(--mar)}
+.ng-ph-h{margin:0;font-family:var(--f-tit);font-weight:700;font-size:18px;color:var(--noche)}
+.ng-ph-card{display:flex;align-items:center;gap:10px;background:var(--blanco);border-radius:16px;padding:10px}
+.ng-ph-card img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.ng-ph-card > span{display:flex;flex-direction:column;font-size:12px;color:var(--gris2)}
+.ng-ph-card strong{font-size:15px;color:var(--noche)}
+.ng-ph-card2{opacity:0.7}
+.ng-ad{display:flex;flex-direction:column;gap:10px;border-radius:18px;padding:12px;background:linear-gradient(140deg,var(--ambar) 0%,#FFC54A 100%);color:var(--noche);box-shadow:0 18px 30px -20px rgba(244,163,0,0.9);animation:ng-ad 420ms var(--ease-out)}
+@keyframes ng-ad{from{opacity:0;transform:scale(0.95)}}
+.ng-ad-k{font-size:11px;font-weight:700}
+.ng-ad-row{display:flex;gap:10px;align-items:center}
+.ng-ad-row .ng-ic{width:44px;height:44px;border-radius:14px;background-size:24px}
+.ng-ad-row > span:last-child{display:flex;flex-direction:column;font-size:12px;line-height:1.35}
+.ng-ad-row strong{font-size:15px}
+.ng-ad-btn{align-self:flex-start;background:var(--noche);color:var(--blanco);font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px}
+.ng-note{margin:0;font-size:13px;color:var(--gris2);text-align:center}
+.ng-price-g{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);gap:20px;align-items:stretch}
+.ng-price{position:relative;overflow:hidden;background:linear-gradient(150deg,var(--mar) 0%,#0F4C80 100%);color:var(--blanco);border-radius:32px;padding:32px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;grid-row:span 2}
+.ng-price h3{margin:0;font-family:var(--f-tit);font-size:26px}
+.ng-price .ap-price{color:var(--blanco)}
+.ng-price .px-serif{margin:0;color:#DCEAF6;font-size:16px;line-height:1.55;max-width:420px}
+.ng-price .hs-b{margin-top:8px}
+.ng-price-x{position:absolute;right:-40px;bottom:-30px;width:220px;height:auto;opacity:0.22;pointer-events:none}
+.ng-steps,.ng-col-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.ng-steps li,.ng-col-list li{display:flex;gap:16px;align-items:flex-start;background:var(--blanco);border-radius:22px;padding:16px 18px}
+.ng-steps li > span:last-child,.ng-col-list li > span:last-child{display:flex;flex-direction:column;gap:2px;font-size:16px;line-height:1.45;color:var(--gris2)}
+.ng-steps strong,.ng-col-list strong{font-family:var(--f-tit);font-size:19px;color:var(--noche)}
+.ng-step-i{flex:none;width:44px;height:44px;border-radius:14px;background:var(--mar) center/24px no-repeat}
+.ng-si-mail{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linejoin='round'%3E%3Crect x='3.5' y='5.5' width='17' height='13' rx='2.5'/%3E%3Cpath d='M4 7l8 6 8-6'/%3E%3C/svg%3E")}
+.ng-si-pin{background-color:var(--ambar);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316313A' stroke-width='2'%3E%3Cpath d='M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z'/%3E%3Ccircle cx='12' cy='10' r='2.4'/%3E%3C/svg%3E")}
+.ng-si-eye{background-color:var(--noche);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2'%3E%3Cpath d='M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E")}
+.ng-si-flyer{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M6 3.5h9l3.5 3.5v13.5H6z'/%3E%3Cpath d='M9 11h6M9 15h6'/%3E%3C/svg%3E")}
+.ng-si-ok{background-color:var(--ambar);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316313A' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l7 3v5c0 4.4-3 8-7 10-4-2-7-5.6-7-10V6z'/%3E%3Cpath d='M8.8 12l2.2 2.2 4.2-4.4'/%3E%3C/svg%3E")}
+.ng-si-cal{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'%3E%3Crect x='4' y='5.5' width='16' height='14' rx='3'/%3E%3Cpath d='M8 3.5v4M16 3.5v4M4 10h16'/%3E%3C/svg%3E")}
+.ng-si-tap{background-color:var(--noche);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linejoin='round'%3E%3Crect x='6.5' y='2.5' width='11' height='19' rx='3'/%3E%3Cpath d='M10.5 18h3'/%3E%3C/svg%3E")}
+.ng-warn{display:flex;gap:14px;align-items:flex-start;background:var(--ambar-t);border-radius:22px;padding:16px 18px}
+.ng-warn p{margin:0;font-size:15px;line-height:1.55;color:var(--noche)}
+.ng-warn-i{flex:none;width:32px;height:32px;border-radius:50%;background:var(--ambar);color:var(--noche);font-weight:800;display:flex;align-items:center;justify-content:center}
+.ng-col{background:var(--noche);color:var(--blanco);padding:clamp(64px,8vw,104px) 0}
+.ng-col .hs-h{color:var(--blanco)}.ng-col .hs-p{color:#D7E2E8}
+.ng-col-g{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,0.9fr);gap:40px 64px;align-items:center}
+.ng-col-txt{display:flex;flex-direction:column;gap:18px;min-width:0}
+.ng-col-list li{background:rgba(255,255,255,0.07)}
+.ng-col-list strong{color:var(--blanco)}.ng-col-list li > span:last-child{color:#C9D7DE}
+.ng-col .hs-b-noche{background:var(--ambar);color:var(--noche)}
+.ng-flyer-w{display:flex;flex-direction:column;align-items:center;gap:14px}
+.ng-flyer{width:min(100%,320px);aspect-ratio:105/148;background:var(--blanco);color:var(--noche);border-radius:10px;padding:22px 20px;display:flex;flex-direction:column;gap:10px;box-shadow:0 40px 70px -30px rgba(0,0,0,0.6);transform:rotate(-3deg);position:relative;overflow:hidden}
+.ng-flyer::before{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;background:url(img/logo-x.png) center/contain no-repeat;opacity:0.16}
+.ng-fl-logo{width:120px;height:auto}
+.ng-fl-h{margin:0;font-family:var(--f-tit);font-weight:700;font-size:22px;line-height:1.1;letter-spacing:-0.02em}
+.ng-fl-p{margin:0;font-size:13px;line-height:1.45;color:var(--gris2)}
+.ng-fl-code{display:flex;flex-direction:column;gap:2px;background:var(--ambar);border-radius:14px;padding:10px 12px;font-size:12px;margin-top:auto}
+.ng-fl-code strong{font-family:var(--f-tit);font-size:24px;letter-spacing:0.02em}
+.ng-fl-qr{display:flex;gap:10px;align-items:center;font-size:12px;font-weight:600}
+.ng-fl-qrc{width:58px;height:58px;flex:none;position:relative;overflow:hidden;background-size:46px;box-shadow:inset 0 0 0 2px var(--hielo2)}
+.ng-fl-img{width:100%;flex:1 1 auto;min-height:0;object-fit:cover;border-radius:12px}
+.ng-price .ap-price small{color:#DCEAF6}
+.ng-col .ng-note{color:#C9D7DE}
+@media (max-width: 900px){.ng-types{grid-template-columns:minmax(0,1fr)}.ng-type{flex-direction:row;flex-wrap:wrap;align-items:center}.ng-type-d{flex:1 1 100%}.ng-demo-g,.ng-price-g,.ng-col-g{grid-template-columns:minmax(0,1fr)}.ng-price{grid-row:auto}}
+@media (max-width: 560px){.ng-map{aspect-ratio:1/1}.ng-zone{font-size:12px;padding:6px 10px 6px 8px;min-height:34px}.ng-zone-t{max-width:112px;overflow:hidden;text-overflow:ellipsis}}
+@media (prefers-reduced-motion: reduce){.ng-ad{animation:none}.ng-zone-on .ng-zone-dot::after{animation:none}}
+/* quiénes somos */
+.qs-val-i{width:52px;height:52px;border-radius:16px;background-size:28px}
+.qs-av{flex:none;width:52px;height:52px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;letter-spacing:0}
+.qs-a1{background:var(--mar);color:var(--blanco)}.qs-a2{background:var(--ambar);color:var(--noche)}.qs-a3{background:var(--noche);color:var(--blanco)}.qs-a4{background:var(--mar2);color:var(--blanco)}
+.qs-road{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:0;position:relative}
+.qs-road::before{content:"";position:absolute;left:15px;top:10px;bottom:10px;width:4px;border-radius:4px;background:linear-gradient(180deg,var(--mar) 0%,var(--ambar) 100%)}
+.qs-road li{position:relative;padding:0 0 22px 52px;display:flex;flex-direction:column;gap:2px;font-size:16px;line-height:1.45;color:var(--gris2)}
+.qs-road li::before{content:"";position:absolute;left:5px;top:3px;width:24px;height:24px;border-radius:50%;background:var(--blanco);box-shadow:inset 0 0 0 4px var(--mar)}
+.qs-road strong{font-family:var(--f-tit);font-size:20px;color:var(--noche)}
+.qs-r-d{font-size:13px;font-weight:700;color:var(--mar)}
+.qs-r-done::before{background:var(--mar) !important}
+.qs-r-key::before{background:var(--ambar) !important;box-shadow:0 0 0 5px rgba(244,163,0,0.3),inset 0 0 0 4px var(--ambar) !important}
+.qs-r-next::before{box-shadow:inset 0 0 0 4px var(--ambar) !important}
 </style>
 </head>
 <body>
@@ -1820,9 +1977,45 @@ html.ap-on .hs-in{padding-left:24px}
 </section>
 
 
+<section class="hm3" aria-labelledby="hm3-t">
+<div class="hs-in hm3-g">
+<div class="hm3-txt">
+<h2 id="hm3-t" class="hs-h">A un paso de ti, de verdad.</h2>
+<p class="hs-p px-serif">Así funciona pasoXti en tu barrio.</p>
+<ol class="hm3-steps">
+<li class="hm3-st hm3-st1"><span class="hm3-n" aria-hidden="true">1</span><span><strong>Mira quién hay cerca</strong><span>Estudiantes verificados a pocos minutos de casa. Mirar es gratis.</span></span></li>
+<li class="hm3-st hm3-st2"><span class="hm3-n" aria-hidden="true">2</span><span><strong>Dad el paso los dos</strong><span>Si encajáis, acordáis por el chat el día, la hora y el precio.</span></span></li>
+<li class="hm3-st hm3-st3"><span class="hm3-n" aria-hidden="true">3</span><span><strong>Comprueba su QR al llegar</strong><span>Escaneas su acreditación y sabes quién llama a la puerta.</span></span></li>
+</ol>
+<div class="hs-btns"><button type="button" class="hs-b hs-b-amber" onClick="{{wGoSignupAny}}">Crear cuenta gratis</button></div>
+</div>
+<div class="hm3-map" aria-hidden="true">
+<svg class="hm3-svg" viewBox="0 0 600 460" preserveAspectRatio="xMidYMid slice">
+<rect width="600" height="460" fill="#E3EEF8"/>
+<path d="M0 372 C 90 350, 170 392, 260 376 C 350 360, 430 398, 520 380 C 560 372, 585 378, 600 372 L600 460 L0 460Z" fill="#B9D6EF"/>
+<path d="M0 396 C 110 380, 190 414, 290 400 C 380 388, 470 420, 600 400" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round" opacity=".8"/>
+<ellipse cx="470" cy="110" rx="70" ry="44" fill="#CFE6C9"/>
+<ellipse cx="118" cy="250" rx="46" ry="30" fill="#CFE6C9"/>
+<g fill="none" stroke="#fff" stroke-linecap="round"><path d="M-10 90 C 150 110, 330 70, 610 120" stroke-width="16"/><path d="M-10 230 C 180 210, 360 250, 610 220" stroke-width="20"/><path d="M120 -10 C 140 120, 110 240, 150 380" stroke-width="14"/><path d="M330 -10 C 310 130, 350 250, 330 370" stroke-width="18"/><path d="M500 -10 C 520 120, 480 250, 510 370" stroke-width="12"/><path d="M-10 320 C 170 300, 400 330, 610 300" stroke-width="10"/></g>
+<path class="hm3-link" pathLength="1" d="M300 230 C 250 180, 230 140, 196 128" fill="none" stroke="#1565A8" stroke-width="5" stroke-linecap="round" stroke-dasharray="0.03 0.03"/>
+</svg>
+<span class="hm3-ring"></span><span class="hm3-ring hm3-ring2"></span>
+<span class="hm3-you"><svg viewBox="0 0 24 24"><path d="M4 11.5L12 5l8 6.5V20h-5.5v-5h-5v5H4z"/></svg></span>
+<span class="hm3-pin hm3-p1"><img src="img/p/laura.jpg" alt=""></span>
+<span class="hm3-pin hm3-p2"><img src="img/p/marc.jpg" alt=""></span>
+<span class="hm3-pin hm3-p3"><img src="img/p/aina.jpg" alt=""></span>
+<span class="hm3-pin hm3-p4"><img src="img/p/pau.jpg" alt=""></span>
+<span class="hm3-chat">¡Hola! Soy Laura. ¿Te va bien el jueves a las 17:00?</span>
+<span class="hm3-qr"><img class="hm3-qrlogo" src="img/logo.png" alt=""><span class="hm3-qrrow"><img class="hm3-qrph" src="img/p/laura.jpg" alt=""><span><strong>Laura</strong><span>Estudiante verificada</span></span></span><span class="hm3-qrcode"></span><span class="px-scan"></span></span>
+<span class="hm3-tag">Plano de ejemplo</span>
+</div>
+</div>
+</section>
+
 <section class="hs hs-neg" aria-labelledby="hs-neg-t">
 <div class="hs-in hs-neg-g">
 <div class="hs-head"><h2 id="hs-neg-t" class="hs-h hs-h-s">¿Tienes una clínica veterinaria, una tienda de mascotas o una farmacia?</h2><p class="hs-p px-serif">Que las familias de tu barrio te encuentren.</p></div>
+<div class="hn-ics" aria-hidden="true"><span class="ng-ic ng-ic-vet"></span><span class="ng-ic ng-ic-shop"></span><span class="ng-ic ng-ic-farm"></span></div>
 <button type="button" class="hs-b hs-b-noche" onClick="{{goNegocios}}">Anúnciate con nosotras</button>
 </div>
 </section>
@@ -2441,24 +2634,78 @@ html.ap-on .hs-in{padding-left:24px}
 </div>
 </section>
 
-<section class="hs ap-sec" aria-labelledby="ng-p-t">
+<section class="hs ng-who" aria-labelledby="ng-w-t">
 <div class="hs-in">
-<div class="hs-head"><h2 id="ng-p-t" class="hs-h"><span class="wd" style="--w: 0">Anuncio</span> <span class="wd" style="--w: 1">por</span> <span class="wd" style="--w: 2">barrio</span></h2></div>
-<div class="ap-two">
-<div class="ap-plan ap-plan-hi ap-plan-big"><span class="ap-badge">Precio de lanzamiento</span><h3>Un barrio, un mes</h3><p class="ap-price">48,40 € <small>/ mes</small></p><p class="px-serif">Son 40,00 € más el 21 % de IVA. Revisaremos este precio en octubre de 2028 según los usuarios activos de cada barrio.</p></div>
-<div class="ap-panel"><h3>Antes de contratar</h3><p class="px-serif">pasoXti empieza el 1 de octubre de 2027 y sin usuarios: las familias de cada barrio irán llegando poco a poco. Anunciarse no garantiza clientes.</p><p class="px-serif">El formato del anuncio y las condiciones de contratación: [pendientes de definir].</p></div>
+<div class="hs-head"><h2 id="ng-w-t" class="hs-h">¿Qué negocio tienes?</h2><p class="hs-p px-serif">Elige el tuyo y mira cómo te verían las familias del barrio.</p></div>
+<div class="ng-types" role="group" aria-label="Tipo de negocio">
+<sc-for list="{{ngTypes}}" as="t" hint-placeholder-count="3"><button type="button" class="ng-type {{t.cls}}" aria-pressed="{{t.on}}" onClick="{{t.pick}}"><span class="ng-ic {{t.ic}}" aria-hidden="true"></span><span class="ng-type-t">{{t.label}}</span><span class="ng-type-d">{{t.desc}}</span></button></sc-for>
 </div>
 </div>
 </section>
 
-<section class="hs ap-sec ap-tint" aria-labelledby="ng-c-t">
+<section class="hs ng-demo" aria-labelledby="ng-d-t">
+<div class="hs-in ng-demo-g">
+<div class="ng-demo-txt">
+<h2 id="ng-d-t" class="hs-h">Un barrio, tus vecinos.</h2>
+<p class="hs-p px-serif">Tu anuncio solo lo ven las familias del barrio que elijas. Pulsa uno en el plano.</p>
+<div class="ng-mapc">
+<div class="ng-map">
+<svg viewBox="0 0 520 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="520" height="320" fill="#E3EEF8"/><path d="M0 262 C 120 240, 220 280, 330 262 C 420 248, 470 270, 520 258 L520 320 L0 320Z" fill="#B9D6EF"/><g fill="none" stroke="#fff" stroke-linecap="round"><path d="M-10 80 C 160 100, 330 60, 530 100" stroke-width="12"/><path d="M-10 180 C 170 160, 340 200, 530 170" stroke-width="14"/><path d="M110 -10 C 130 100, 100 200, 140 270" stroke-width="10"/><path d="M290 -10 C 270 110, 310 190, 290 260" stroke-width="12"/><path d="M430 -10 C 450 100, 410 190, 440 260" stroke-width="10"/></g></svg>
+<sc-for list="{{ngBarrios}}" as="z" hint-placeholder-count="6"><button type="button" class="ng-zone {{z.cls}}" style="left: {{z.x}}%; top: {{z.y}}%" aria-pressed="{{z.on}}" onClick="{{z.pick}}"><span class="ng-zone-dot" aria-hidden="true"></span><span class="ng-zone-t">{{z.label}}</span></button></sc-for>
+<span class="ng-maptag">Plano orientativo</span>
+</div>
+</div>
+</div>
+<div class="ng-phone-w">
+<div class="ng-phone" aria-label="Ejemplo de cómo se vería el anuncio en la app">
+<div class="ng-ph-top"><img src="img/logo.png" alt="pasoXti" width="520" height="164"><span class="ng-ph-loc">{{ngBarrio}}</span></div>
+<p class="ng-ph-h">Estudiantes cerca de ti</p>
+<div class="ng-ph-card"><img src="img/p/laura.jpg" alt=""><span><strong>Laura</strong><span>a 600 m, verificada</span></span></div>
+<div class="ng-ad ng-ad-{{ngKey}}" role="img" aria-label="Anuncio de ejemplo de {{ngAdName}} en {{ngBarrio}}"><span class="ng-ad-k">Anuncio en {{ngBarrio}}</span><span class="ng-ad-row"><span class="ng-ic {{ngIc}}" aria-hidden="true"></span><span><strong>{{ngAdName}}</strong><span>{{ngAdLine}}</span></span></span><span class="ng-ad-btn">Ver en el mapa</span></div>
+<div class="ng-ph-card ng-ph-card2"><img src="img/p/marc.jpg" alt=""><span><strong>Marc</strong><span>a 1,1 km, verificado</span></span></div>
+</div>
+<p class="ng-note">Ejemplo orientativo: el formato del anuncio está pendiente de definir.</p>
+</div>
+</div>
+</section>
+
+<section class="hs ap-sec ap-tint" aria-labelledby="ng-p-t">
 <div class="hs-in">
-<div class="hs-head"><h2 id="ng-c-t" class="hs-h"><span class="wd" style="--w: 0">Colabora</span> <span class="wd" style="--w: 1">con</span> <span class="wd" style="--w: 2">nosotras</span></h2><p class="hs-p px-serif">Buscamos establecimientos en los que las familias ya confían.</p></div>
-<ul class="ap-req">
-<li><h3>Folletos en tu mostrador</h3><p class="px-serif">Si nos lo permites, dejamos folletos de pasoXti en tu establecimiento, con un código de descuento propio para tus clientes.</p></li>
-<li><h3>Tu nombre, solo con permiso</h3><p class="px-serif">Solo usamos el nombre o el logotipo de un colaborador cuando nos da su autorización.</p></li>
+<div class="hs-head"><h2 id="ng-p-t" class="hs-h">Anuncio por barrio</h2></div>
+<div class="ng-price-g">
+<div class="ng-price"><img class="ng-price-x" src="img/logo-x.png" alt="" aria-hidden="true"><span class="ap-badge">Precio de lanzamiento</span><h3>Un barrio, un mes</h3><p class="ap-price">48,40 € <small>/ mes</small></p><p class="px-serif">Son 40,00 € más el 21 % de IVA. Revisaremos este precio en octubre de 2028 según los usuarios activos de cada barrio.</p><a class="hs-b hs-b-amber" href="mailto:info.pasoxti@gmail.com?subject=Anuncio%20por%20barrio">Escríbenos</a></div>
+<ol class="ng-steps">
+<li><span class="ng-step-i ng-si-mail" aria-hidden="true"></span><span><strong>Nos escribes</strong><span>Cuéntanos qué negocio tienes y dónde está.</span></span></li>
+<li><span class="ng-step-i ng-si-pin" aria-hidden="true"></span><span><strong>Eliges el barrio</strong><span>Un anuncio por barrio y mes.</span></span></li>
+<li><span class="ng-step-i ng-si-eye" aria-hidden="true"></span><span><strong>Te ven tus vecinos</strong><span>Las familias de ese barrio te encuentran en la app y en la web.</span></span></li>
+</ol>
+<div class="ng-warn"><span class="ng-warn-i" aria-hidden="true">!</span><p class="px-serif">pasoXti empieza el 1 de octubre de 2027 y sin usuarios: las familias de cada barrio irán llegando poco a poco. Anunciarse no garantiza clientes. El formato del anuncio y las condiciones de contratación están [pendientes de definir].</p></div>
+</div>
+</div>
+</section>
+
+<section class="hs ng-col" aria-labelledby="ng-c-t">
+<div class="hs-in ng-col-g">
+<div class="ng-col-txt">
+<h2 id="ng-c-t" class="hs-h">Colabora con nosotras</h2>
+<p class="hs-p px-serif">Buscamos establecimientos en los que las familias ya confían.</p>
+<ul class="ng-col-list">
+<li><span class="ng-step-i ng-si-flyer" aria-hidden="true"></span><span><strong>Folletos en tu mostrador</strong><span>Si nos lo permites, dejamos folletos de pasoXti con un código de descuento propio para tus clientes.</span></span></li>
+<li><span class="ng-step-i ng-si-ok" aria-hidden="true"></span><span><strong>Tu nombre, solo con permiso</strong><span>Solo usamos el nombre o el logotipo de un colaborador cuando nos da su autorización.</span></span></li>
 </ul>
 <div class="hs-btns"><a class="hs-b hs-b-noche" href="mailto:info.pasoxti@gmail.com?subject=Colaboraci%C3%B3n">Proponer una colaboración</a></div>
+</div>
+<div class="ng-flyer-w">
+<div class="ng-flyer" role="img" aria-label="Folleto de ejemplo con el código {{ngCode}}">
+<img class="ng-fl-logo" src="img/logo.png" alt="" width="520" height="164">
+<p class="ng-fl-h">Alguien de confianza, a un paso de casa.</p>
+<p class="ng-fl-p">Estudiantes verificados para tu mascota o tu familiar mayor.</p>
+<img class="ng-fl-img" src="img/paseos.jpg" alt="">
+<div class="ng-fl-code"><span>Tu código</span><strong>{{ngCode}}</strong><span>{{ngCodeTxt}}</span></div>
+<div class="ng-fl-qr"><span class="hm3-qrcode ng-fl-qrc"><span class="px-scan"></span></span><span>Escanea y crea tu cuenta gratis</span></div>
+</div>
+<p class="ng-note">Boceto de folleto A6. {{ngCodeNote}}</p>
+</div>
 </div>
 </section>
 </sc-if>
@@ -2508,10 +2755,10 @@ html.ap-on .hs-in{padding-left:24px}
 <div style="max-width: 1200px; margin: 0 auto; padding: 104px 24px; display: flex; flex-direction: column; gap: 40px">
 <h2 style="font-family: 'Nunito Sans', system-ui, sans-serif; margin: 0; font-size: clamp(34px, 4.4vw, 60px); line-height: 1.02; letter-spacing: -0.03em; font-weight: 700"><span class="wd" style="--w: 0">Lo</span> <span class="wd" style="--w: 1">que</span> <span class="wd" style="--w: 2">nos</span> <span class="wd" style="--w: 3">mueve</span></h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
-<div style="background: #FFFFFF; border-radius: 32px; padding: 28px; display: flex; flex-direction: column; gap: 10px"><h3 style="font-family: 'Nunito Sans', system-ui, sans-serif; margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em">Confianza</h3><p class="px-serif" style="margin: 0; font-size: 17px; line-height: 1.55; color: #2C454E">Verificamos a cada estudiante antes de que pueda ofrecer nada.</p></div>
-<div style="background: #FFFFFF; border-radius: 32px; padding: 28px; display: flex; flex-direction: column; gap: 10px"><h3 style="font-family: 'Nunito Sans', system-ui, sans-serif; margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em">Flexibilidad</h3><p class="px-serif" style="margin: 0; font-size: 17px; line-height: 1.55; color: #2C454E">Cada estudiante elige qué encargos acepta según sus clases.</p></div>
-<div style="background: #FFFFFF; border-radius: 32px; padding: 28px; display: flex; flex-direction: column; gap: 10px"><h3 style="font-family: 'Nunito Sans', system-ui, sans-serif; margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em">Cercanía</h3><p class="px-serif" style="margin: 0; font-size: 17px; line-height: 1.55; color: #2C454E">Ayuda entre vecinos del mismo barrio, de generaciones distintas.</p></div>
-<div style="background: #FFFFFF; border-radius: 32px; padding: 28px; display: flex; flex-direction: column; gap: 10px"><h3 style="font-family: 'Nunito Sans', system-ui, sans-serif; margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em">Sencillez</h3><p class="px-serif" style="margin: 0; font-size: 17px; line-height: 1.55; color: #2C454E">Buscar, hablar y quedar desde la web o el móvil.</p></div>
+<div class="qs-val" style="background: #FFFFFF; border-radius: 32px; padding: 28px; display: flex; flex-direction: column; gap: 10px"><span class="ng-step-i ng-si-ok qs-val-i" aria-hidden="true"></span><h3 style="font-family: 'Nunito Sans', system-ui, sans-serif; margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em">Confianza</h3><p class="px-serif" style="margin: 0; font-size: 17px; line-height: 1.55; color: #2C454E">Verificamos a cada estudiante antes de que pueda ofrecer nada.</p></div>
+<div class="qs-val" style="background: #FFFFFF; border-radius: 32px; padding: 28px; display: flex; flex-direction: column; gap: 10px"><span class="ng-step-i ng-si-cal qs-val-i" aria-hidden="true"></span><h3 style="font-family: 'Nunito Sans', system-ui, sans-serif; margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em">Flexibilidad</h3><p class="px-serif" style="margin: 0; font-size: 17px; line-height: 1.55; color: #2C454E">Cada estudiante elige qué encargos acepta según sus clases.</p></div>
+<div class="qs-val" style="background: #FFFFFF; border-radius: 32px; padding: 28px; display: flex; flex-direction: column; gap: 10px"><span class="ng-step-i ng-si-pin qs-val-i" aria-hidden="true"></span><h3 style="font-family: 'Nunito Sans', system-ui, sans-serif; margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em">Cercanía</h3><p class="px-serif" style="margin: 0; font-size: 17px; line-height: 1.55; color: #2C454E">Ayuda entre vecinos del mismo barrio, de generaciones distintas.</p></div>
+<div class="qs-val" style="background: #FFFFFF; border-radius: 32px; padding: 28px; display: flex; flex-direction: column; gap: 10px"><span class="ng-step-i ng-si-tap qs-val-i" aria-hidden="true"></span><h3 style="font-family: 'Nunito Sans', system-ui, sans-serif; margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em">Sencillez</h3><p class="px-serif" style="margin: 0; font-size: 17px; line-height: 1.55; color: #2C454E">Buscar, hablar y quedar desde la web o el móvil.</p></div>
 </div>
 </div>
 </section>
@@ -2525,16 +2772,16 @@ html.ap-on .hs-in{padding-left:24px}
 </div>
 <ul style="flex: 1.5 1 520px; min-width: 0; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
 <li class="px-row" style="padding: 24px 8px; border-top: 2px solid #16313A; border-radius: 4px; display: flex; flex-direction: column; gap: 6px">
-<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px"><span style="font-family: 'Nunito Sans', system-ui, sans-serif; font-size: clamp(24px, 2.6vw, 34px); font-weight: 700; letter-spacing: -0.02em">Ana Morales</span><span style="font-size: 17px; font-weight: 600; color: #1565A8">Administración, Finanzas y Operaciones</span></div>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px"><span style="font-family: 'Nunito Sans', system-ui, sans-serif; font-size: clamp(24px, 2.6vw, 34px); font-weight: 700; letter-spacing: -0.02em; display: inline-flex; align-items: center; gap: 16px"><span class="qs-av qs-a1" aria-hidden="true">AM</span>Ana Morales</span><span style="font-size: 17px; font-weight: 600; color: #1565A8">Administración, Finanzas y Operaciones</span></div>
 </li>
 <li class="px-row" style="padding: 24px 8px; border-top: 1px solid #C4D4E0; border-radius: 4px; display: flex; flex-direction: column; gap: 6px">
-<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px"><span style="font-family: 'Nunito Sans', system-ui, sans-serif; font-size: clamp(24px, 2.6vw, 34px); font-weight: 700; letter-spacing: -0.02em">Jazmín Zarate</span><span style="font-size: 17px; font-weight: 600; color: #1565A8">Logística</span></div>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px"><span style="font-family: 'Nunito Sans', system-ui, sans-serif; font-size: clamp(24px, 2.6vw, 34px); font-weight: 700; letter-spacing: -0.02em; display: inline-flex; align-items: center; gap: 16px"><span class="qs-av qs-a2" aria-hidden="true">JZ</span>Jazmín Zarate</span><span style="font-size: 17px; font-weight: 600; color: #1565A8">Logística</span></div>
 </li>
 <li class="px-row" style="padding: 24px 8px; border-top: 1px solid #C4D4E0; border-radius: 4px; display: flex; flex-direction: column; gap: 6px">
-<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px"><span style="font-family: 'Nunito Sans', system-ui, sans-serif; font-size: clamp(24px, 2.6vw, 34px); font-weight: 700; letter-spacing: -0.02em">Estefanía Delgado</span><span style="font-size: 17px; font-weight: 600; color: #1565A8">Legal y protección de datos</span></div>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px"><span style="font-family: 'Nunito Sans', system-ui, sans-serif; font-size: clamp(24px, 2.6vw, 34px); font-weight: 700; letter-spacing: -0.02em; display: inline-flex; align-items: center; gap: 16px"><span class="qs-av qs-a3" aria-hidden="true">ED</span>Estefanía Delgado</span><span style="font-size: 17px; font-weight: 600; color: #1565A8">Legal y protección de datos</span></div>
 </li>
 <li class="px-row" style="padding: 24px 8px; border-top: 1px solid #C4D4E0; border-bottom: 1px solid #C4D4E0; border-radius: 4px; display: flex; flex-direction: column; gap: 6px">
-<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px"><span style="font-family: 'Nunito Sans', system-ui, sans-serif; font-size: clamp(24px, 2.6vw, 34px); font-weight: 700; letter-spacing: -0.02em">Emilia Muluh</span><span style="font-size: 17px; font-weight: 600; color: #1565A8">Recursos Humanos</span></div>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px"><span style="font-family: 'Nunito Sans', system-ui, sans-serif; font-size: clamp(24px, 2.6vw, 34px); font-weight: 700; letter-spacing: -0.02em; display: inline-flex; align-items: center; gap: 16px"><span class="qs-av qs-a4" aria-hidden="true">EM</span>Emilia Muluh</span><span style="font-size: 17px; font-weight: 600; color: #1565A8">Recursos Humanos</span></div>
 </li>
 </ul>
 </div>
@@ -2546,6 +2793,13 @@ html.ap-on .hs-in{padding-left:24px}
 <h2 style="font-family: 'Nunito Sans', system-ui, sans-serif; flex: 1 1 340px; min-width: 0; margin: 0; font-size: clamp(34px, 4.4vw, 60px); line-height: 1.02; letter-spacing: -0.03em; font-weight: 700"><span class="wd" style="--w: 0">Hacia</span> <span class="wd" style="--w: 1">dónde</span> <span class="wd" style="--w: 2">vamos</span></h2>
 <div style="flex: 1.4 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
 <p class="px-serif" style="margin: 0; font-size: 19px; line-height: 1.6; color: #2C454E">Empezamos en Mallorca porque es donde vivimos y conocemos. Queremos comprobar que el modelo funciona antes de crecer, y llevarlo a otras zonas solo si los resultados lo justifican.</p>
+<ol class="qs-road">
+<li class="qs-r-done"><span class="qs-r-d">Septiembre 2026</span><strong>Nace el proyecto</strong><span>En el módulo de Simulación Empresarial.</span></li>
+<li class="qs-r-key"><span class="qs-r-d">1 de octubre de 2027</span><strong>Salimos en Mallorca</strong><span>Web y app el mismo día.</span></li>
+<li><span class="qs-r-d">30 de noviembre de 2027</span><strong>Meta: 100 estudiantes fundadores</strong><span>Nuestro primer hito.</span></li>
+<li><span class="qs-r-d">Octubre de 2028</span><strong>Revisamos precios</strong><span>Con los usuarios activos de cada barrio.</span></li>
+<li class="qs-r-next"><span class="qs-r-d">Después</span><strong>Otras zonas</strong><span>Solo si los resultados lo justifican.</span></li>
+</ol>
 </div>
 </div>
 </section>
@@ -4027,6 +4281,21 @@ goMayYo: goTo('mayores', { scCat: 'may', scI: 0, scPrevI: -1, mayFor: 'yo' }), g
 goEstReq: goTo('estudiantes', null, 'est-req'), goEstVer: goTo('estudiantes', null, 'est-ver'), goEstEnc: goTo('estudiantes', null, 'est-enc'), goEstLim: goTo('estudiantes', null, 'est-lim'), goEstPlanes: goTo('estudiantes', null, 'est-planes'),
 avisoEst: ['planes', 'confianza', 'servicios', 'como'].indexOf(page) < 0,
 pgMascotas: page === 'mascotas', pgMayores: page === 'mayores', pgNegocios: page === 'negocios',
+...(() => {
+const T = [
+{ k: 'vet', label: 'Clínica veterinaria', desc: 'Las familias con perro o gato del barrio.', ic: 'ng-ic-vet', name: 'Tu clínica veterinaria', line: 'Vacunas, revisiones y urgencias, a dos calles', code: 'PASOVET', codeTxt: '5 € el primer mes en lugar de 9,99 €', note: 'El código PASOVET está previsto para los folletos de las clínicas veterinarias.' },
+{ k: 'shop', label: 'Tienda de mascotas', desc: 'Quien busca paseos y visitas para su mascota.', ic: 'ng-ic-shop', name: 'Tu tienda de mascotas', line: 'Pienso, accesorios y consejo de barrio', code: '[CÓDIGO]', codeTxt: 'Código propio pendiente de definir', note: 'El código para las tiendas de mascotas está pendiente de definir.' },
+{ k: 'farm', label: 'Farmacia', desc: 'Las familias que cuidan de una persona mayor.', ic: 'ng-ic-farm', name: 'Tu farmacia', line: 'Abierta hoy, a la vuelta de la esquina', code: 'PASOFARMA', codeTxt: '5 € el primer mes en lugar de 9,99 €', note: 'El código PASOFARMA está previsto para los folletos de las farmacias.' }];
+const B = [['Santa Catalina', 25, 54], ['El Terreno', 18, 24], ['Son Espanyolet', 50, 12], ['Bons Aires', 70, 34], ['Pere Garau', 74, 60], ['Es Molinar', 76, 84]];
+const tk = T.some((t) => t.k === s.ngT) ? s.ngT : 'vet';
+const ti = T.filter((t) => t.k === tk)[0];
+const bi = s.ngB != null ? s.ngB : 0;
+return {
+ngTypes: T.map((t) => ({ label: t.label, desc: t.desc, ic: t.ic, on: t.k === tk, cls: t.k === tk ? 'ng-type-on' : '', pick: () => this.setState({ ngT: t.k }) })),
+ngBarrios: B.map((b, i) => ({ label: b[0], x: b[1], y: b[2], on: i === bi, cls: i === bi ? 'ng-zone-on' : '', pick: () => this.setState({ ngB: i }) })),
+ngBarrio: B[bi][0], ngKey: tk, ngIc: ti.ic, ngAdName: ti.name, ngAdLine: ti.line, ngCode: ti.code, ngCodeTxt: ti.codeTxt, ngCodeNote: ti.note + ' Oferta para familias nuevas, del 1 de octubre al 31 de diciembre de 2027.'
+};
+})(),
 curMascotas: page === 'mascotas', curMayores: page === 'mayores', curNegocios: page === 'negocios',
 mayFam: mayR === 'fam', mayYo: mayR === 'yo', mayCls: (s.mayN || 0) % 2 ? 'hs-sw-b' : 'hs-sw-a',
 setMayFam: () => { if (mayR !== 'fam') this.setState({ mayFor: 'fam', mayN: (s.mayN || 0) + 1 }); },
