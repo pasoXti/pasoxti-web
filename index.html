@@ -1976,6 +1976,12 @@ html.ap-on .hs-in{padding-left:24px}
 .ck-btn:focus-visible{outline:3px solid var(--blanco);outline-offset:3px}
 @media (max-width: 560px){.ck{left:10px;right:10px;bottom:10px}.ck-b{flex:1 1 100%}.ck-btn{flex:1}}
 @media (prefers-reduced-motion: reduce){.ck-in{animation:none}}
+
+/* v34: menú Proyecto */
+.px-drop.px-drop-pro{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width: 900px){.px-drop.px-drop-pro{grid-template-columns:minmax(0,1fr)}}
+@media (max-width: 560px){.px-nav{gap:0}.px-navb{padding:10px 3px;font-size:13px;letter-spacing:-0.01em}.px-chev{margin-left:3px;width:6px;height:6px;border-width:0 1.6px 1.6px 0}}
+@media (max-width: 380px){.px-navb{font-size:12px;padding:10px 2px}.px-chev{margin-left:2px}}
 </style>
 </head>
 <body>
@@ -1991,6 +1997,7 @@ html.ap-on .hs-in{padding-left:24px}
 <button type="button" class="px-navb" aria-current="{{curMFam}}" aria-expanded="{{mFamOpen}}" aria-controls="px-menu" onClick="{{toggleMFam}}"><span class="nv-d">Soy familia</span><span class="nv-m">Familias</span><span class="px-chev {{chevFam}}" aria-hidden="true"></span></button>
 <button type="button" class="px-navb" aria-current="{{curMEst}}" aria-expanded="{{mEstOpen}}" aria-controls="px-menu" onClick="{{toggleMEst}}"><span class="nv-d">Soy estudiante</span><span class="nv-m">Estudiantes</span><span class="px-chev {{chevEst}}" aria-hidden="true"></span></button>
 <button type="button" class="px-navb" aria-current="{{curEmpresa}}" aria-expanded="{{empresaOpen}}" aria-controls="px-menu" onClick="{{toggleEmpresa}}"><span class="nv-d">Sobre pasoXti</span><span class="nv-m">Empresa</span><span class="px-chev {{chevClass}}" aria-hidden="true"></span></button>
+<button type="button" class="px-navb" aria-current="{{curProyecto}}" aria-expanded="{{proOpen}}" aria-controls="px-menu" onClick="{{toggleProyecto}}"><span class="nv-d">Proyecto</span><span class="nv-m">Proyecto</span><span class="px-chev {{chevPro}}" aria-hidden="true"></span></button>
 </nav>
 <div class="w-hdr">
 <sc-if value="{{wNotLogged}}" hint-placeholder-val="{{ true }}"><button type="button" class="w-hlink px-hide-s" onClick="{{wGoLogin}}">Iniciar sesión</button><button type="button" class="w-hbtn px-btn" onClick="{{wGoSignupAny}}">Crear cuenta</button></sc-if>
@@ -2016,6 +2023,13 @@ html.ap-on .hs-in{padding-left:24px}
 <button type="button" class="px-dropi" aria-current="{{curOds}}" onClick="{{goOds}}"><span class="px-dropt">Objetivos de Desarrollo Sostenible</span><span class="px-dropp">Los cuatro ODS a los que queremos contribuir</span></button>
 <button type="button" class="px-dropi" aria-current="{{curDiario}}" onClick="{{goDiario}}"><span class="px-dropt">Diario</span><span class="px-dropp">Cómo construimos el proyecto, viernes a viernes</span></button>
 <button type="button" class="px-dropi" aria-current="{{curNegocios}}" onClick="{{goNegocios}}"><span class="px-dropt">Negocios del barrio</span><span class="px-dropp">Anuncio por barrio y colaboraciones</span></button>
+</div>
+</sc-if>
+<sc-if value="{{proOpen}}" hint-placeholder-val="{{ false }}">
+<div id="px-menu" class="px-drop px-drop-pro" role="region" aria-label="Proyecto">
+<button type="button" class="px-dropi" aria-current="{{curMod1}}" onClick="{{goMod1}}"><span class="px-dropt">Módulo 1</span></button>
+<button type="button" class="px-dropi" aria-current="{{curMod2}}" onClick="{{goMod2}}"><span class="px-dropt">Módulo 2</span></button>
+<button type="button" class="px-dropi" aria-current="{{curMod3}}" onClick="{{goMod3}}"><span class="px-dropt">Módulo 3</span></button>
 </div>
 </sc-if>
 </header>
@@ -2642,6 +2656,36 @@ html.ap-on .hs-in{padding-left:24px}
 </section>
 </sc-if>
 
+<sc-if value="{{pgMod1}}" hint-placeholder-val="{{ false }}">
+<section class="ph ph-navy ph-about" aria-labelledby="mod1-h">
+<div class="ph-scrim" aria-hidden="true"></div>
+<svg class="ph-curves" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><path class="ph-c2" d="M400 -90 C 600 100, 760 430, 1200 680"/><path class="ph-c1" d="M330 720 C 560 540, 700 170, 1200 -60"/></svg>
+<div class="hs-in ph-in">
+<span class="ph-kick">Proyecto</span>
+<h1 id="mod1-h" class="ph-h"><span class="ph-l"><span>Módulo 1</span></span></h1>
+</div>
+</section>
+</sc-if>
+<sc-if value="{{pgMod2}}" hint-placeholder-val="{{ false }}">
+<section class="ph ph-navy ph-about" aria-labelledby="mod2-h">
+<div class="ph-scrim" aria-hidden="true"></div>
+<svg class="ph-curves" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><path class="ph-c2" d="M400 -90 C 600 100, 760 430, 1200 680"/><path class="ph-c1" d="M330 720 C 560 540, 700 170, 1200 -60"/></svg>
+<div class="hs-in ph-in">
+<span class="ph-kick">Proyecto</span>
+<h1 id="mod2-h" class="ph-h"><span class="ph-l"><span>Módulo 2</span></span></h1>
+</div>
+</section>
+</sc-if>
+<sc-if value="{{pgMod3}}" hint-placeholder-val="{{ false }}">
+<section class="ph ph-navy ph-about" aria-labelledby="mod3-h">
+<div class="ph-scrim" aria-hidden="true"></div>
+<svg class="ph-curves" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><path class="ph-c2" d="M400 -90 C 600 100, 760 430, 1200 680"/><path class="ph-c1" d="M330 720 C 560 540, 700 170, 1200 -60"/></svg>
+<div class="hs-in ph-in">
+<span class="ph-kick">Proyecto</span>
+<h1 id="mod3-h" class="ph-h"><span class="ph-l"><span>Módulo 3</span></span></h1>
+</div>
+</section>
+</sc-if>
 <sc-if value="{{pgDiario}}" hint-placeholder-val="{{ false }}">
 <section class="ph ph-navy ph-about" aria-labelledby="dia-h">
 <div class="ph-scrim" aria-hidden="true"></div>
@@ -4047,7 +4091,7 @@ dCloseMatch: () => this.setState({ dmatch: null }),
 dWrite: () => { this.setState({ page: 'planes', tab: dm === 'est' ? 'est' : 'fam', dmatch: null, empresaOpen: false, menu: null }); try { window.scrollTo(0, 0); } catch (e) {} },
  lgAviso: legal === 'aviso', lgPriv: legal === 'privacidad', lgCookies: legal === 'cookies', lgCond: legal === 'condiciones',
 goAviso: goLegal('aviso'), goPrivacidad: goLegal('privacidad'), goCookies: goLegal('cookies'), goCondiciones: goLegal('condiciones'),
-pgOds: page === 'ods', pgDiario: page === 'diario', curOds: page === 'ods', curDiario: page === 'diario',
+pgOds: page === 'ods', pgDiario: page === 'diario', pgMod1: page === 'mod1', pgMod2: page === 'mod2', pgMod3: page === 'mod3', curMod1: page === 'mod1', curMod2: page === 'mod2', curMod3: page === 'mod3', curProyecto: page === 'mod1' || page === 'mod2' || page === 'mod3', proOpen: s.menu === 'pro', chevPro: s.menu === 'pro' ? 'px-chev-up' : '', toggleProyecto: () => this.setState({ menu: s.menu === 'pro' ? null : 'pro' }), curOds: page === 'ods', curDiario: page === 'diario',
 curEmpresa: page === 'nosotras' || page === 'ods' || page === 'diario' || page === 'negocios',
 empresaOpen: (s.menu || null) === 'emp', chevClass: s.menu === 'emp' ? 'px-chev-up' : '',
 toggleEmpresa: () => this.setState({ menu: s.menu === 'emp' ? null : 'emp' }),
@@ -4098,7 +4142,7 @@ howFam: howR === 'fam', howEst: howR === 'est', howCls: (s.howN || 0) % 2 ? 'hs-
 howSteps: (howR === 'fam' ? howFamL : howEstL).map((v, i) => Object.assign({ i: i, n: i + 1 }, v)),
 setHowFam: () => { if (howR !== 'fam') this.setState({ how: 'fam', howN: (s.howN || 0) + 1 }); },
 setHowEst: () => { if (howR !== 'est') this.setState({ how: 'est', howN: (s.howN || 0) + 1 }); },
-goOds: go('ods'), goDiario: go('diario'),
+goOds: go('ods'), goDiario: go('diario'), goMod1: go('mod1'), goMod2: go('mod2'), goMod3: go('mod3'),
 odsList: odsList, ods: odsList[odsSel], odsKey: odsSel % 2 ? 'px-ka' : 'px-kb',
 months: months, diary: diary,
 goInicio: go('inicio'), goServicios: go('servicios'), goComo: go('como'), goConfianza: go('confianza'),
