@@ -3334,7 +3334,24 @@ html.ap-on .hs-in{padding-left:24px}
 
 /* Sobre pasoXti: las socias, igual que en Módulo 1 */
 .qs-socias{padding:clamp(64px,9vw,112px) 0}
-/* fin v37 */</style>
+/* fin v37 *//* v41: Proyecto 2 (blog) */.px-drop.px-drop-pro2{grid-template-columns:repeat(3,minmax(0,1fr))}
+.bb-page{background:var(--blanco);padding:48px 24px 72px}
+.bb-art{max-width:720px;margin:0 auto;color:var(--noche);font-size:18px;line-height:1.7}
+.bb-art p{margin:0 0 16px}
+.bb-h1{font-family:var(--f-tit);font-size:36px;line-height:1.2;margin:0 0 20px}
+.bb-mod{font-family:var(--f-tit);font-size:28px;line-height:1.25;margin:48px 0 8px;padding-top:24px;border-top:1px solid var(--linea)}
+.bb-mod-first{margin-top:0;padding-top:0;border-top:0}
+.bb-h{font-family:var(--f-tit);font-size:22px;line-height:1.3;margin:32px 0 4px}
+.bb-hito{font-size:15px;font-weight:600;color:var(--gris);margin:0 0 10px !important}
+.bb-list{margin:0 0 16px;padding-left:22px}
+.bb-link{border:0;background:none;padding:0;font:inherit;color:var(--mar);text-decoration:underline;cursor:pointer;text-align:left}
+.bb-link:focus-visible{outline:2px solid var(--ambar);outline-offset:2px}
+.bb-imgs{list-style:none;margin:8px 0 16px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.bb-imgs li{display:flex;flex-direction:column;gap:6px;font-size:14px;text-align:center}
+.bb-imgs img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center 20%;border-radius:8px;display:block}
+.bb-nav{margin-top:40px !important;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+@media (max-width: 560px){.bb-imgs{grid-template-columns:repeat(2,minmax(0,1fr))}.bb-h1{font-size:30px}.bb-art{font-size:17px}}
+/* fin v41 */</style>
 </head>
 <body>
 <template id="dc-template">
@@ -3350,6 +3367,7 @@ html.ap-on .hs-in{padding-left:24px}
 <button type="button" class="px-navb" aria-current="{{curMEst}}" aria-expanded="{{mEstOpen}}" aria-controls="px-menu" onClick="{{toggleMEst}}"><span class="nv-d">Soy estudiante</span><span class="nv-m">Estudiantes</span><span class="px-chev {{chevEst}}" aria-hidden="true"></span></button>
 <button type="button" class="px-navb" aria-current="{{curEmpresa}}" aria-expanded="{{empresaOpen}}" aria-controls="px-menu" onClick="{{toggleEmpresa}}"><span class="nv-d">Sobre pasoXti</span><span class="nv-m">Empresa</span><span class="px-chev {{chevClass}}" aria-hidden="true"></span></button>
 <button type="button" class="px-navb" aria-current="{{curProyecto}}" aria-expanded="{{proOpen}}" aria-controls="px-menu" onClick="{{toggleProyecto}}"><span class="nv-d">Proyecto</span><span class="nv-m">Proyecto</span><span class="px-chev {{chevPro}}" aria-hidden="true"></span></button>
+<button type="button" class="px-navb" aria-current="{{curProyecto2}}" aria-expanded="{{pro2Open}}" aria-controls="px-menu" onClick="{{toggleProyecto2}}"><span class="nv-d">Proyecto 2</span><span class="nv-m">Proyecto 2</span><span class="px-chev {{chevPro2}}" aria-hidden="true"></span></button>
 </nav>
 <div class="w-hdr">
 <sc-if value="{{wNotLogged}}" hint-placeholder-val="{{ true }}"><button type="button" class="w-hlink px-hide-s" onClick="{{wGoLogin}}">Iniciar sesión</button><button type="button" class="w-hbtn px-btn" onClick="{{wGoSignupAny}}">Crear cuenta</button></sc-if>
@@ -3381,6 +3399,13 @@ html.ap-on .hs-in{padding-left:24px}
 <button type="button" class="px-dropi" aria-current="{{curMod2}}" onClick="{{goMod2}}"><span class="px-dropt">Módulo 2</span><span class="px-dropp">Modelo de negocio</span></button>
 <button type="button" class="px-dropi" aria-current="{{curMod3}}" onClick="{{goMod3}}"><span class="px-dropt">Módulo 3</span><span class="px-dropp">Ejecutar</span></button>
 <button type="button" class="px-dropi" aria-current="{{curCal}}" onClick="{{goCal}}"><span class="px-dropt">Calendario</span><span class="px-dropp">Sesión a sesión, viernes a viernes</span></button>
+</div>
+</sc-if>
+<sc-if value="{{pro2Open}}" hint-placeholder-val="{{ false }}">
+<div id="px-menu" class="px-drop px-drop-pro2" role="region" aria-label="Proyecto 2">
+<button type="button" class="px-dropi" aria-current="{{curB1}}" onClick="{{goB1}}"><span class="px-dropt">Módulo 1</span><span class="px-dropp">Planificar e idear</span></button>
+<button type="button" class="px-dropi" aria-current="{{curB2}}" onClick="{{goB2}}"><span class="px-dropt">Módulo 2</span><span class="px-dropp">Modelo de negocio</span></button>
+<button type="button" class="px-dropi" aria-current="{{curB3}}" onClick="{{goB3}}"><span class="px-dropt">Módulo 3</span><span class="px-dropp">Ejecutar</span></button>
 </div>
 </sc-if>
 </header>
@@ -4566,6 +4591,97 @@ html.ap-on .hs-in{padding-left:24px}
 </section>
 </sc-if>
 
+<sc-if value="{{pgB1}}" hint-placeholder-val="{{ false }}">
+<div class="bb-page">
+<article class="bb-art">
+<h1 class="bb-h1">Bienvenidos a pasoXti</h1>
+<p>Hay días en los que no llegas a todo. Sales tarde del trabajo y tu perro lleva horas esperando su paseo. O piensas en tu padre, que a lo mejor hoy no ha hablado con nadie.</p>
+<p>Para esos días nace pasoXti. Somos una web y una app que te pone en contacto con estudiantes de tu barrio, de la universidad o de FP, que pasean a tu mascota o acompañan a tu familiar mayor a dar una vuelta, a la compra o a una cita. Antes de aparecer en pasoXti, cada estudiante pasa nuestra verificación: identidad, matrícula y antecedentes penales. Así abres la puerta sabiendo quién llama.</p>
+<p>Al otro lado, el estudiante gana un dinero extra sin dejar sus clases.</p>
+<p>En este blog te contamos cómo estamos dando forma a pasoXti, paso a paso, hasta su lanzamiento el 1 de octubre de 2027. Lo hemos ordenado en tres módulos:</p>
+<ul class="bb-list">
+<li>Módulo 1. Planificar e idear</li>
+<li><button type="button" class="bb-link" onClick="{{goB2}}">Módulo 2. Modelo de negocio</button></li>
+<li><button type="button" class="bb-link" onClick="{{goB3}}">Módulo 3. Ejecutar</button></li>
+</ul>
+
+<h2 class="bb-mod">Módulo 1: Planificar e idear</h2>
+
+<h3 class="bb-h">Así empezó todo</h3>
+<p class="bb-hito">Hito 1.0 · Planificar</p>
+<p>Todo empezó un viernes de septiembre, en la primera clase del módulo. Teníamos muchas ideas y ninguna decidida, pero sí algo claro: lo haríamos en equipo y paso a paso.</p>
+
+<h3 class="bb-h">Cuatro socias, un mismo equipo</h3>
+<p class="bb-hito">Hito 1.1 · Formación del equipo Scrum</p>
+<p>Detrás de pasoXti somos cuatro. Ana se ocupa de las finanzas, Emilia de las personas, Estefanía de la parte legal y Jazmín de la logística. Cada una aporta lo que mejor sabe hacer y las decisiones las tomamos juntas. Como somos un equipo pequeño, nos vamos turnando para coordinar el trabajo de cada semana.</p>
+<ul class="bb-imgs">
+<sc-for list="{{pjTeam}}" as="t" hint-placeholder-count="4">
+<li><img src="{{t.img}}" alt="{{t.n}}"><span>{{t.n}}</span></li>
+</sc-for>
+</ul>
+
+<h3 class="bb-h">Abrimos nuestro diario</h3>
+<p class="bb-hito">Hito 1.2 · Blog del proyecto</p>
+<p>En octubre abrimos este blog. Queríamos un sitio donde contar cómo crece pasoXti, con sus aciertos y sus cambios de rumbo. Lo que estás leyendo es el resultado: un diario que iremos completando hasta el lanzamiento.</p>
+
+<h3 class="bb-h">Cómo nos organizamos</h3>
+<p class="bb-hito">Hito 1.3 · Gestión del proyecto</p>
+<p>Para no perdernos, organizamos el trabajo en un tablero con tres columnas: lo que está por hacer, lo que estamos haciendo y lo que ya hemos terminado. Cada viernes lo repasamos juntas y repartimos lo siguiente. Así cada una sabe qué le toca y nada se queda por el camino.</p>
+
+<h3 class="bb-h">Más que un negocio</h3>
+<p class="bb-hito">Hito 1.4 · ODS</p>
+<p>pasoXti también quiere dejar huella en Mallorca. Por eso nuestro proyecto se apoya en cuatro Objetivos de Desarrollo Sostenible: cuidar el bienestar de las personas y de sus mascotas, dar a los jóvenes un trabajo digno y compatible con sus estudios, abrir oportunidades a quien todavía no tiene experiencia y construir barrios donde los vecinos se ayudan.</p>
+<ul class="bb-imgs bb-ods">
+<sc-for list="{{bOds}}" as="o" hint-placeholder-count="4">
+<li><img src="{{o.img}}" alt="ODS {{o.num}}. {{o.name}}"></li>
+</sc-for>
+</ul>
+
+<h3 class="bb-h">De dónde nace pasoXti</h3>
+<p class="bb-hito">Hito 1.5 · Creatividad e innovación</p>
+<p>pasoXti nace de algo que vemos a nuestro alrededor. En Mallorca, muchas familias trabajan tantas horas que les falta tiempo para dos miembros muy importantes de la casa: sus mayores y sus mascotas. El abuelo que pasa la tarde solo. El perro que espera en el piso a que alguien llegue.</p>
+<p>Al mismo tiempo, muchos estudiantes tienen huecos libres entre clases y necesitan ganar un dinero extra. Pensamos: ¿y si unimos las dos cosas? Así surgió la idea de una red de ayuda cercana y de confianza, en la que un estudiante del barrio da un paso por quien lo necesita.</p>
+
+<h3 class="bb-h">Quién más hay ahí fuera</h3>
+<p class="bb-hito">Hito 1.6 · Competencia y ecosistema</p>
+<p>Antes de lanzarnos, miramos qué había ya en Mallorca. Encontramos plataformas para pasear perros y otras para cuidar a personas mayores, pero cada una se dedica solo a una cosa. Ninguna une las dos en el mismo sitio, con estudiantes verificados del barrio. Ese es nuestro hueco.</p>
+<p>Para hacerlo posible contamos con empresas de confianza para la web, la app y la verificación de identidad, con los negocios del barrio y con la universidad y los centros de FP, donde están nuestros estudiantes.</p>
+
+<p class="bb-nav"><button type="button" class="bb-link" onClick="{{goB2}}">Siguiente: Módulo 2. Modelo de negocio</button></p>
+</article>
+</div>
+</sc-if>
+
+<sc-if value="{{pgB2}}" hint-placeholder-val="{{ false }}">
+<div class="bb-page">
+<article class="bb-art">
+<h2 class="bb-mod bb-mod-first">Módulo 2. Modelo de negocio</h2>
+
+<h3 class="bb-h">Para quién es pasoXti</h3>
+<p class="bb-hito">Hito 2.1 · Cliente ideal</p>
+<p>Antes de diseñar nada, nos preguntamos para quién lo hacíamos. Así conocimos a cuatro personas que resumen a nuestros clientes: Laura, estudiante, que quiere ganar un dinero extra sin dejar las clases; David, que llega tarde a casa mientras su perro le espera; Marta, que vive lejos de su padre y le preocupa que pase el día solo; y Josefa, que quiere compañía sin sentirse una carga.</p>
+<p>Descubrimos algo importante: quien usa pasoXti no siempre es quien lo reserva. Muchas veces es una hija como Marta, que cuida de su padre a distancia. Por eso nuestra app está pensada también para ella.</p>
+
+<h3 class="bb-h">Por qué elegirnos</h3>
+<p class="bb-hito">Hito 2.2 · Propuesta de valor</p>
+<p>Lo que ofrecemos cabe en una frase: ayuda de confianza en tu barrio, para tu mascota o tu familiar mayor, en una sola app.</p>
+<p>Sabemos que lo más difícil es abrir la puerta de casa a alguien. Por eso verificamos a cada estudiante antes de que aparezca en pasoXti y, al llegar, te enseña su acreditación con código QR. Sin permanencia, sin comisiones y con estudiantes que viven cerca de ti.</p>
+
+<p class="bb-nav"><button type="button" class="bb-link" onClick="{{goB1}}">Anterior: Módulo 1. Planificar e idear</button><button type="button" class="bb-link" onClick="{{goB3}}">Siguiente: Módulo 3. Ejecutar</button></p>
+</article>
+</div>
+</sc-if>
+
+<sc-if value="{{pgB3}}" hint-placeholder-val="{{ false }}">
+<div class="bb-page">
+<article class="bb-art">
+<h2 class="bb-mod bb-mod-first">Módulo 3. Ejecutar</h2>
+<p>Muy pronto.</p>
+<p class="bb-nav"><button type="button" class="bb-link" onClick="{{goB1}}">Volver al Módulo 1. Planificar e idear</button></p>
+</article>
+</div>
+</sc-if>
+
 <sc-if value="{{pgCal}}" hint-placeholder-val="{{ false }}">
 <section class="ph ph-photo ph-about" aria-labelledby="cal-h">
 <img class="ph-bg" src="img/pj/hero-cal.jpg" alt="" style="object-position: 50% 40%"><div class="ph-scrim" aria-hidden="true"></div>
@@ -5296,6 +5412,12 @@ html.ap-on .hs-in{padding-left:24px}
 <button type="button" onClick="{{goCal}}">Calendario</button>
 </div>
 <div style="display: flex; flex-direction: column; gap: 12px; font-size: 15px">
+<p style="margin: 0; font-size: 15px; font-weight: 600; color: #FFFFFF">Proyecto 2</p>
+<button type="button" onClick="{{goB1}}">Módulo 1</button>
+<button type="button" onClick="{{goB2}}">Módulo 2</button>
+<button type="button" onClick="{{goB3}}">Módulo 3</button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px; font-size: 15px">
 <p style="margin: 0; font-size: 15px; font-weight: 600; color: #FFFFFF">Legal</p>
 <button type="button" onClick="{{goAviso}}">Aviso legal</button>
 <button type="button" onClick="{{goPrivacidad}}">Política de privacidad</button>
@@ -5852,7 +5974,7 @@ const apPage = ['mascotas', 'mayores', 'estudiantes'].indexOf(page) >= 0;
 const hwV = {}; ['hwA', 'hwB'].forEach((k) => { const cur = s[k] || 1; for (let n = 1; n <= 6; n++) { hwV[k + '_s' + n] = cur === n; hwV[k + '_p' + n] = () => this.setState({ [k]: n, [k + 'M']: true }); } hwV[k + 'Cls'] = s[k + 'M'] ? 'px-manual' : 'px-auto'; });
 
 try { document.documentElement.classList.remove('ap-on'); } catch (e) {}
-const apIds = ['m1-idea', 'm1-socias', 'm1-ods', 'm1-comp', 'm1-eco', 'm2-mercado', 'm2-clientes', 'm2-valor', 'm2-canvas', 'ms-serv', 'ms-no', 'my-no', 'ms-como', 'ms-seg', 'ms-planes', 'ms-faq', 'my-serv', 'my-como', 'my-seg', 'my-planes', 'my-faq', 'est-req', 'est-ver', 'est-enc', 'est-lim', 'est-planes', 'est-normas', 'est-faq'];
+const apIds = ['b1-bien', 'b1-plan', 'b1-equipo', 'b1-blog', 'b1-gestion', 'b1-ods', 'b1-idea', 'b1-comp', 'b2-cliente', 'b2-valor', 'm1-idea', 'm1-socias', 'm1-ods', 'm1-comp', 'm1-eco', 'm2-mercado', 'm2-clientes', 'm2-valor', 'm2-canvas', 'ms-serv', 'ms-no', 'my-no', 'ms-como', 'ms-seg', 'ms-planes', 'ms-faq', 'my-serv', 'my-como', 'my-seg', 'my-planes', 'my-faq', 'est-req', 'est-ver', 'est-enc', 'est-lim', 'est-planes', 'est-normas', 'est-faq'];
 const apA = {}; apIds.forEach((k) => { apA[k.replace('-', '_')] = s.apSec === k ? 'true' : 'false'; });
 const legal = s.legal || 'aviso';
 const goLegal = (k) => () => { this.setState({ page: 'legal', legal: k, empresaOpen: false, menu: null }); try { window.scrollTo(0, 0); } catch (e) {} };
@@ -6193,7 +6315,7 @@ pkScan: () => { this.setState({ pjSimHold: true, pkQr: 1 }); setTimeout(() => th
 pkBoard: pkBoard, pkPer: pkPer,
 pkCalDots: pkCalDots, pkCalMon: pkCalMon, pkCalMods: pkCalMods, pkCalFill: pkCalFill, pkCalE: pkCalE, pkCalPrev: pkCalPrev, pkCalNext: pkCalNext, pkCalHasPrev: !!pkCalPrev, pkCalHasNext: !!pkCalNext, pkCalList: pkCalList, pkCalN: pjCalN,
 pjPend: pjPend,
-pjOdsImgs: odsData.map((o) => ({ img: o.img, num: o.num })), pjFaces: ['img/p/marta.jpg', 'img/p/carmen.jpg', 'img/p/joan.jpg', 'img/p/laura.jpg'], pkIco: pjIco
+pjOdsImgs: odsData.map((o) => ({ img: o.img, num: o.num })), pjFaces: ['img/p/marta.jpg', 'img/p/carmen.jpg', 'img/p/joan.jpg', 'img/p/laura.jpg'], pkIco: pjIco, bOds: odsData.map((o) => ({ img: o.img, num: o.num, name: o.name }))
 };
 
 return {
@@ -6374,7 +6496,7 @@ dCloseMatch: () => this.setState({ dmatch: null }),
 dWrite: () => { this.setState({ page: 'planes', tab: dm === 'est' ? 'est' : 'fam', dmatch: null, empresaOpen: false, menu: null }); try { window.scrollTo(0, 0); } catch (e) {} },
  lgAviso: legal === 'aviso', lgPriv: legal === 'privacidad', lgCookies: legal === 'cookies', lgCond: legal === 'condiciones',
 goAviso: goLegal('aviso'), goPrivacidad: goLegal('privacidad'), goCookies: goLegal('cookies'), goCondiciones: goLegal('condiciones'),
-pgMod1: page === 'mod1', pgMod2: page === 'mod2', pgMod3: page === 'mod3', pgCal: page === 'cal', curMod1: page === 'mod1', curMod2: page === 'mod2', curMod3: page === 'mod3', curCal: page === 'cal', curProyecto: page === 'mod1' || page === 'mod2' || page === 'mod3' || page === 'cal', proOpen: s.menu === 'pro', chevPro: s.menu === 'pro' ? 'px-chev-up' : '', toggleProyecto: () => this.setState({ menu: s.menu === 'pro' ? null : 'pro' }), curOds: page === 'ods', curDiario: page === 'diario',
+pgB1: page === 'b1', pgB2: page === 'b2', pgB3: page === 'b3', curB1: page === 'b1', curB2: page === 'b2', curB3: page === 'b3', curProyecto2: page === 'b1' || page === 'b2' || page === 'b3', pro2Open: s.menu === 'pro2', chevPro2: s.menu === 'pro2' ? 'px-chev-up' : '', toggleProyecto2: () => this.setState({ menu: s.menu === 'pro2' ? null : 'pro2' }), pgMod1: page === 'mod1', pgMod2: page === 'mod2', pgMod3: page === 'mod3', pgCal: page === 'cal', curMod1: page === 'mod1', curMod2: page === 'mod2', curMod3: page === 'mod3', curCal: page === 'cal', curProyecto: page === 'mod1' || page === 'mod2' || page === 'mod3' || page === 'cal', proOpen: s.menu === 'pro', chevPro: s.menu === 'pro' ? 'px-chev-up' : '', toggleProyecto: () => this.setState({ menu: s.menu === 'pro' ? null : 'pro' }), curOds: page === 'ods', curDiario: page === 'diario',
 curEmpresa: page === 'nosotras' || page === 'negocios',
 empresaOpen: (s.menu || null) === 'emp', chevClass: s.menu === 'emp' ? 'px-chev-up' : '',
 toggleEmpresa: () => this.setState({ menu: s.menu === 'emp' ? null : 'emp' }),
@@ -6425,7 +6547,7 @@ howFam: howR === 'fam', howEst: howR === 'est', howCls: (s.howN || 0) % 2 ? 'hs-
 howSteps: (howR === 'fam' ? howFamL : howEstL).map((v, i) => Object.assign({ i: i, n: i + 1 }, v)),
 setHowFam: () => { if (howR !== 'fam') this.setState({ how: 'fam', howN: (s.howN || 0) + 1 }); },
 setHowEst: () => { if (howR !== 'est') this.setState({ how: 'est', howN: (s.howN || 0) + 1 }); },
-goOds: goTo('mod1', null, 'm1-ods'), goDiario: go('cal'), goMod1: go('mod1'), goMod2: go('mod2'), goMod3: go('mod3'), goCal: go('cal'), ...pjV,
+goOds: goTo('mod1', null, 'm1-ods'), goDiario: go('cal'), goB1: go('b1'), goB2: go('b2'), goB3: go('b3'), goMod1: go('mod1'), goMod2: go('mod2'), goMod3: go('mod3'), goCal: go('cal'), ...pjV,
 odsList: odsList, ods: odsList[odsSel], odsKey: odsSel % 2 ? 'px-ka' : 'px-kb',
 months: months, diary: diary,
 goInicio: go('inicio'), goServicios: go('servicios'), goComo: go('como'), goConfianza: go('confianza'),
