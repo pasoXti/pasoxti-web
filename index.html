@@ -3263,29 +3263,47 @@ html.ap-on .hs-in{padding-left:24px}
 .pk-um-line{top:calc(var(--ush) / 2)}
 }
 
-/* ODS: dos fichas por pantalla y la explicación fija mientras se recorren */
-.pk-eall{display:none}
+/* ODS: las cuatro fichas a la vista; la ficha cambia al pulsar */
 @media (min-width: 961px){
-#m1-ods.pg-full{justify-content:flex-start}
-.pk-ods{grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
-.pk-ods-t{grid-template-columns:minmax(0,1fr);gap:28px;max-width:300px;margin:0 auto;width:100%}
-.pk-ot{width:min(100%,calc((100svh - var(--band-h, 76px) - var(--sub-h, 50px) - 150px) / 2));justify-self:center}
-.pk-ot-big{font-size:16px !important;line-height:1.3 !important;padding:10px 14px !important}
-.pk-od{position:sticky;top:calc(var(--band-h, 76px) + var(--sub-h, 50px) + 20px);max-height:calc(100svh - var(--band-h, 76px) - var(--sub-h, 50px) - 40px);overflow:auto;scrollbar-width:thin}
-.pk-od-g{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+.pk-ods{--ot:clamp(150px,calc((100svh - var(--band-h, 76px) - var(--sub-h, 50px) - 160px) / 2 - 56px),220px);grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,3vw,40px);align-items:stretch}
+.pk-ods-t{grid-template-columns:repeat(2,var(--ot));gap:14px;align-content:center}
+.pk-ot-big{font-size:14px !important;line-height:1.25 !important;padding:8px 12px !important}
+.pk-od{padding:clamp(20px,2.4vw,30px);gap:16px;border-top-width:8px;justify-content:center}
+.pk-od-h h3{font-size:clamp(24px,2.3vw,30px)}
+.pk-od-goal{padding:12px 16px}
+.pk-od-goal p{font-size:16px}
+.pk-od-g{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:18px}
+.pk-od-dat{padding:16px 18px}
+.pk-od-dat strong{font-size:clamp(36px,3.4vw,46px)}
+.pk-od-dat p{font-size:15px}
+.pk-od-us ul{gap:10px}
+.pk-od-us li{font-size:16px}
 }
 
-/* Ecosistema: el gráfico fijo, los cuatro grupos pasan al bajar */
+/* Ecosistema: cuatro botones encima del gráfico; solo se ve el grupo elegido */
+.pk-eleft{display:flex;flex-direction:column;align-items:center;gap:18px;min-width:0;width:100%}
+.pk-eleft .pk-orb{width:100%}
+.pk-eb4{display:none}
 @media (min-width: 1101px){
-#m1-eco.pg-full{justify-content:flex-start}
 #m1-eco .pk-et{display:none}
-#pk-eco-st > .pk-ep{display:none}
-.pk-eall{display:flex;flex-direction:column;gap:32px;min-width:0}
+#pk-eco-st .pk-resume{display:none}
 .pk-eco{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:36px;align-items:start}
-.pk-orb{position:sticky;top:calc(var(--band-h, 76px) + var(--sub-h, 50px) + 24px);max-width:min(480px,calc(100svh - var(--band-h, 76px) - var(--sub-h, 50px) - 60px))}
-.pk-eblk{display:flex;flex-direction:column;gap:14px;padding:22px;border-radius:26px;border:2px solid transparent;transition:border-color 240ms ease,background-color 240ms ease}
-.pk-eblk.pk-on{border-color:var(--gl);background:linear-gradient(var(--gl),var(--gl)) top/100% 6px no-repeat}
-.pk-eblk .pk-ep-l li.pk-sel button{border-color:var(--gc);background:var(--gl)}
+.pk-eleft{position:sticky;top:calc(var(--band-h, 76px) + var(--sub-h, 50px) + 20px)}
+.pk-eb4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
+.pk-eb{border:2px solid var(--linea);background:var(--blanco);border-radius:16px;padding:8px 12px;font:inherit;color:var(--noche);cursor:pointer;display:flex;align-items:center;gap:10px;text-align:left;transition:border-color 200ms ease,background-color 200ms ease,transform 160ms var(--ease-out)}
+.pk-eb:active{transform:scale(0.97)}
+.pk-eb:focus-visible{outline:3px solid var(--ambar);outline-offset:2px}
+.pk-eb-i{flex:none;width:34px;height:34px;border-radius:10px;background:var(--hielo);display:grid;place-items:center}
+.pk-eb-i svg{width:19px;height:19px;fill:none;stroke:var(--noche);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pk-eb-x{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.pk-eb-x strong{font-size:15px}
+.pk-eb-x span{font-size:13px;color:var(--tinta2)}
+.pk-eb.pk-et-us{--gc:#1565A8;--gl:#E3EEF8}.pk-eb.pk-et-al{--gc:#B86E00;--gl:#FFF3D9}.pk-eb.pk-et-pr{--gc:#2E7D5B;--gl:#E3F3EA}.pk-eb.pk-et-no{--gc:#7A3E9D;--gl:#F1E6F7}
+.pk-eb.pk-on{border-color:var(--gc);background:var(--gl)}
+.pk-eb.pk-on .pk-eb-i{background:var(--gc)}
+.pk-eb.pk-on .pk-eb-i svg{stroke:var(--blanco)}
+@media (hover: hover) and (pointer: fine){.pk-eb:hover{border-color:var(--gc)}}
+.pk-eleft .pk-orb{max-width:min(440px,calc(100svh - var(--band-h, 76px) - var(--sub-h, 50px) - 180px))}
 }
 
 /* Canvas: más ancho y con letra cómoda */
@@ -4150,6 +4168,12 @@ html.ap-on .hs-in{padding-left:24px}
 </sc-for>
 </div>
 <div id="pk-eco-st" class="pk-eco {{pkEcoG.cls}}">
+<div class="pk-eleft">
+<div class="pk-eb4" role="group" aria-label="Elige un grupo">
+<sc-for list="{{pkEcoTabs}}" as="g" hint-placeholder-count="4">
+<button type="button" class="pk-eb {{g.cls}}" aria-pressed="{{g.on}}" onClick="{{g.pick}}"><span class="pk-eb-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="{{g.ic}}"/></svg></span><span class="pk-eb-x"><strong>{{g.s}}</strong><span>{{g.t}}</span></span></button>
+</sc-for>
+</div>
 <div class="pk-orb">
 <svg viewBox="0 0 460 460" role="img" aria-label="Mapa del ecosistema de pasoXti">
 <circle class="pk-orb-r2" cx="230" cy="230" r="196"/>
@@ -4167,6 +4191,7 @@ html.ap-on .hs-in{padding-left:24px}
 </svg>
 <img class="pk-orb-logo" src="img/logo-neg.png" alt="">
 </div>
+</div>
 <div class="pk-ep" aria-live="polite">
 <div class="pk-ep-h"><span class="pk-ep-s">{{pkEcoG.s}}</span><h3>{{pkEcoG.t}}</h3><p>{{pkEcoG.why}}</p></div>
 <div class="pk-ep-cols" aria-hidden="true"><span></span><span>{{pkEcoG.a}}</span><span>{{pkEcoG.b}}</span></div>
@@ -4180,23 +4205,6 @@ html.ap-on .hs-in{padding-left:24px}
 </sc-for>
 </ul>
 <sc-if value="{{pkEcoHold}}" hint-placeholder-val="{{ false }}"><button type="button" class="pk-resume" onClick="{{pkEcoResume}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>Recorrer los cuatro grupos</button></sc-if>
-</div>
-<div class="pk-eall">
-<sc-for list="{{pkEcoAll}}" as="g" hint-placeholder-count="4">
-<div class="pk-eblk {{g.cls}}">
-<div class="pk-ep-h"><span class="pk-ep-s">{{g.n}} · {{g.s}}</span><h3>{{g.t}}</h3><p>{{g.why}}</p></div>
-<div class="pk-ep-cols" aria-hidden="true"><span></span><span>{{g.a}}</span><span>{{g.b}}</span></div>
-<ul class="pk-ep-l">
-<sc-for list="{{g.items}}" as="i" hint-placeholder-count="5">
-<li class="{{i.cls}}"><button type="button" onClick="{{i.pick}}">
-<span class="pk-ep-n"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="{{i.ic}}"/></svg></i><strong>{{i.n}}</strong></span>
-<span class="pk-ep-a"><em>{{i.ga}}</em>{{i.a}}</span>
-<span class="pk-ep-b"><em>{{i.gb}}</em>{{i.b}}</span>
-</button></li>
-</sc-for>
-</ul>
-</div>
-</sc-for>
 </div>
 </div>
 <p class="pj-cap">Precios con IVA incluido.</p>
@@ -5355,15 +5363,6 @@ this._hwTimer = setInterval(() => { const st = this.state || {}; const pg = st.p
 this._apRaf = 0;
 this._apSpy = () => { if (this._apRaf) return; this._apRaf = requestAnimationFrame(() => { this._apRaf = 0; const chips = document.querySelectorAll('.ap-sub [data-to]'); if (!chips.length) return; const lim = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--band-h')) || 76) + 100; let cur = null; chips.forEach((c) => { const el = document.getElementById(c.getAttribute('data-to')); if (el && el.getBoundingClientRect().top <= lim) cur = c.getAttribute('data-to'); }); const ft = document.querySelector('.px-foot'); const off = !!(ft && ft.getBoundingClientRect().top < window.innerHeight - 40); if ((this.state && this.state.apSec || null) !== cur || !!(this.state && this.state.apOff) !== off) this.setState({ apSec: cur, apOff: off }); }); };
 window.addEventListener('scroll', this._apSpy, { passive: true });
-this._pkSpy = () => { if (this._pkRaf) return; this._pkRaf = requestAnimationFrame(() => { this._pkRaf = 0;
-  const st = this.state || {}; if ((st.page || 'inicio') !== 'mod1') return;
-  const H = window.innerHeight || 800, W = window.innerWidth || 1200, up = {};
-  const pick = (box, sel, line) => { const b = document.querySelector(box); if (!b) return -1; const r = b.getBoundingClientRect(); if (r.bottom < H * 0.3 || r.top > H * 0.7) return -1; const els = b.querySelectorAll(sel); let k = 0; els.forEach((el, i) => { if (el.getBoundingClientRect().top < H * line) k = i; }); return els.length ? k : -1; };
-  if (W > 960) { const i = pick('#pk-ods', '.pk-ot', 0.5); if (i >= 0 && i !== this._pkOdsLast) { this._pkOdsLast = i; if (i !== (st.pjOds || 0)) up.pjOds = i; up.pjOdsHold = true; } }
-  if (W > 1100) { const g = pick('#pk-eco-st', '.pk-eblk', 0.55); if (g >= 0 && g !== this._pkEcoLast) { this._pkEcoLast = g; if (g !== (st.pjEcoG || 0)) { up.pjEcoG = g; up.pjEcoN = -1; } up.pjEcoHold = true; } }
-  if (Object.keys(up).length) this.setState(up);
-}); };
-window.addEventListener('scroll', this._pkSpy, { passive: true });
 this._menuKey = (e) => { if (e.key === 'Escape' && this.state && this.state.menu) this.setState({ menu: null }); };
 this._menuClick = (e) => { if (!this.state || !this.state.menu) return; const h = e.target && e.target.closest ? e.target.closest('.px-band header') : null; if (!h) this.setState({ menu: null }); };
 document.addEventListener('keydown', this._menuKey);
@@ -5988,7 +5987,6 @@ pkEcoD.forEach((g, gi) => {
 const pkEcoTabs = pkEcoD.map((g, gi) => ({ n: gi + 1, t: g.t, s: g.s, ic: g.ic, c: g.items.length, cls: 'pk-et-' + g.id + (gi === pjEcoR ? ' pk-on' : ''), on: gi === pjEcoR,
   prog: gi === pjEcoR && !s.pjEcoHold ? Math.min(100, Math.round(((s.pjEcoT || 0) / 7) * 100)) : (gi === pjEcoR ? 100 : 0),
   pick: () => this.setState({ pjEcoG: gi, pjEcoN: -1, pjEcoHold: true, pjEcoT: 0 }) }));
-const pkEcoAll = pkEcoD.map((g, gi) => Object.assign({}, g, { n: gi + 1, cls: 'pk-eg-' + g.id + (gi === pjEcoR ? ' pk-on' : ''), items: g.items.map((it, ii) => Object.assign({}, it, { ga: g.a, gb: g.b, cls: gi === pjEcoR && ii === pjEcoNR ? 'pk-sel' : '', pick: () => { this._pkEcoLast = gi; this.setState({ pjEcoG: gi, pjEcoN: ii, pjEcoHold: true }); } })) }));
 const pkEcoG = Object.assign({}, pkEcoD[pjEcoR], { cls: 'pk-eg-' + pkEcoD[pjEcoR].id, items: pkEcoD[pjEcoR].items.map((it, ii) => Object.assign({}, it, { cls: ii === pjEcoNR ? 'pk-sel' : '', pick: () => this.setState({ pjEcoN: ii, pjEcoHold: true }) })) });
 
 /* ---------- Módulo 2 · Mercado ---------- */
@@ -6161,7 +6159,7 @@ const pjPend = [
 const pjV = {
 pjTeam: pjTeam, pjComp: pjComp, pjCv: pjCv, pjCvT: pjCvT,
 pkOds: pkOds, pkOdsC: pkOdsC, pkPil: pkPil,
-pkEcoNodes: pkEcoNodes, pkEcoTabs: pkEcoTabs, pkEcoG: pkEcoG, pkEcoAll: pkEcoAll, pkEcoHold: !!s.pjEcoHold, pkEcoResume: () => this.setState({ pjEcoHold: false, pjEcoT: 0, pjEcoN: -1 }),
+pkEcoNodes: pkEcoNodes, pkEcoTabs: pkEcoTabs, pkEcoG: pkEcoG, pkEcoHold: !!s.pjEcoHold, pkEcoResume: () => this.setState({ pjEcoHold: false, pjEcoT: 0, pjEcoN: -1 }),
 pkWhy: pkWhy, pkDem: pkDem, pkSup: pkSup, pkHitos: pkHitos, pjSteps: [
 { n: '1', cls: 'pj-step-on', when: 'Desde el 1 de octubre de 2027', t: 'Toda Mallorca', d: 'Toda la isla desde el primer día. Reforzaremos las zonas donde coincidan familias y estudiantes.' },
 { n: '2', cls: '', when: 'No antes del curso 2029-2030', t: 'Menorca o Ibiza', d: 'Solo una, la que muestre más demanda, y al empezar un curso.' },
