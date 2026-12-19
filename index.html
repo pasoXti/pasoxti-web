@@ -5023,7 +5023,7 @@ html.ap-on .hs-in{padding-left:24px}
 <div class="w-pbody">
 <div><h3 class="w-pname">{{wCard.name}}<sc-if value="{{wCard.hasAge}}" hint-placeholder-val="{{ true }}"><span class="w-page-age">, {{wCard.age}}</span></sc-if></h3><p class="w-pline">{{wCard.line}}</p></div>
 <p class="w-pabout">{{wCard.about}}</p>
-<sc-if value="{{wCard.anon}}" hint-placeholder-val="{{ false }}"><p class="w-note w-anon">Perfil protegido: con un plan verás su nombre, su foto y sus estudios.</p></sc-if>
+<sc-if value="{{wCard.anon}}" hint-placeholder-val="{{ false }}"><p class="w-note w-anon">{{wCard.anonNote}}</p></sc-if>
 <div class="w-ints"><sc-for list="{{wCard.ints}}" as="it" hint-placeholder-count="4"><span class="w-int {{it.cls}}">{{it.label}}</span></sc-for></div>
 <p class="w-pmeta"><strong>{{wCard.commonLabel}}</strong></p>
 <p class="w-pmeta">{{wOfferTitle}}: {{wCard.offers}}</p>
@@ -5094,7 +5094,7 @@ html.ap-on .hs-in{padding-left:24px}
 <button type="button" class="w-back" onClick="{{wGoBack}}">Volver</button>
 <div class="w-card w-pfull">
 <div class="w-phead"><span class="w-av w-av-l w-ph {{wSel.color}}" aria-hidden="true"><img src="{{wSel.photo}}" alt=""></span><div><h2 class="w-h1 w-h1s">{{wSel.name}}<sc-if value="{{wSel.hasAge}}" hint-placeholder-val="{{ true }}"><span class="w-page-age">, {{wSel.age}}</span></sc-if></h2><p class="w-pline">{{wSel.line}}</p><p class="w-dist">{{wSel.distLine}}</p></div></div>
-<sc-if value="{{wSel.anon}}" hint-placeholder-val="{{ false }}"><p class="w-note w-anon">Perfil protegido. Con un plan verás su nombre, su foto, sus estudios y su presentación completa.</p></sc-if>
+<sc-if value="{{wSel.anon}}" hint-placeholder-val="{{ false }}"><p class="w-note w-anon">{{wSel.anonNoteL}}</p></sc-if>
 <p class="w-pabout">{{wSel.about}}</p>
 <div class="w-facts">
 <div class="w-fact"><span class="w-fact-i w-fi-cal" aria-hidden="true"></span><span class="w-fact-t"><span class="w-fact-k">{{wSel.availK}}</span><span>{{wSel.availCap}}</span></span></div>
@@ -5802,19 +5802,23 @@ const wRad = s.wrad || 1.5;
 const wFmt = (km) => km < 1 ? 'a ' + Math.round(km * 1000) + ' m' : 'a ' + String(km).replace('.', ',') + ' km';
 const wColsS = ['w-c0', 'w-c1', 'w-c3', 'w-c0'];
 const wColsF = ['w-c2', 'w-c1', 'w-c2', 'w-c3', 'w-c1'];
-const wAnon = wFam && !s.sub;
+const wAnon = !s.sub;
 const wArt = { 'Paseos largos': 'los paseos largos', 'Animales': 'los animales', 'Naturaleza': 'la naturaleza', 'Idiomas': 'los idiomas', 'Música': 'la música', 'Cine': 'el cine', 'Cocina': 'la cocina', 'Lectura': 'la lectura', 'Juegos de mesa': 'los juegos de mesa', 'Manualidades': 'las manualidades' };
 const wList = (a) => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1];
 const wApprox = (km) => km < 1 ? 'A menos de 1 km de tu casa' : 'A menos de ' + Math.ceil(km) + ' km de tu casa';
 const wPeople = (wFam ? wStudents : wFamilies).map((p, i) => {
 const common = p.tastes.filter((t) => wMine.indexOf(t) >= 0).length;
+const anonWho = wFam ? (p.f ? 'la estudiante' : 'el estudiante') : (p.pet ? 'esta familia' : 'esta persona');
 const anonX = !wAnon ? {} : {
-name: p.f ? 'Estudiante verificada' : 'Estudiante verificado', initial: '·', photo: p.photo.replace('img/p/', 'img/p/px/'),
+name: wFam ? (p.f ? 'Estudiante verificada' : 'Estudiante verificado') : (p.pet ? 'Familia con mascota' : 'Persona mayor'),
+initial: '·', photo: p.photo.replace('img/p/', 'img/p/px/'),
 age: null, hasAge: false, line: 'Perfil protegido', barrio: 'Se ve con un plan', barTag: 'Barrio oculto',
 distLabel: wApprox(p.dist).replace(' de tu casa', ''), distLine: wApprox(p.dist),
 about: 'Le gusta' + (p.tastes.length > 1 || /s$/.test(p.tastes[0]) ? 'n ' : ' ') + wList(p.tastes.map((t) => wArt[t] || t.toLowerCase())) + '.',
-extra: 'La verás cuando tengas un plan.', langs: '', hasLangs: false,
-who: p.f ? 'la estudiante' : 'el estudiante', whoC: p.f ? 'La estudiante' : 'El estudiante', anon: true
+extraK: wFam ? 'Experiencia' : (p.pet ? 'Sobre su mascota' : 'Lo que necesita'), extra: wFam ? 'La verás cuando tengas un plan.' : 'Lo verás cuando tengas un plan.', langs: '', hasLangs: false, manage: '', hasManage: false,
+who: anonWho, whoC: anonWho.charAt(0).toUpperCase() + anonWho.slice(1), anon: true,
+anonNote: 'Perfil protegido: con un plan verás su nombre, su foto' + (wFam ? ' y sus estudios.' : ' y su descripción completa.'),
+anonNoteL: 'Perfil protegido. Con un plan verás su nombre, su foto' + (wFam ? ', sus estudios y su presentación completa.' : ', su barrio y su descripción completa.')
 };
 return Object.assign({}, p, {
 barTag: p.barrio, who: p.name, whoC: p.name, anon: false, distLine: wFmt(p.dist) + ', en ' + p.barrio,
