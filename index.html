@@ -376,6 +376,7 @@ html,body{overflow-x:clip}
 .w-lead{margin:0;font-size:20px;line-height:1.55;color:var(--tinta2);max-width:460px}
 .w-lead2{margin:0;font-size:17px;line-height:1.55;color:var(--tinta2)}
 .w-hint{margin:0;font-size:14px;line-height:1.5;color:var(--gris)}
+.w-anon{font-size:15px}
 .w-note{margin:0;font-size:15px;line-height:1.5;color:var(--noche);background:var(--hielo);border-radius:16px;padding:12px 16px}
 .w-err{margin:0;font-size:15px;font-weight:600;line-height:1.45;color:var(--error);background:var(--error-fondo);border-radius:14px;padding:12px 14px}
 .w-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -5018,10 +5019,11 @@ html.ap-on .hs-in{padding-left:24px}
 <sc-if value="{{wToastOn}}" hint-placeholder-val="{{ false }}"><p class="w-toast {{wToastKey}}" role="status">Le llegará tu interés. Si también da el paso, encajáis.</p></sc-if>
 <sc-if value="{{wHasCard}}" hint-placeholder-val="{{ true }}">
 <article class="w-pcard {{wCardAnim}}" onPointerDown="{{wDown}}" onPointerUp="{{wUp}}">
-<div class="w-face w-face-ph {{wCard.color}}"><img class="w-faceimg" src="{{wCard.photo}}" alt="Foto de {{wCard.name}}" draggable="false"><span class="w-facesh" aria-hidden="true"></span><div class="w-facetags"><span class="w-tagw">{{wCard.distLabel}}</span><span class="w-tagw">{{wCard.barrio}}</span><span class="w-tagw w-tagok">{{wCard.verLabel}}</span></div></div>
+<div class="w-face w-face-ph {{wCard.color}}"><img class="w-faceimg" src="{{wCard.photo}}" alt="Foto de {{wCard.name}}" draggable="false"><span class="w-facesh" aria-hidden="true"></span><div class="w-facetags"><span class="w-tagw">{{wCard.distLabel}}</span><span class="w-tagw">{{wCard.barTag}}</span><span class="w-tagw w-tagok">{{wCard.verLabel}}</span></div></div>
 <div class="w-pbody">
 <div><h3 class="w-pname">{{wCard.name}}<sc-if value="{{wCard.hasAge}}" hint-placeholder-val="{{ true }}"><span class="w-page-age">, {{wCard.age}}</span></sc-if></h3><p class="w-pline">{{wCard.line}}</p></div>
 <p class="w-pabout">{{wCard.about}}</p>
+<sc-if value="{{wCard.anon}}" hint-placeholder-val="{{ false }}"><p class="w-note w-anon">Perfil protegido: con un plan verás su nombre, su foto y sus estudios.</p></sc-if>
 <div class="w-ints"><sc-for list="{{wCard.ints}}" as="it" hint-placeholder-count="4"><span class="w-int {{it.cls}}">{{it.label}}</span></sc-for></div>
 <p class="w-pmeta"><strong>{{wCard.commonLabel}}</strong></p>
 <p class="w-pmeta">{{wOfferTitle}}: {{wCard.offers}}</p>
@@ -5091,7 +5093,8 @@ html.ap-on .hs-in{padding-left:24px}
 <div class="w-page w-persona">
 <button type="button" class="w-back" onClick="{{wGoBack}}">Volver</button>
 <div class="w-card w-pfull">
-<div class="w-phead"><span class="w-av w-av-l w-ph {{wSel.color}}" aria-hidden="true"><img src="{{wSel.photo}}" alt=""></span><div><h2 class="w-h1 w-h1s">{{wSel.name}}<sc-if value="{{wSel.hasAge}}" hint-placeholder-val="{{ true }}"><span class="w-page-age">, {{wSel.age}}</span></sc-if></h2><p class="w-pline">{{wSel.line}}</p><p class="w-dist">{{wSel.distLabel}}, en {{wSel.barrio}}</p></div></div>
+<div class="w-phead"><span class="w-av w-av-l w-ph {{wSel.color}}" aria-hidden="true"><img src="{{wSel.photo}}" alt=""></span><div><h2 class="w-h1 w-h1s">{{wSel.name}}<sc-if value="{{wSel.hasAge}}" hint-placeholder-val="{{ true }}"><span class="w-page-age">, {{wSel.age}}</span></sc-if></h2><p class="w-pline">{{wSel.line}}</p><p class="w-dist">{{wSel.distLine}}</p></div></div>
+<sc-if value="{{wSel.anon}}" hint-placeholder-val="{{ false }}"><p class="w-note w-anon">Perfil protegido. Con un plan verás su nombre, su foto, sus estudios y su presentación completa.</p></sc-if>
 <p class="w-pabout">{{wSel.about}}</p>
 <div class="w-facts">
 <div class="w-fact"><span class="w-fact-i w-fi-cal" aria-hidden="true"></span><span class="w-fact-t"><span class="w-fact-k">{{wSel.availK}}</span><span>{{wSel.availCap}}</span></span></div>
@@ -5111,8 +5114,8 @@ html.ap-on .hs-in{padding-left:24px}
 <sc-if value="{{wRoleFam}}" hint-placeholder-val="{{ true }}"><div class="w-vrow"><span class="px-ok" aria-hidden="true"></span><div class="w-vtxt"><strong>Matrícula en vigor y antecedentes penales revisados</strong></div></div></sc-if>
 </div>
 <div class="w-row">
-<sc-if value="{{wSelMatched}}" hint-placeholder-val="{{ false }}"><button type="button" class="w-btn w-btn-amb" onClick="{{wSelWrite}}">Escribir a {{wSel.name}}</button></sc-if>
-<sc-if value="{{wSelLiked}}" hint-placeholder-val="{{ false }}"><p class="w-note">Ya has dado el paso. Si {{wSel.name}} también lo da, encajaréis.</p></sc-if>
+<sc-if value="{{wSelMatched}}" hint-placeholder-val="{{ false }}"><button type="button" class="w-btn w-btn-amb" onClick="{{wSelWrite}}">Escribir a {{wSel.who}}</button></sc-if>
+<sc-if value="{{wSelLiked}}" hint-placeholder-val="{{ false }}"><p class="w-note">Ya has dado el paso. Si {{wSel.who}} también lo da, encajaréis.</p></sc-if>
 <sc-if value="{{wSelFree}}" hint-placeholder-val="{{ true }}"><button type="button" class="w-btn w-btn-amb" onClick="{{wLikeSel}}">Dar el paso</button></sc-if>
 </div>
 <button type="button" class="px-link" style="align-self: flex-start" onClick="{{wGoAyuda}}">Avisar de un problema con este perfil</button>
@@ -5153,7 +5156,7 @@ html.ap-on .hs-in{padding-left:24px}
 <sc-if value="{{wHasConv}}" hint-placeholder-val="{{ false }}">
 <div class="w-chathead"><span class="w-av w-av-s w-ph {{wConv.color}}" aria-hidden="true"><img src="{{wConv.photo}}" alt=""></span><span class="w-li-t"><strong>{{wConv.name}}</strong><span>{{wConvStatus}}</span></span><button type="button" class="px-link" onClick="{{wConvProfile}}">Ver perfil</button></div>
 <sc-if value="{{wChatLocked}}" hint-placeholder-val="{{ false }}">
-<div class="w-lock"><h3 class="w-h2">Para escribir a {{wConv.name}} hace falta un plan</h3><p class="w-lead2">Descubrir perfiles y encajar es gratis. Escribir, con suscripción. Sin comisión por servicio.</p><button type="button" class="w-btn w-btn-amb" onClick="{{wPlanFromChat}}">Ver planes</button></div>
+<div class="w-lock"><h3 class="w-h2">Para escribir a {{wConv.who}} hace falta un plan</h3><p class="w-lead2">Descubrir perfiles y encajar es gratis. Escribir, con suscripción. Sin comisión por servicio.</p><button type="button" class="w-btn w-btn-amb" onClick="{{wPlanFromChat}}">Ver planes</button></div>
 </sc-if>
 <sc-if value="{{wChatOpen}}" hint-placeholder-val="{{ false }}">
 <p class="w-chatnote">El precio y la hora los acordáis aquí. pasoXti no interviene en el pago ni cobra comisión.</p>
@@ -5325,9 +5328,9 @@ html.ap-on .hs-in{padding-left:24px}
 <img class="dm-mx dm-mxi" src="img/logo-x.png" alt="" width="360" height="307" aria-hidden="true">
 </div>
 <h2 class="dm-mh"><span class="wd" style="--w: 0">¡Encajáis!</span></h2>
-<p class="dm-mp">{{wMm.name}} también ha dado el paso. {{wMmTxt}}</p>
+<p class="dm-mp">{{wMm.whoC}} también ha dado el paso. {{wMmTxt}}</p>
 <div class="dm-mbtns">
-<button type="button" class="dm-yes" onClick="{{wMmWrite}}">Escribir a {{wMm.name}}</button>
+<button type="button" class="dm-yes" onClick="{{wMmWrite}}">Escribir a {{wMm.who}}</button>
 <button type="button" class="dm-linebtn" onClick="{{wMmClose}}">Seguir viendo</button>
 </div>
 </div>
@@ -5799,9 +5802,22 @@ const wRad = s.wrad || 1.5;
 const wFmt = (km) => km < 1 ? 'a ' + Math.round(km * 1000) + ' m' : 'a ' + String(km).replace('.', ',') + ' km';
 const wColsS = ['w-c0', 'w-c1', 'w-c3', 'w-c0'];
 const wColsF = ['w-c2', 'w-c1', 'w-c2', 'w-c3', 'w-c1'];
+const wAnon = wFam && !s.sub;
+const wArt = { 'Paseos largos': 'los paseos largos', 'Animales': 'los animales', 'Naturaleza': 'la naturaleza', 'Idiomas': 'los idiomas', 'Música': 'la música', 'Cine': 'el cine', 'Cocina': 'la cocina', 'Lectura': 'la lectura', 'Juegos de mesa': 'los juegos de mesa', 'Manualidades': 'las manualidades' };
+const wList = (a) => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1];
+const wApprox = (km) => km < 1 ? 'A menos de 1 km de tu casa' : 'A menos de ' + Math.ceil(km) + ' km de tu casa';
 const wPeople = (wFam ? wStudents : wFamilies).map((p, i) => {
 const common = p.tastes.filter((t) => wMine.indexOf(t) >= 0).length;
+const anonX = !wAnon ? {} : {
+name: p.f ? 'Estudiante verificada' : 'Estudiante verificado', initial: '·', photo: p.photo.replace('img/p/', 'img/p/px/'),
+age: null, hasAge: false, line: 'Perfil protegido', barrio: 'Se ve con un plan', barTag: 'Barrio oculto',
+distLabel: wApprox(p.dist).replace(' de tu casa', ''), distLine: wApprox(p.dist),
+about: 'Le gusta' + (p.tastes.length > 1 || /s$/.test(p.tastes[0]) ? 'n ' : ' ') + wList(p.tastes.map((t) => wArt[t] || t.toLowerCase())) + '.',
+extra: 'La verás cuando tengas un plan.', langs: '', hasLangs: false,
+who: p.f ? 'la estudiante' : 'el estudiante', whoC: p.f ? 'La estudiante' : 'El estudiante', anon: true
+};
 return Object.assign({}, p, {
+barTag: p.barrio, who: p.name, whoC: p.name, anon: false, distLine: wFmt(p.dist) + ', en ' + p.barrio,
 color: (wFam ? wColsS : wColsF)[i], distLabel: wFmt(p.dist),
 hasAge: !!p.age, hasLangs: !!p.langs, hasManage: !!p.manage,
 availK: wFam ? 'Disponible' : 'Cuándo', availCap: wCap(p.avail),
@@ -5809,7 +5825,7 @@ extraK: wFam ? 'Experiencia' : (p.pet ? 'Sobre ' + p.pet : 'Lo que necesita'), e
 verLabel: wFam ? (p.f ? 'Verificada' : 'Verificado') : 'Identidad verificada',
 ints: p.tastes.map((t) => ({ label: t, cls: wMine.indexOf(t) >= 0 ? 'w-int-on' : '' })),
 commonLabel: common === 0 ? 'Sin gustos en común' : common === 1 ? '1 gusto en común' : common + ' gustos en común'
-});
+}, anonX);
 });
 const wById = (id) => wPeople.filter((p) => p.id === id)[0] || null;
 const liked = s.liked || [];
@@ -5847,7 +5863,7 @@ const csel = s.csel != null && matches.indexOf(s.csel) >= 0 ? s.csel : (matchedP
 const wConvP = csel != null ? wById(csel) : null;
 const wTypingNow = !!wConvP && s.typing === wConvP.id;
 const lastTxt = (id) => { const m = msgs[id] || []; return m.length ? m[m.length - 1].t : 'Habéis encajado'; };
-const wConvs = matchedP.map((p) => Object.assign({}, p, { on: p.id === csel, last: lastTxt(p.id), open: () => { W('u-msj', { csel: p.id })(); wScroll(); }, profile: goPersona(p.id) }));
+const wConvs = matchedP.map((p) => Object.assign({}, p, { on: p.id === csel, last: p.anon ? 'Habéis encajado' : lastTxt(p.id), open: () => { W('u-msj', { csel: p.id })(); wScroll(); }, profile: goPersona(p.id) }));
 const wNorm = (t) => (t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 const wReply = (p, txt, cf, n) => {
 const t = wNorm(txt);
