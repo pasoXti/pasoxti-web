@@ -376,7 +376,6 @@ html,body{overflow-x:clip}
 .w-lead{margin:0;font-size:20px;line-height:1.55;color:var(--tinta2);max-width:460px}
 .w-lead2{margin:0;font-size:17px;line-height:1.55;color:var(--tinta2)}
 .w-hint{margin:0;font-size:14px;line-height:1.5;color:var(--gris)}
-.w-anon{font-size:15px}
 .w-note{margin:0;font-size:15px;line-height:1.5;color:var(--noche);background:var(--hielo);border-radius:16px;padding:12px 16px}
 .w-err{margin:0;font-size:15px;font-weight:600;line-height:1.45;color:var(--error);background:var(--error-fondo);border-radius:14px;padding:12px 14px}
 .w-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -3472,79 +3471,6 @@ html.ap-on .hs-in{padding-left:24px}
 .bp-go{align-self:center}
 @media (max-width: 900px){.bp{grid-template-columns:minmax(0,1fr)}}
 @media (min-width: 961px){#m2-clientes .pk-sc-ph{height:clamp(66px,9.2svh,120px)}}
-
-/* zx: perfiles protegidos y mapa vivo */
-.zx-sweep{position:absolute;left:50%;top:52%;height:92%;aspect-ratio:1/1;transform:translate(-50%,-50%);border-radius:50%;background:conic-gradient(from 0deg,rgba(244,163,0,0) 0deg,rgba(244,163,0,0) 290deg,rgba(244,163,0,0.32) 355deg,rgba(244,163,0,0) 360deg);animation:zx-spin 4.2s linear infinite;pointer-events:none}
-@keyframes zx-spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
-.dm-pin.zx-sel{box-shadow:0 0 0 4px var(--ambar),var(--sombra-pin);transform:scale(1.18);z-index:3}
-.dm-pin.zx-sel::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--ambar);animation:dm-ring 1800ms ease-out infinite}
-.dm-pin img{border-radius:50%}
-.zx-spotwrap{display:flex;flex-direction:column;gap:12px;min-width:0}
-.zx-spot{gap:13px;padding:22px 24px;position:relative;overflow:hidden}
-.zx-spot{background:radial-gradient(circle at 100% 0,rgba(244,163,0,0.14),rgba(244,163,0,0) 220px),var(--blanco)}
-.zx-spot::before,.zx-spot::after{content:none}
-@media (min-width:961px){.w-page.w-mapa{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:stretch}.w-mapa .w-mapcard{justify-content:center}}
-.zx-pa{animation:zx-in-a 420ms var(--ease-out)}.zx-pb{animation:zx-in-b 420ms var(--ease-out)}
-@keyframes zx-in-a{from{opacity:0;transform:translateY(12px) scale(0.98)}}
-@keyframes zx-in-b{from{opacity:0;transform:translateY(12px) scale(0.98)}}
-.zx-sptop{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.zx-live{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--mar)}
-.zx-live i{width:9px;height:9px;border-radius:50%;background:#2E9D5B;box-shadow:0 0 0 0 rgba(46,157,91,0.5);animation:zx-blip 1.6s ease-out infinite}
-@keyframes zx-blip{to{box-shadow:0 0 0 9px rgba(46,157,91,0)}}
-.zx-nav{display:inline-flex;gap:6px}
-.zx-arrow{width:40px;height:40px;border-radius:50%;border:0;background:var(--hielo);cursor:pointer;position:relative;transition:transform 160ms var(--ease-out),background-color 160ms ease}
-.zx-arrow::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;border-top:2.5px solid var(--noche);border-right:2.5px solid var(--noche);transform:translate(-65%,-50%) rotate(45deg)}
-.zx-prev::after{transform:translate(-35%,-50%) rotate(-135deg)}
-.zx-arrow:hover{background:var(--ambar-t)}.zx-arrow:active{transform:scale(0.94)}
-.zx-arrow:focus-visible{outline:3px solid var(--ambar);outline-offset:2px}
-.zx-sphead{display:flex;align-items:center;gap:14px}
-.zx-av{position:relative;flex:none;width:76px;height:76px;border-radius:50%;overflow:hidden;border:3px solid var(--ambar);background:var(--hielo)}
-.zx-av img{width:100%;height:100%;object-fit:cover;display:block}
-.zx-sptit{min-width:0}
-.zx-spname{margin:0;font-family:var(--f-tit);font-size:23px;line-height:1.15;color:var(--noche)}
-.zx-kind{margin:4px 0 0;font-size:14px;color:var(--gris)}
-.zx-tease{margin:0;font-size:16px;line-height:1.55;color:var(--tinta2)}
-.zx-hl{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.zx-hl li{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;color:var(--noche);background:var(--hielo);border-radius:999px;padding:7px 12px 7px 9px}
-.zx-hl li::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--mar) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.3l2.2 2.2 4.8-5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat;flex:none}
-.zx-aff{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;font-size:14px;color:var(--gris)}
-.zx-aff strong{color:var(--noche);font-weight:600}
-.zx-bar{height:8px;border-radius:99px;background:var(--hielo);overflow:hidden}
-.zx-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--mar),var(--ambar));transform-origin:left;animation:zx-grow 900ms var(--ease-out) both}
-@keyframes zx-grow{from{transform:scaleX(0)}}
-.zx-locks{border-radius:18px;padding:12px 14px;background:linear-gradient(135deg,#16313A,#1F4A59);color:#fff;display:flex;flex-direction:column;gap:9px}
-.zx-lkh{margin:0;font-size:13px;font-weight:600;color:var(--ambar2)}
-.zx-lkrow{display:flex;flex-wrap:wrap;gap:7px}
-.zx-lk{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:6px 11px 6px 9px;border-radius:999px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.16)}
-.zx-lk::before{content:"";width:13px;height:13px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='3' y='7' width='10' height='7' rx='2' fill='%23F4A300'/%3E%3Cpath d='M5.2 7V5.3a2.8 2.8 0 0 1 5.6 0V7' fill='none' stroke='%23F4A300' stroke-width='1.8'/%3E%3C/svg%3E") center/100% no-repeat}
-.zx-lk::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(255,255,255,0) 30%,rgba(255,255,255,0.22) 50%,rgba(255,255,255,0) 70%);transform:translateX(-100%);animation:zx-shine 2.8s ease-in-out infinite}
-.zx-lk:nth-child(2)::after{animation-delay:.25s}.zx-lk:nth-child(3)::after{animation-delay:.5s}.zx-lk:nth-child(4)::after{animation-delay:.75s}
-@keyframes zx-shine{60%,100%{transform:translateX(100%)}}
-.zx-acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.zx-acts .w-btn{margin-left:0}
-.zx-go{flex:1 1 auto}
-.zx-sent{margin:0;flex:1 1 100%;font-size:15px;font-weight:600;color:var(--mar);background:var(--hielo);border-radius:16px;padding:11px 14px}
-/* foto protegida */
-.zx-anon{position:relative}
-.zx-anon img{filter:saturate(0.85) contrast(0.95)}
-.zx-anon::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,0) 35%,rgba(255,255,255,0.35) 50%,rgba(255,255,255,0) 65%);transform:translateX(-120%);animation:zx-scan 3.2s ease-in-out infinite;pointer-events:none}
-@keyframes zx-scan{55%,100%{transform:translateX(120%)}}
-.zx-av.zx-anon::before,.w-av.zx-anon::before{content:"";position:absolute;right:2px;bottom:2px;width:24px;height:24px;border-radius:50%;z-index:2;background:var(--noche) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='4' y='7.5' width='8' height='6' rx='1.6' fill='%23F4A300'/%3E%3Cpath d='M5.8 7.5V6a2.2 2.2 0 0 1 4.4 0v1.5' fill='none' stroke='%23F4A300' stroke-width='1.6'/%3E%3C/svg%3E") center/70% no-repeat;border:2px solid #fff}
-.w-av.zx-anon{overflow:visible}
-.w-av.zx-anon img{border-radius:50%}
-.zx-lockb{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);z-index:2;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;font-size:13px;font-weight:700;color:#fff;background:rgba(22,49,58,0.82);backdrop-filter:blur(4px);border-radius:999px;padding:8px 13px 8px 10px;box-shadow:0 10px 24px -12px rgba(0,0,0,0.6)}
-.zx-lockb::before{content:"";width:14px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='3' y='7' width='10' height='7' rx='2' fill='%23F4A300'/%3E%3Cpath d='M5.2 7V5.3a2.8 2.8 0 0 1 5.6 0V7' fill='none' stroke='%23F4A300' stroke-width='1.8'/%3E%3C/svg%3E") center/100% no-repeat}
-.w-face.zx-anon .w-faceimg{image-rendering:pixelated}
-.zx-unlock{display:flex;flex-direction:column;gap:10px;border-radius:20px;padding:16px;background:linear-gradient(135deg,#16313A,#1F4A59)}
-.zx-unlock .w-h3{color:#fff;margin:0}
-.zx-skel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.zx-sk{display:flex;flex-direction:column;gap:7px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,0.08);min-width:0}
-.zx-sk b{font-size:13px;font-weight:600;color:var(--ambar2)}
-.zx-sk i{display:block;height:10px;border-radius:99px;background:linear-gradient(90deg,rgba(255,255,255,0.12) 0%,rgba(255,255,255,0.32) 50%,rgba(255,255,255,0.12) 100%);background-size:200% 100%;animation:zx-sk 1.8s linear infinite}
-.zx-sk-w{grid-column:1/-1}.zx-sk-w i+i{width:70%}
-@keyframes zx-sk{from{background-position:100% 0}to{background-position:-100% 0}}
-@media (max-width:700px){.zx-skel{grid-template-columns:minmax(0,1fr)}.zx-spname{font-size:20px}}
-@media (prefers-reduced-motion:reduce){.zx-sweep,.zx-pa,.zx-pb,.zx-live i,.zx-bar i,.zx-lk::after,.zx-anon::after,.zx-sk i,.dm-pin.zx-sel::after{animation:none}}
 /* fin v43 */</style>
 </head>
 <body>
@@ -5072,8 +4998,8 @@ html.ap-on .hs-in{padding-left:24px}
 <div class="w-hello"><svg class="ph-curves" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><path class="ph-c2" d="M400 -90 C 600 100, 760 430, 1200 680"/><path class="ph-c1" d="M330 720 C 560 540, 700 170, 1200 -60"/></svg><div class="w-hello-t"><p>Hola, {{wMeName}}</p><span>A un paso de ti</span></div><img class="w-hello-logo" src="img/logo-neg.png" alt="pasoXti" width="520" height="164"></div>
 <nav class="w-sub" aria-label="Tu cuenta">
 <div class="w-subtabs">
-<button type="button" class="w-tab" aria-current="{{wTMapa}}" onClick="{{wGoMapa}}"><svg class="w-ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>Mapa</button>
 <button type="button" class="w-tab" aria-current="{{wTDesc}}" onClick="{{wGoDesc}}"><svg class="w-ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Descubrir</button>
+<button type="button" class="w-tab" aria-current="{{wTMapa}}" onClick="{{wGoMapa}}"><svg class="w-ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>Mapa</button>
 <button type="button" class="w-tab" aria-current="{{wTEnc}}" onClick="{{wGoEnc}}"><svg class="w-ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Encajes<sc-if value="{{wHasMatches}}" hint-placeholder-val="{{ false }}"><span class="w-badge">{{wMatchCount}}</span></sc-if></button>
 <button type="button" class="w-tab" aria-current="{{wTMsj}}" onClick="{{wGoMsj}}"><svg class="w-ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10H9l-5 4z"/></svg>Mensajes</button>
 <button type="button" class="w-tab" aria-current="{{wTabMe}}" onClick="{{wGoPerfil}}"><svg class="w-ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg>Mi perfil</button>
@@ -5092,15 +5018,14 @@ html.ap-on .hs-in{padding-left:24px}
 <sc-if value="{{wToastOn}}" hint-placeholder-val="{{ false }}"><p class="w-toast {{wToastKey}}" role="status">Le llegará tu interés. Si también da el paso, encajáis.</p></sc-if>
 <sc-if value="{{wHasCard}}" hint-placeholder-val="{{ true }}">
 <article class="w-pcard {{wCardAnim}}" onPointerDown="{{wDown}}" onPointerUp="{{wUp}}">
-<div class="w-face w-face-ph {{wCard.color}} {{wCard.anonCls}}"><img class="w-faceimg" src="{{wCard.photo}}" alt="" draggable="false"><span class="w-facesh" aria-hidden="true"></span><sc-if value="{{wCard.anon}}" hint-placeholder-val="{{ false }}"><span class="zx-lockb">Foto al suscribirte</span></sc-if><div class="w-facetags"><span class="w-tagw">{{wCard.distLabel}}</span><span class="w-tagw">{{wCard.barTag}}</span><span class="w-tagw w-tagok">{{wCard.verLabel}}</span></div></div>
+<div class="w-face w-face-ph {{wCard.color}}"><img class="w-faceimg" src="{{wCard.photo}}" alt="Foto de {{wCard.name}}" draggable="false"><span class="w-facesh" aria-hidden="true"></span><div class="w-facetags"><span class="w-tagw">{{wCard.distLabel}}</span><span class="w-tagw">{{wCard.barrio}}</span><span class="w-tagw w-tagok">{{wCard.verLabel}}</span></div></div>
 <div class="w-pbody">
 <div><h3 class="w-pname">{{wCard.name}}<sc-if value="{{wCard.hasAge}}" hint-placeholder-val="{{ true }}"><span class="w-page-age">, {{wCard.age}}</span></sc-if></h3><p class="w-pline">{{wCard.line}}</p></div>
 <p class="w-pabout">{{wCard.about}}</p>
-<sc-if value="{{wCard.anon}}" hint-placeholder-val="{{ false }}"><ul class="zx-hl"><sc-for list="{{wCard.hlx}}" as="h" hint-placeholder-count="3"><li>{{h.t}}</li></sc-for></ul><div class="zx-locks"><p class="zx-lkh">Con un plan se desbloquea</p><div class="zx-lkrow"><span class="zx-lk">Nombre</span><span class="zx-lk">Foto</span><span class="zx-lk">{{wCard.lockK}}</span><span class="zx-lk">Barrio</span></div></div></sc-if>
 <div class="w-ints"><sc-for list="{{wCard.ints}}" as="it" hint-placeholder-count="4"><span class="w-int {{it.cls}}">{{it.label}}</span></sc-for></div>
 <p class="w-pmeta"><strong>{{wCard.commonLabel}}</strong></p>
-<sc-if value="{{wCard.real}}" hint-placeholder-val="{{ true }}"><p class="w-pmeta">{{wOfferTitle}}: {{wCard.offers}}</p>
-<p class="w-pmeta">{{wCard.availK}}: {{wCard.avail}}</p></sc-if>
+<p class="w-pmeta">{{wOfferTitle}}: {{wCard.offers}}</p>
+<p class="w-pmeta">{{wCard.availK}}: {{wCard.avail}}</p>
 </div>
 </article>
 <div class="w-acts">
@@ -5147,7 +5072,6 @@ html.ap-on .hs-in{padding-left:24px}
 <path class="mp-st mp-st2" d="M-10 86 C 120 80, 220 96, 330 86"/>
 </svg>
 <span class="w-rad" style="transform: translate(-50%, -50%) scale({{wRadScale}})" aria-hidden="true"></span>
-<span class="zx-sweep" aria-hidden="true"></span>
 <span class="dm-you" aria-hidden="true"></span>
 <sc-for list="{{wPins}}" as="p" hint-placeholder-count="4"><button type="button" class="dm-pin {{p.cls}}" style="left: {{p.x}}%; top: {{p.y}}%" aria-label="{{p.aria}}" onClick="{{p.open}}"><img src="{{p.photo}}" alt=""></button></sc-for>
 <span class="dm-maplabel">Plano de ejemplo</span>
@@ -5155,25 +5079,10 @@ html.ap-on .hs-in{padding-left:24px}
 <div class="w-rangehead"><label class="w-h3" for="w-rad2">Hasta {{wRadLabel}}</label><span class="w-count">{{wNearLabel}}</span></div>
 <input id="w-rad2" class="w-range" type="range" min="0.5" max="3" step="0.5" value="{{wRad}}" onInput="{{wSetRad}}" onChange="{{wSetRad}}">
 </div>
-<div class="zx-spotwrap">
-<sc-if value="{{wSpotOn}}" hint-placeholder-val="{{ true }}">
-<div class="w-card zx-spot {{wSpotAnim}}">
-<div class="zx-sptop"><span class="zx-live"><i aria-hidden="true"></i>{{wSpotPos}}</span><sc-if value="{{wSpotMany}}" hint-placeholder-val="{{ true }}"><span class="zx-nav"><button type="button" class="zx-arrow zx-prev" aria-label="Perfil anterior" onClick="{{wSpotPrev}}"></button><button type="button" class="zx-arrow zx-next" aria-label="Perfil siguiente" onClick="{{wSpotNext}}"></button></span></sc-if></div>
-<div class="zx-sphead"><span class="zx-av {{wSpot.anonCls}}"><img src="{{wSpot.photo}}" alt=""></span><div class="zx-sptit"><h3 class="zx-spname">{{wSpot.name}}</h3><p class="zx-kind">{{wSpot.kindLine}}</p></div></div>
-<p class="zx-tease">{{wSpot.teaser}}</p>
-<ul class="zx-hl"><sc-for list="{{wSpot.hlx}}" as="h" hint-placeholder-count="3"><li>{{h.t}}</li></sc-for></ul>
-<div class="zx-acts">
-<sc-if value="{{wSpotFree}}" hint-placeholder-val="{{ true }}"><button type="button" class="w-btn w-btn-amb zx-go" onClick="{{wSpotLike}}">Dar el paso</button></sc-if>
-<sc-if value="{{wSpotLiked}}" hint-placeholder-val="{{ false }}"><p class="zx-sent">Has dado el paso. Si también lo da, encajáis.</p></sc-if>
-<sc-if value="{{wSpotMatched}}" hint-placeholder-val="{{ false }}"><button type="button" class="w-btn w-btn-amb zx-go" onClick="{{wSpotWrite}}">¡Encajáis! Escribir</button></sc-if>
-<button type="button" class="w-btn w-btn-soft" onClick="{{wSpotOpen}}">Ver perfil</button>
-</div>
-<div class="zx-aff"><span class="zx-affk">Afinidad</span><span class="zx-bar"><i style="width: {{wSpot.affPct}}%"></i></span><strong>{{wSpot.commonLabel}}</strong></div>
-<sc-if value="{{wSpot.anon}}" hint-placeholder-val="{{ true }}"><div class="zx-locks"><p class="zx-lkh">Con un plan se desbloquea</p><div class="zx-lkrow"><span class="zx-lk">Nombre</span><span class="zx-lk">Foto</span><span class="zx-lk">{{wSpot.lockK}}</span><span class="zx-lk">Barrio</span></div></div></sc-if>
-</div>
-</sc-if>
-<sc-if value="{{wNoNear}}" hint-placeholder-val="{{ false }}"><div class="w-card"><p class="w-hint">No hay nadie en este radio. Amplíalo para ver más perfiles.</p></div></sc-if>
-<p class="w-hint">Perfiles de ejemplo. Las fotos están creadas con IA.</p>
+<div class="w-card w-list">
+<h3 class="w-h3">Más cerca primero</h3>
+<sc-for list="{{wNearList}}" as="p" hint-placeholder-count="3"><button type="button" class="w-li" onClick="{{p.open}}"><span class="w-av w-av-s w-ph {{p.color}}" aria-hidden="true"><img src="{{p.photo}}" alt=""></span><span class="w-li-t"><strong>{{p.name}}</strong><span>{{p.line}}</span></span><span class="w-dist">{{p.distLabel}}</span></button></sc-for>
+<sc-if value="{{wNoNear}}" hint-placeholder-val="{{ false }}"><p class="w-hint">No hay nadie en este radio. Amplíalo para ver más perfiles.</p></sc-if>
 </div>
 </div>
 </sc-if>
@@ -5182,18 +5091,16 @@ html.ap-on .hs-in{padding-left:24px}
 <div class="w-page w-persona">
 <button type="button" class="w-back" onClick="{{wGoBack}}">Volver</button>
 <div class="w-card w-pfull">
-<div class="w-phead"><span class="w-av w-av-l w-ph {{wSel.color}} {{wSel.anonCls}}" aria-hidden="true"><img src="{{wSel.photo}}" alt=""></span><div><h2 class="w-h1 w-h1s">{{wSel.name}}<sc-if value="{{wSel.hasAge}}" hint-placeholder-val="{{ true }}"><span class="w-page-age">, {{wSel.age}}</span></sc-if></h2><p class="w-pline">{{wSel.line}}</p><p class="w-dist">{{wSel.distLine}}</p></div></div>
+<div class="w-phead"><span class="w-av w-av-l w-ph {{wSel.color}}" aria-hidden="true"><img src="{{wSel.photo}}" alt=""></span><div><h2 class="w-h1 w-h1s">{{wSel.name}}<sc-if value="{{wSel.hasAge}}" hint-placeholder-val="{{ true }}"><span class="w-page-age">, {{wSel.age}}</span></sc-if></h2><p class="w-pline">{{wSel.line}}</p><p class="w-dist">{{wSel.distLabel}}, en {{wSel.barrio}}</p></div></div>
 <p class="w-pabout">{{wSel.about}}</p>
-<sc-if value="{{wSel.anon}}" hint-placeholder-val="{{ false }}"><ul class="zx-hl"><sc-for list="{{wSel.hlx}}" as="h" hint-placeholder-count="3"><li>{{h.t}}</li></sc-for></ul>
-<div class="zx-unlock"><h3 class="w-h3">Lo que verás con un plan</h3><div class="zx-skel"><span class="zx-sk"><b>Nombre y edad</b><i></i></span><span class="zx-sk"><b>{{wSel.lockK}}</b><i></i></span><span class="zx-sk"><b>Barrio</b><i></i></span><span class="zx-sk zx-sk-w"><b>Presentación completa</b><i></i><i></i></span></div></div></sc-if>
 <div class="w-facts">
 <div class="w-fact"><span class="w-fact-i w-fi-cal" aria-hidden="true"></span><span class="w-fact-t"><span class="w-fact-k">{{wSel.availK}}</span><span>{{wSel.availCap}}</span></span></div>
-<sc-if value="{{wSel.real}}" hint-placeholder-val="{{ true }}"><div class="w-fact"><span class="w-fact-i w-fi-pin" aria-hidden="true"></span><span class="w-fact-t"><span class="w-fact-k">Barrio</span><span>{{wSel.barrio}}</span></span></div></sc-if>
+<div class="w-fact"><span class="w-fact-i w-fi-pin" aria-hidden="true"></span><span class="w-fact-t"><span class="w-fact-k">Barrio</span><span>{{wSel.barrio}}</span></span></div>
 <sc-if value="{{wSel.hasLangs}}" hint-placeholder-val="{{ true }}"><div class="w-fact"><span class="w-fact-i w-fi-lang" aria-hidden="true"></span><span class="w-fact-t"><span class="w-fact-k">Idiomas</span><span>{{wSel.langs}}</span></span></div></sc-if>
 <sc-if value="{{wSel.hasManage}}" hint-placeholder-val="{{ false }}"><div class="w-fact"><span class="w-fact-i w-fi-user" aria-hidden="true"></span><span class="w-fact-t"><span class="w-fact-k">Cuenta</span><span>{{wSel.manage}}</span></span></div></sc-if>
 </div>
-<sc-if value="{{wSel.real}}" hint-placeholder-val="{{ true }}"><h3 class="w-h3">{{wSel.extraK}}</h3>
-<p class="w-pabout">{{wSel.extra}}</p></sc-if>
+<h3 class="w-h3">{{wSel.extraK}}</h3>
+<p class="w-pabout">{{wSel.extra}}</p>
 <h3 class="w-h3">Le gusta</h3>
 <div class="w-ints"><sc-for list="{{wSel.ints}}" as="it" hint-placeholder-count="4"><span class="w-int {{it.cls}}">{{it.label}}</span></sc-for></div>
 <p class="w-pmeta"><strong>{{wSel.commonLabel}}</strong></p>
@@ -5204,8 +5111,8 @@ html.ap-on .hs-in{padding-left:24px}
 <sc-if value="{{wRoleFam}}" hint-placeholder-val="{{ true }}"><div class="w-vrow"><span class="px-ok" aria-hidden="true"></span><div class="w-vtxt"><strong>Matrícula en vigor y antecedentes penales revisados</strong></div></div></sc-if>
 </div>
 <div class="w-row">
-<sc-if value="{{wSelMatched}}" hint-placeholder-val="{{ false }}"><button type="button" class="w-btn w-btn-amb" onClick="{{wSelWrite}}">Escribir a {{wSel.who}}</button></sc-if>
-<sc-if value="{{wSelLiked}}" hint-placeholder-val="{{ false }}"><p class="w-note">Ya has dado el paso. Si {{wSel.who}} también lo da, encajaréis.</p></sc-if>
+<sc-if value="{{wSelMatched}}" hint-placeholder-val="{{ false }}"><button type="button" class="w-btn w-btn-amb" onClick="{{wSelWrite}}">Escribir a {{wSel.name}}</button></sc-if>
+<sc-if value="{{wSelLiked}}" hint-placeholder-val="{{ false }}"><p class="w-note">Ya has dado el paso. Si {{wSel.name}} también lo da, encajaréis.</p></sc-if>
 <sc-if value="{{wSelFree}}" hint-placeholder-val="{{ true }}"><button type="button" class="w-btn w-btn-amb" onClick="{{wLikeSel}}">Dar el paso</button></sc-if>
 </div>
 <button type="button" class="px-link" style="align-self: flex-start" onClick="{{wGoAyuda}}">Avisar de un problema con este perfil</button>
@@ -5246,7 +5153,7 @@ html.ap-on .hs-in{padding-left:24px}
 <sc-if value="{{wHasConv}}" hint-placeholder-val="{{ false }}">
 <div class="w-chathead"><span class="w-av w-av-s w-ph {{wConv.color}}" aria-hidden="true"><img src="{{wConv.photo}}" alt=""></span><span class="w-li-t"><strong>{{wConv.name}}</strong><span>{{wConvStatus}}</span></span><button type="button" class="px-link" onClick="{{wConvProfile}}">Ver perfil</button></div>
 <sc-if value="{{wChatLocked}}" hint-placeholder-val="{{ false }}">
-<div class="w-lock"><h3 class="w-h2">Para escribir a {{wConv.who}} hace falta un plan</h3><p class="w-lead2">Descubrir perfiles y encajar es gratis. Escribir, con suscripción. Sin comisión por servicio.</p><button type="button" class="w-btn w-btn-amb" onClick="{{wPlanFromChat}}">Ver planes</button></div>
+<div class="w-lock"><h3 class="w-h2">Para escribir a {{wConv.name}} hace falta un plan</h3><p class="w-lead2">Descubrir perfiles y encajar es gratis. Escribir, con suscripción. Sin comisión por servicio.</p><button type="button" class="w-btn w-btn-amb" onClick="{{wPlanFromChat}}">Ver planes</button></div>
 </sc-if>
 <sc-if value="{{wChatOpen}}" hint-placeholder-val="{{ false }}">
 <p class="w-chatnote">El precio y la hora los acordáis aquí. pasoXti no interviene en el pago ni cobra comisión.</p>
@@ -5418,9 +5325,9 @@ html.ap-on .hs-in{padding-left:24px}
 <img class="dm-mx dm-mxi" src="img/logo-x.png" alt="" width="360" height="307" aria-hidden="true">
 </div>
 <h2 class="dm-mh"><span class="wd" style="--w: 0">¡Encajáis!</span></h2>
-<p class="dm-mp">{{wMm.whoC}} también ha dado el paso. {{wMmTxt}}</p>
+<p class="dm-mp">{{wMm.name}} también ha dado el paso. {{wMmTxt}}</p>
 <div class="dm-mbtns">
-<button type="button" class="dm-yes" onClick="{{wMmWrite}}">Escribir a {{wMm.who}}</button>
+<button type="button" class="dm-yes" onClick="{{wMmWrite}}">Escribir a {{wMm.name}}</button>
 <button type="button" class="dm-linebtn" onClick="{{wMmClose}}">Seguir viendo</button>
 </div>
 </div>
@@ -5770,7 +5677,7 @@ const wLogged = !!s.logged;
 const W = (pg, extra) => () => { this.setState(Object.assign({ page: pg, empresaOpen: false, menu: null }, extra || {})); try { window.scrollTo(0, 0); } catch (e) {} };
 const wFresh = { liked: [], wskip: [], matches: [], msgs: {}, conf: {}, sub: null, psel: null, pconsent: false, pdone: false, paying: false, perr: '', rates: {}, rated: {}, rerr: '', hsent: false, htype: null, hwho: null, htext: '', herr: '', review: '', vf: {}, files: {}, wt: 0, wa: '', mm: null, csel: null, ctxt: '', bajaMsg: false, wallet: false, oerr: '', editing: false, wrad: 1.5 };
 const wAuthMode = s.authMode || 'signup';
-const wGoSignup = (r) => wLogged ? W('u-mapa') : W('auth', { authMode: 'signup', role: r, authErr: '' });
+const wGoSignup = (r) => wLogged ? W('u-desc') : W('auth', { authMode: 'signup', role: r, authErr: '' });
 const wCap = (t) => t ? t.charAt(0).toUpperCase() + t.slice(1) : t;
 const wAuthSubmit = (e) => {
 if (e && e.preventDefault) e.preventDefault();
@@ -5792,7 +5699,7 @@ this.setState(Object.assign(base, { name: nm, onb: 1, page: 'onb', who: null, ne
 const demo = r === 'fam'
 ? { who: 'Mi perro', needs: ['Paseos'], zona: 'Palma', mine: ['Animales', 'Paseos largos'], bio: '' }
 : { studies: 'Grado de Educación Social en la UIB', offers: ['Paseos', 'Compañía'], days: ['Lunes', 'Miércoles', 'Jueves'], franja: ['Tardes'], zona: 'Palma', mine: ['Animales', 'Lectura'], rate: '', bio: '' };
-this.setState(Object.assign(base, demo, { name: st.name || wCap(email.split('@')[0]), page: 'u-mapa', vf: { email: 2, phone: 2, face: 2, mat: 2, pen: 2 }, review: 'ok' }));
+this.setState(Object.assign(base, demo, { name: st.name || wCap(email.split('@')[0]), page: 'u-desc', vf: { email: 2, phone: 2, face: 2, mat: 2, pen: 2 }, review: 'ok' }));
 }
 try { window.scrollTo(0, 0); } catch (er) {}
 };
@@ -5842,7 +5749,7 @@ vRow('pen', 'Certificado de antecedentes penales', 'Certificado del Registro Cen
 const onb = s.onb || 1;
 const editing = !!s.editing;
 const review = s.review || '';
-const finishOnb = W('u-mapa', { onb: 1, editing: false, oerr: '' });
+const finishOnb = W('u-desc', { onb: 1, editing: false, oerr: '' });
 const wOnbNext = () => {
 const st = this.state || {};
 const err = (t) => this.setState({ oerr: t });
@@ -5892,41 +5799,9 @@ const wRad = s.wrad || 1.5;
 const wFmt = (km) => km < 1 ? 'a ' + Math.round(km * 1000) + ' m' : 'a ' + String(km).replace('.', ',') + ' km';
 const wColsS = ['w-c0', 'w-c1', 'w-c3', 'w-c0'];
 const wColsF = ['w-c2', 'w-c1', 'w-c2', 'w-c3', 'w-c1'];
-const wAnon = !s.sub;
-const wTease = {
-Laura: { alias: 'Paseadora incansable', teaser: 'Creció rodeada de perros y no perdona una ruta los domingos. Tiene las tardes libres entre semana y ganas de salir a caminar.', hl: ['Pasea perros desde los 16', 'Habla cuatro idiomas', 'Tardes de lunes a jueves'] },
-Marc: { alias: 'Experto en gatos', teaser: 'Siempre ha vivido con gatos y sabe respetar su espacio: comida a su hora, arenero limpio y mimos en su justa medida.', hl: ['Vive con una gata', 'Trabajó en una tienda de animales', 'Mañanas libres'] },
-Aina: { alias: 'Charla, cartas y café', teaser: 'Su plan ideal es una partida de cartas y una buena conversación. Le interesa mucho el trato con las personas mayores.', hl: ['Voluntaria de lectura con mayores', 'Acompaña con calma', 'Tardes y sábados'] },
-Pau: { alias: 'Guía de Palma', teaser: 'Se conoce cada rincón de la ciudad, pasea al ritmo que haga falta y siempre tiene un tema de conversación. Toca la guitarra.', hl: ['Monitor de tiempo libre', 'Habla cuatro idiomas', 'Fines de semana'] },
-Marta: { alias: 'Un perro tranquilo busca compañía', teaser: 'Un mestizo de siete años, bueno con todo el mundo, que va con arnés y quiere olerlo todo. Paseos sin prisa, de una hora.', hl: ['Perro de unos 9 kilos', 'Paseos entre semana', 'De 17:00 a 18:00'] },
-Joan: { alias: 'Dominó y paseo marítimo', teaser: 'Le gusta salir a comprar acompañado, dar una vuelta junto al mar y echar una partida de dominó. Camina bien, aunque despacio.', hl: ['Compañía y compra', 'Martes y jueves', 'Por la mañana'] },
-Pilar: { alias: 'Una gata curiosa', teaser: 'Al principio desconfía, pero si te sientas en el sofá acaba viniendo. Necesita comida, agua limpia, arenero y un rato de mimos.', hl: ['Gata de cinco años', 'Visitas a casa', 'Algunos fines de semana'] },
-Margalida: { alias: 'Lectora de toda la vida', teaser: 'Echa de menos comentar libros. Le encantaría que alguien le leyera el periódico y dar un paseo hasta el parque.', hl: ['Lectura y paseos', 'Hace ganchillo', 'Lunes y miércoles por la tarde'] },
-Carmen: { alias: 'Cocina y plantas', teaser: 'Le encanta cocinar y tiene el balcón lleno de plantas. Busca compañía para ir al mercado y a alguna cita.', hl: ['Mercado los jueves', 'Camina con calma', 'Por la mañana'] }
-};
-const wArt = { 'Paseos largos': 'los paseos largos', 'Animales': 'los animales', 'Naturaleza': 'la naturaleza', 'Idiomas': 'los idiomas', 'Música': 'la música', 'Cine': 'el cine', 'Cocina': 'la cocina', 'Lectura': 'la lectura', 'Juegos de mesa': 'los juegos de mesa', 'Manualidades': 'las manualidades' };
-const wList = (a) => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1];
-const wApprox = (km) => km < 1 ? 'A menos de 1 km de tu casa' : 'A menos de ' + Math.ceil(km) + ' km de tu casa';
 const wPeople = (wFam ? wStudents : wFamilies).map((p, i) => {
 const common = p.tastes.filter((t) => wMine.indexOf(t) >= 0).length;
-const anonWho = wFam ? (p.f ? 'la estudiante' : 'el estudiante') : (p.pet ? 'esta familia' : 'esta persona');
-const tz = wTease[p.name] || { alias: p.name, teaser: p.about, hl: [] };
-const kindA = wFam ? (p.f ? 'Estudiante verificada' : 'Estudiante verificado') : (p.pet ? 'Familia con mascota' : 'Persona mayor');
-const anonX = !wAnon ? {} : {
-name: tz.alias, kind: kindA, kindLine: kindA + ' · ' + wApprox(p.dist).replace(' de tu casa', '').toLowerCase(), anonCls: 'zx-anon', real: false, lockK: wFam ? 'Estudios' : 'Su historia', teaser: tz.teaser,
-initial: '·', photo: p.photo.replace('img/p/', 'img/p/px/'),
-age: null, hasAge: false, line: 'Perfil protegido', barrio: 'Se ve con un plan', barTag: 'Barrio oculto',
-distLabel: wApprox(p.dist).replace(' de tu casa', ''), distLine: wApprox(p.dist),
-about: tz.teaser,
-extraK: wFam ? 'Experiencia' : (p.pet ? 'Sobre su mascota' : 'Lo que necesita'), extra: wFam ? 'La verás cuando tengas un plan.' : 'Lo verás cuando tengas un plan.', langs: '', hasLangs: false, manage: '', hasManage: false,
-who: anonWho, whoC: anonWho.charAt(0).toUpperCase() + anonWho.slice(1), anon: true,
-anonNote: 'Perfil protegido: con un plan verás su nombre, su foto' + (wFam ? ' y sus estudios.' : ' y su descripción completa.'),
-anonNoteL: 'Perfil protegido. Con un plan verás su nombre, su foto' + (wFam ? ', sus estudios y su presentación completa.' : ', su barrio y su descripción completa.')
-};
 return Object.assign({}, p, {
-barTag: p.barrio, who: p.name, whoC: p.name, anon: false, real: true, distLine: wFmt(p.dist) + ', en ' + p.barrio,
-kind: p.line, kindLine: (p.age ? p.age + ' años · ' : '') + p.line, anonCls: '', lockK: '', teaser: p.about,
-hlx: tz.hl.map((t) => ({ t: t })), affPct: Math.round(100 * common / Math.max(1, p.tastes.length)),
 color: (wFam ? wColsS : wColsF)[i], distLabel: wFmt(p.dist),
 hasAge: !!p.age, hasLangs: !!p.langs, hasManage: !!p.manage,
 availK: wFam ? 'Disponible' : 'Cuándo', availCap: wCap(p.avail),
@@ -5934,7 +5809,7 @@ extraK: wFam ? 'Experiencia' : (p.pet ? 'Sobre ' + p.pet : 'Lo que necesita'), e
 verLabel: wFam ? (p.f ? 'Verificada' : 'Verificado') : 'Identidad verificada',
 ints: p.tastes.map((t) => ({ label: t, cls: wMine.indexOf(t) >= 0 ? 'w-int-on' : '' })),
 commonLabel: common === 0 ? 'Sin gustos en común' : common === 1 ? '1 gusto en común' : common + ' gustos en común'
-}, anonX);
+});
 });
 const wById = (id) => wPeople.filter((p) => p.id === id)[0] || null;
 const liked = s.liked || [];
@@ -5962,8 +5837,6 @@ else { const st = this.state || {}; this.setState({ wskip: (st.wskip || []).conc
 const wSelP = wById(s.wsel != null ? s.wsel : 0) || wPeople[0];
 const goPersona = (id) => W('u-persona', { wsel: id, wprev: s.page === 'u-persona' ? (s.wprev || 'u-desc') : (s.page || 'u-desc') });
 const wN = wNear.length;
-const wSpotI = Math.max(0, wNear.findIndex((p) => p.id === s.msel));
-const wSpotP = wN ? wNear[wSpotI] : null;
 
 // mensajes
 const msgs = s.msgs || {};
@@ -5974,7 +5847,7 @@ const csel = s.csel != null && matches.indexOf(s.csel) >= 0 ? s.csel : (matchedP
 const wConvP = csel != null ? wById(csel) : null;
 const wTypingNow = !!wConvP && s.typing === wConvP.id;
 const lastTxt = (id) => { const m = msgs[id] || []; return m.length ? m[m.length - 1].t : 'Habéis encajado'; };
-const wConvs = matchedP.map((p) => Object.assign({}, p, { on: p.id === csel, last: p.anon ? 'Habéis encajado' : lastTxt(p.id), open: () => { W('u-msj', { csel: p.id })(); wScroll(); }, profile: goPersona(p.id) }));
+const wConvs = matchedP.map((p) => Object.assign({}, p, { on: p.id === csel, last: lastTxt(p.id), open: () => { W('u-msj', { csel: p.id })(); wScroll(); }, profile: goPersona(p.id) }));
 const wNorm = (t) => (t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 const wReply = (p, txt, cf, n) => {
 const t = wNorm(txt);
@@ -6061,7 +5934,7 @@ this.setState({ paying: true, perr: '' });
 clearTimeout(this._pay);
 this._pay = setTimeout(() => this.setState({ paying: false, sub: pselK, pdone: true, bajaMsg: false }), 1300);
 };
-const afterPay = s.pfrom === 'chat' ? W('u-msj', { pdone: false, pfrom: null }) : W('u-mapa', { pdone: false, pfrom: null });
+const afterPay = s.pfrom === 'chat' ? W('u-msj', { pdone: false, pfrom: null }) : W('u-desc', { pdone: false, pfrom: null });
 
 // perfil propio
 const wMeName = s.name || 'Tu nombre';
@@ -6604,17 +6477,9 @@ wOfferTitle: wFam ? 'Ofrece' : 'Busca',
 wRad: wRad, wRadLabel: String(wRad).replace('.', ',') + ' km', wRadScale: (wRad / 3).toFixed(3),
 wSetRad: (e) => this.setState({ wrad: parseFloat(e.target.value) }),
 wNearLabel: wN + (wFam ? (wN === 1 ? ' estudiante' : ' estudiantes') : (wN === 1 ? ' familia' : ' familias')),
-wSpotOn: !!wSpotP, wSpot: wSpotP || wPeople[0], wSpotPos: wSpotP ? (wSpotI + 1) + ' de ' + wN + ' cerca de ti' : '', wSpotMany: wN > 1,
-wSpotPrev: () => { if (wN) this.setState({ msel: wNear[(wSpotI - 1 + wN) % wN].id, mflip: !s.mflip }); },
-wSpotNext: () => { if (wN) this.setState({ msel: wNear[(wSpotI + 1) % wN].id, mflip: !s.mflip }); },
-wSpotAnim: s.mflip ? 'zx-pa' : 'zx-pb',
-wSpotFree: !!wSpotP && liked.indexOf(wSpotP.id) < 0, wSpotLiked: !!wSpotP && liked.indexOf(wSpotP.id) >= 0 && matches.indexOf(wSpotP.id) < 0, wSpotMatched: !!wSpotP && matches.indexOf(wSpotP.id) >= 0,
-wSpotLike: () => { if (wSpotP && liked.indexOf(wSpotP.id) < 0) { likeNow(wSpotP); this.setState({ wt: 0 }); } },
-wSpotWrite: () => { if (wSpotP) { W('u-msj', { csel: wSpotP.id })(); wScroll(); } },
-wSpotOpen: wSpotP ? goPersona(wSpotP.id) : W('u-mapa'),
 wPins: wPeople.map((p, i) => {
 const ang = [-0.6, 2.3, -2.4, 0.9, -1.6][i];
-return { initial: p.initial, photo: p.photo, x: (50 + Math.cos(ang) * p.dist / 3 * 46 * 0.625).toFixed(1), y: (52 + Math.sin(ang) * p.dist / 3 * 46).toFixed(1), cls: p.color.replace('w-', 'dm-') + (p.dist <= wRad ? '' : ' dm-out') + (wSpotP && p.id === wSpotP.id ? ' dm-on zx-sel' : '') + (p.anon ? ' zx-pinanon' : ''), aria: p.name + ', ' + p.distLabel + (p.dist <= wRad ? '' : ', fuera del radio'), open: () => { if (p.dist <= wRad) this.setState({ msel: p.id, mflip: !s.mflip }); } };
+return { initial: p.initial, photo: p.photo, x: (50 + Math.cos(ang) * p.dist / 3 * 46 * 0.625).toFixed(1), y: (52 + Math.sin(ang) * p.dist / 3 * 46).toFixed(1), cls: p.color.replace('w-', 'dm-') + (p.dist <= wRad ? '' : ' dm-out'), aria: p.name + ', ' + p.distLabel + (p.dist <= wRad ? '' : ', fuera del radio'), open: () => { if (p.dist <= wRad) goPersona(p.id)(); } };
 }),
 wNearList: wNear.map((p) => Object.assign({}, p, { open: goPersona(p.id) })), wNoNear: wN === 0,
 wConvs: wConvs, wNoMatches: matches.length === 0, wHasMatches: matches.length > 0, wMatchCount: matches.length,
